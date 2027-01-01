@@ -47,8 +47,8 @@ Las de «Cómo funciona» se hacen igual, en `src/content/docs/documentacion/`.
 | `<Beside>` alrededor de un código y su diagrama | Uno al lado del otro |
 | `<Flow steps={[["Texto", "insercion.clrs"], …]} />` | Cajas unidas por flechas |
 
-Un diagrama nuevo se exporta desde CLRS Kit con **Exportar diagrama de flujo**. Después se le quitan el título y la letra, se le da un identificador propio y un
-`aria-label`, y se añade a [`Diagram.astro`](../src/components/Diagram.astro).
+Los diagramas los exporta CLRS Kit, en claro y en oscuro. Uno nuevo se añade a [`draw-diagrams.mjs`](../scripts/draw-diagrams.mjs), que se usa como
+[el de las ventanas](#las-ventanas-de-clrs-kit), y a los nombres que admite [`Diagram.astro`](../src/components/Diagram.astro).
 
 ## El catálogo
 

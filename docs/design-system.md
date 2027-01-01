@@ -550,7 +550,7 @@ pruebas y el depurador.
 | --- | --- |
 | **Código y terminal** | Texto de la página. Se ve nítido, se puede copiar y lo lee un lector de pantalla |
 | **Figuras** (`Figure`) | SVG, para lo que cuesta explicar con palabras: un arreglo, una llamada, la memoria. Toman los colores del tema, y lo que se mira va en azul |
-| **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit, sin retocar el dibujo. En oscuro, como el código |
+| **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit, sin retocar el dibujo, en claro y en oscuro |
 | **Ventanas de CLRS Kit** (`AppWindow`) | SVG sacado de la ventana de verdad, en claro y en oscuro. Los requisitos y el informe de complejidad |
 | **Capturas** | De la versión que se describe |
 

@@ -1,28 +1,41 @@
 ---
-// Los dibuja CLRS Kit, con «Exportar diagrama de flujo». Van en oscuro, como el código.
-import decision from "../figures/diagrams/decision.svg?raw";
-import loop from "../figures/diagrams/for.svg?raw";
-import insertionSort from "../figures/diagrams/insertion-sort.svg?raw";
-import repeat from "../figures/diagrams/while.svg?raw";
+// Los dibuja CLRS Kit, con scripts/draw-diagrams.mjs. Cambian con el tema.
+const files = import.meta.glob<string>("../figures/diagrams/*.svg", { query: "?raw", import: "default", eager: true });
 
-const DIAGRAMS = { decision, for: loop, "insertion-sort": insertionSort, while: repeat };
+interface Props { name: "decision" | "for" | "insertion-sort" | "while" }
 
-interface Props { name: keyof typeof DIAGRAMS }
+const { name } = Astro.props;
 ---
 
-<figure class="diagram" set:html={DIAGRAMS[Astro.props.name]} />
+<figure class="diagram">
+    {["dark", "light"].map(theme => <div class={theme} set:html={files[`../figures/diagrams/${name}-${theme}.svg`]} />)}
+</figure>
 
 <style>
     .diagram {
-        margin: 0;
+        margin-inline: 0;
+        margin-bottom: 0;
         padding: 0.5rem;
         overflow-x: auto;
-        border: 1px solid #2a3050;
+        border: 1px solid var(--sl-color-hairline-light);
         border-radius: 0.625rem;
+        background: var(--clrs-surface);
+    }
+
+    :global([data-theme="dark"]) .diagram {
         background: #12162a;
     }
 
-    .diagram > :global(svg) {
+    :global([data-theme="dark"]) .light,
+    :global([data-theme="light"]) .dark {
+        display: none;
+    }
+
+    .light {
+        margin: 0;
+    }
+
+    div > :global(svg) {
         display: block;
         max-width: 100%;
         height: auto;
