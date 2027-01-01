@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 747">
+<rect x="0" y="0" width="1040" height="1000" fill="rgb(255, 255, 255)"/>
+<rect x="0" y="0" width="1040" height="1000" fill="rgb(255, 255, 255)"/>
+<rect x="0" y="0" width="1040" height="1000" fill="rgb(255, 255, 255)"/>
+<rect x="0" y="0" width="250" height="1000" fill="rgb(248, 248, 248)"/>
+<rect x="249" y="0" width="1" height="1000" fill="rgb(229, 229, 229)"/>
+<rect x="8.5" y="16.69" width="31" height="31" rx="7.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="18.2" y="38.59" textLength="11.59" lengthAdjust="spacingAndGlyphs" font-size="18" font-weight="400" fill="rgb(26, 133, 255)">R</text>
+<text x="50" y="29" textLength="99.44" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="600" fill="rgb(31, 31, 31)">Especificación</text>
+<text x="50" y="45.59" textLength="129.11" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">Requisitos de software</text>
+<rect x="8" y="68.39" width="233" height="26" rx="4" fill="rgb(255, 255, 255)"/>
+<rect x="8.5" y="68.89" width="232" height="25" rx="3.5" fill="none" stroke="rgb(206, 206, 206)" stroke-width="1"/>
+<text x="15" y="86.39" textLength="110.68" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(118, 118, 118)">Buscar requisito…</text>
+<path d="M6 3.5 10.5 8 6 12.5" transform="matrix(1 0 0 1 8 108.39)" fill="none" stroke="rgb(31, 31, 31)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="121.39" textLength="39.17" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Filtros</text>
+<rect x="8" y="138.39" width="233" height="44" rx="4" fill="rgb(232, 232, 232)"/>
+<text x="16" y="156.39" textLength="201.14" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(0, 0, 0)">RF-001 · Ordenar una secuencia</text>
+<text x="16" y="173.39" textLength="72.23" lengthAdjust="spacingAndGlyphs" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">programa.clrs</text>
+<text x="16" y="200.39" textLength="180.72" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">RF-002 · Mostrar el resultado</text>
+<text x="16" y="217.39" textLength="72.23" lengthAdjust="spacingAndGlyphs" font-size="11" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">programa.clrs</text>
+<text x="16" y="244.39" textLength="177.11" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">RNF-001 · Memoria adicional</text>
+<text x="16" y="261.39" textLength="72.23" lengthAdjust="spacingAndGlyphs" font-size="11" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">programa.clrs</text>
+<rect x="250" y="0" width="775" height="40" fill="rgb(255, 255, 255)"/>
+<rect x="250" y="39" width="775" height="1" fill="rgb(229, 229, 229)"/>
+<rect x="2" y="3" width="12" height="10" rx="1" transform="matrix(1 0 0 1 267 11.5)" fill="none" stroke="rgb(59, 59, 59)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 3v10" transform="matrix(1 0 0 1 267 11.5)" fill="none" stroke="rgb(59, 59, 59)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="274" y="78" textLength="159.09" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">Especificación de requisitos</text>
+<text x="274" y="106.8" textLength="245" lengthAdjust="spacingAndGlyphs" font-size="22" font-weight="600" fill="rgb(31, 31, 31)">Ordenamiento de listas</text>
+<text x="274" y="133.39" textLength="347.13" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">3 requisitos en 2 archivos: 2 funcionales y 1 no funcional</text>
+<rect x="897.58" y="64" width="48" height="26" rx="4" fill="rgb(229, 229, 229)"/>
+<text x="911.83" y="81" textLength="19.5" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59, 59, 59)">MD</text>
+<rect x="951.58" y="64" width="49.42" height="26" rx="4" fill="rgb(229, 229, 229)"/>
+<text x="964.58" y="81" textLength="23.42" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59, 59, 59)">PDF</text>
+<rect x="274" y="165.58" width="727" height="1" fill="rgb(229, 229, 229)"/>
+<text x="274" y="200.58" textLength="54.56" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">Funcional</text>
+<text x="274" y="225.38" class="mono" textLength="64.81" lengthAdjust="spacingAndGlyphs" font-size="18" font-weight="600" fill="rgb(26, 133, 255)">RF-001</text>
+<text x="348.81" y="225.38" textLength="201.63" lengthAdjust="spacingAndGlyphs" font-size="18" font-weight="600" fill="rgb(31, 31, 31)">Ordenar una secuencia</text>
+<text x="274" y="247.67" textLength="123.52" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">programa.clrs, línea 4</text>
+<rect x="953" y="186.58" width="48" height="26" rx="4" fill="rgb(0, 95, 184)"/>
+<text x="973.13" y="203.58" textLength="7.75" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(255, 255, 255)">Ir</text>
+<text x="274" y="277.47" textLength="577.97" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">El programa debe ordenar los enteros de un arreglo de menor a mayor, y conservar los que se</text>
+<text x="274" y="297.61" textLength="46.5" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">repiten.</text>
+<text x="274" y="337.75" textLength="52.16" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="600" fill="rgb(31, 31, 31)">Gestión</text>
+<rect x="274.5" y="348.84" width="150" height="32.5" fill="rgb(0,0,0)" fill-opacity="0.03"/>
+<rect x="275" y="349.34" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="369.34" textLength="50.83" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Atributo</text>
+<rect x="424.5" y="348.84" width="576" height="32.5" fill="rgb(0,0,0)" fill-opacity="0.03"/>
+<rect x="425" y="349.34" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="369.34" textLength="32.67" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Valor</text>
+<rect x="275" y="381.84" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="401.84" textLength="55.66" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Prioridad</text>
+<rect x="425" y="381.84" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="401.84" textLength="23.94" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Alta</text>
+<rect x="275" y="414.34" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="434.34" textLength="42.05" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Estado</text>
+<rect x="425" y="414.34" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="434.34" textLength="60.55" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Aprobado</text>
+<text x="274" y="481.84" textLength="77.11" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="600" fill="rgb(31, 31, 31)">Aceptación</text>
+<rect x="274.5" y="492.94" width="150" height="32.5" fill="rgb(0,0,0)" fill-opacity="0.03"/>
+<rect x="275" y="493.44" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="513.44" textLength="50.83" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Atributo</text>
+<rect x="424.5" y="492.94" width="576" height="32.5" fill="rgb(0,0,0)" fill-opacity="0.03"/>
+<rect x="425" y="493.44" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="513.44" textLength="32.67" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Valor</text>
+<rect x="275" y="525.94" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="545.94" textLength="37.25" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">CA-01</text>
+<rect x="425" y="525.94" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="545.94" textLength="183.61" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Un arreglo vacío queda vacío.</text>
+<rect x="275" y="558.44" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="578.44" textLength="39.89" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">CA-02</text>
+<rect x="425" y="558.44" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="578.44" textLength="308.5" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Los valores repetidos aparecen las mismas veces.</text>
+<text x="274" y="625.94" textLength="131.5" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="600" fill="rgb(31, 31, 31)">Código relacionado</text>
+<rect x="274.5" y="637.03" width="150" height="32.5" fill="rgb(0,0,0)" fill-opacity="0.03"/>
+<rect x="275" y="637.53" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="657.53" textLength="53.72" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Relación</text>
+<rect x="424.5" y="637.03" width="576" height="32.5" fill="rgb(0,0,0)" fill-opacity="0.03"/>
+<rect x="425" y="637.53" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="657.53" textLength="45.06" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600" fill="rgb(31, 31, 31)">Código</text>
+<rect x="275" y="670.03" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="690.03" textLength="97.89" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Implementación</text>
+<rect x="425" y="670.03" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="689.03" class="mono" textLength="148.2" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(0, 95, 184)">OrdenarPorInsercion</text>
+<text x="593.2" y="689.03" textLength="78.8" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">programa.clrs</text>
+<text x="672" y="689.03" textLength="33.59" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">, línea</text>
+<text x="708.97" y="689.03" textLength="12.31" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">18</text>
+<rect x="275" y="702.53" width="149" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="285" y="722.53" textLength="72.92" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(59, 59, 59)">Verificación</text>
+<rect x="425" y="702.53" width="575" height="31.5" fill="none" stroke="rgb(229, 229, 229)" stroke-width="1"/>
+<text x="435" y="721.53" class="mono" textLength="140.41" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="400" fill="rgb(0, 95, 184)">ProbarConRepetidos</text>
+<text x="585.41" y="721.53" textLength="100.64" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">orden.prueba.clrs</text>
+<text x="686.05" y="721.53" textLength="33.59" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">, línea</text>
+<text x="723.02" y="721.53" textLength="7.33" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="400" fill="rgb(59,59,59)" fill-opacity="0.8">2</text>
+<text x="740.34" y="721.53" textLength="56.91" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="600" fill="rgb(56, 138, 52)">Aprobada</text>
+</svg>

@@ -543,14 +543,15 @@ depende de otro repositorio y, aun así, no se queda atrás.
 
 ## 11. Figuras, diagramas y capturas
 
-**Se dibuja todo lo que se pueda dibujar.** Una captura sólo va donde hay que ver una ventana: la portada, los requisitos, las pruebas, el depurador y el
-informe de complejidad.
+**Se dibuja todo lo que se pueda dibujar.** Una captura sólo va donde hay que ver una ventana de VS Code: el editor con su diagrama, las
+pruebas y el depurador.
 
 | Qué | Cómo |
 | --- | --- |
 | **Código y terminal** | Texto de la página. Se ve nítido, se puede copiar y lo lee un lector de pantalla |
 | **Figuras** (`Figure`) | SVG, para lo que cuesta explicar con palabras: un arreglo, una llamada, la memoria. Toman los colores del tema, y lo que se mira va en azul |
 | **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit, sin retocar el dibujo. En oscuro, como el código |
+| **Ventanas de CLRS Kit** (`AppWindow`) | SVG sacado de la ventana de verdad, en claro y en oscuro. Los requisitos y el informe de complejidad |
 | **Capturas** | De la versión que se describe |
 
 Para las figuras:

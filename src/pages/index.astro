@@ -3,10 +3,10 @@ import { Code } from "@astrojs/starlight/components";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { Image } from "astro:assets";
 
-import complexity from "../assets/screenshots/complexity.png";
 import debuggerView from "../assets/screenshots/debugger.png";
 import diagram from "../assets/screenshots/diagram.png";
 import tests from "../assets/screenshots/tests.png";
+import AppWindow from "../components/AppWindow.astro";
 import CardLink from "../components/CardLink.astro";
 
 const PROGRAM = `incluir "clrs.lib.std"
@@ -34,10 +34,6 @@ const REASONS = [
 ];
 
 const VIEWS = [
-    {
-        name: "cost", image: complexity, alt: "Informe de complejidad del ordenamiento por inserción: mejor caso Θ(n), con su explicación y su gráfica",
-        title: "La complejidad de cada función", text: "Con su gráfica y la explicación de cómo se llega a ella."
-    },
     {
         name: "debugger", image: debuggerView, alt: "El depurador detenido en una línea del ciclo, con los valores del arreglo y de las variables",
         title: "El programa, detenido donde quieras", text: "Con lo que vale cada variable en ese momento."
@@ -155,6 +151,13 @@ const VIEWS = [
         <div class="wrap">
             <h2>Lo que verás en el editor</h2>
             <div class="views">
+                <article class="cost">
+                    <div>
+                        <h3>La complejidad de cada función</h3>
+                        <p>En el mejor y en el peor caso, con su gráfica y la explicación de cómo se llega a ella.</p>
+                    </div>
+                    <AppWindow name="complexity" />
+                </article>
                 {VIEWS.map(({ name, image, alt, title, text }) => (
                     <article class={name}>
                         <div>
@@ -253,7 +256,7 @@ const VIEWS = [
 
     @media (min-width: 62rem) {
         .views {
-            grid-template: "cost debugger" auto "cost tests" 1fr / 6fr 7fr;
+            grid-template: "cost cost" auto "debugger tests" auto / 1fr 1fr;
             gap: 2.5rem 3rem;
         }
 

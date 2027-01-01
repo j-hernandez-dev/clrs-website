@@ -44,8 +44,8 @@
     border: 1px solid var(--sl-color-hairline-light);
 }
 
-.sl-markdown-content :is(.drawing, .diagram, .data, .cards) + :not(h2, h3),
-.sl-markdown-content * + :is(.drawing, .diagram) {
+.sl-markdown-content :is(.drawing, .diagram, .app-window, .data, .cards) + :not(h2, h3),
+.sl-markdown-content * + :is(.drawing, .diagram, .app-window) {
     margin-top: 1.25rem;
 }
 

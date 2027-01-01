@@ -1,0 +1,71 @@
+---
+// Las ventanas propias de CLRS Kit, que dibuja scripts/draw-windows.mjs. Cambian con el tema.
+import complexityDark from "../figures/windows/complexity-dark.svg?raw";
+import complexityLight from "../figures/windows/complexity-light.svg?raw";
+import requirementsDark from "../figures/windows/requirements-dark.svg?raw";
+import requirementsLight from "../figures/windows/requirements-light.svg?raw";
+
+const WINDOWS = {
+    complexity: {
+        dark: complexityDark, light: complexityLight,
+        label: "El informe de complejidad del ordenamiento por inserción: en el mejor caso, Θ(n), y en el peor, O(n²), cada uno con su explicación y su gráfica"
+    },
+    requirements: {
+        dark: requirementsDark, light: requirementsLight,
+        label: "La ventana de requisitos: el RF-001, Ordenar una secuencia, con su prioridad, lo que tiene que cumplir, la función que lo implementa y la prueba que lo verifica"
+    }
+};
+
+interface Props { name: keyof typeof WINDOWS }
+
+const { dark, light, label } = WINDOWS[Astro.props.name];
+---
+
+<figure class="app-window" role="img" aria-label={label} data-pagefind-ignore>
+    <div class="dark" aria-hidden="true" set:html={dark} />
+    <div class="light" aria-hidden="true" set:html={light} />
+</figure>
+
+<style>
+    figure {
+        margin: 0;
+        overflow-x: auto;
+        border: 1px solid var(--sl-color-gray-5);
+        border-radius: 0.625rem;
+    }
+
+    div {
+        margin: 0;
+        overflow: hidden;
+    }
+
+    :global([data-theme="light"]) .dark,
+    :global([data-theme="dark"]) .light {
+        display: none;
+    }
+
+    div > :global(svg) {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: var(--__sl-font);
+    }
+
+    div :global(.mono) {
+        font-family: var(--__sl-font-mono);
+        font-variant-ligatures: none;
+    }
+
+    /* En un móvil se deja fuera su panel izquierdo, que ocupa un 24 %, y lo demás se desplaza a un tamaño que se lee. */
+    @media (max-width: 45rem) {
+        div {
+            width: 38rem;
+        }
+
+        div > :global(svg) {
+            width: 131.6%;
+            max-width: none;
+            margin-inline-start: -31.6%;
+        }
+    }
+</style>

@@ -3,6 +3,8 @@ title: Especificador de requisitos
 description: "Reúne lo que tu programa debe cumplir y lo enlaza con el código que lo hace. Se escribe en los comentarios."
 ---
 
+import AppWindow from "../../../components/AppWindow.astro";
+
 Reúne lo que tu programa debe cumplir y lo enlaza con el código que lo hace. Se escribe en los comentarios.
 
 ```requisitos
@@ -23,7 +25,7 @@ OrdenarPorInsercion(A)
 
 Pulsa **Requisitos** y verás el documento, con cada requisito, su estado y sus enlaces:
 
-![La ventana de requisitos, con el requisito RF-001 y el código que lo cumple](../../../assets/screenshots/requirements.png)
+<AppWindow name="requirements" />
 
 - **`#implementa`** dice qué función cumple un requisito, y **`#verifica`**, qué prueba lo comprueba.
 - **Ir** te lleva a la línea donde está escrito.

@@ -43,6 +43,7 @@ Las de «Cómo funciona» se hacen igual, en `src/content/docs/documentacion/`.
 | `<Steps>`, `<Tabs>` | Las de Starlight |
 | `<Figure name="array" />` | Una figura de [`figures.ts`](../src/figures/figures.ts) |
 | `<Diagram name="while" />` | Un diagrama de [`src/figures/diagrams`](../src/figures/diagrams/) |
+| `<AppWindow name="complexity" />` | Una [ventana de CLRS Kit](#las-ventanas-de-clrs-kit) |
 | `<Beside>` alrededor de un código y su diagrama | Uno al lado del otro |
 | `<Flow steps={[["Texto", "insercion.clrs"], …]} />` | Cajas unidas por flechas |
 
@@ -149,7 +150,18 @@ Inter y JetBrains Mono vienen de los paquetes [`@fontsource-variable/inter`](htt
   y ≤, en «extra». Los elige [`InstalledFonts.mjs`](../src/fonts/InstalledFonts.mjs).
 - **Se adelanta uno**, el del texto normal, de 49 KB. Lo hace [`Head.astro`](../src/components/Head.astro).
 
+## Las ventanas de CLRS Kit
+
+La de los requisitos y el informe de complejidad son SVG, en claro y en oscuro. Salen de la ventana de verdad: [`draw-windows.mjs`](../scripts/draw-windows.mjs) la abre
+en un navegador sin pantalla y pasa a SVG todo lo que se ve. Si la ventana cambia, se repite con la carpeta de la extensión y la ruta de Edge o de Chromium:
+
+```text
+EXTENSION=../clrs-kit-esp node scripts/draw-windows.mjs <ruta del navegador>
+```
+
+Lo que enseñan y sus colores están en [`window-examples.mjs`](../scripts/window-examples.mjs). Las enseña [`AppWindow.astro`](../src/components/AppWindow.astro), y en un
+móvil sin su panel izquierdo.
+
 ## Las capturas
 
-Las de `src/assets/screenshots` son de la extensión: si cambia lo que enseñan, hay que repetirlas. Todas menos la de los requisitos están también en la portada de
-su repositorio. Astro las reduce al construir el sitio, así que se guardan a tamaño completo.
+Las de `src/assets/screenshots` son de la extensión: si cambia lo que enseñan, hay que repetirlas. Están también en la portada de su repositorio. Astro las reduce al construir el sitio, así que se guardan a tamaño completo.
