@@ -33,6 +33,9 @@ Con [Astro](https://astro.build) y [Starlight](https://starlight.astro.build). N
 | `npm run dev` | Abre el sitio en `http://localhost:4321` y lo actualiza al guardar |
 | `npm run build` | Lo construye en `dist/` |
 | `npm run preview` | Enseña lo construido |
+| `npm run deploy` | Lo construye y lo sube al servidor que diga `CLRS_SERVER` |
+
+En el servidor lo sirve [Caddy](https://caddyserver.com), con la configuración de [`server/Caddyfile`](server/Caddyfile).
 
 Los datos de la versión que se descarga están en [`src/data/releases.json`](src/data/releases.json). Sin fecha, la página dice que todavía
 no está publicada. CLRS se colorea con la gramática de la extensión, copiada en [`src/syntax`](src/syntax/).

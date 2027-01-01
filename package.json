@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",

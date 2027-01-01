@@ -1,0 +1,36 @@
+# La configuración de Caddy en el servidor: /etc/caddy/Caddyfile. Él mismo consigue y renueva los certificados.
+
+{
+	# HTTP/3 usa un puerto que el cortafuegos no abre.
+	servers {
+		protocols h1 h2
+	}
+}
+
+www.clrs-lang.org {
+	redir https://clrs-lang.org{uri} permanent
+}
+
+clrs-lang.org {
+	# «current» es un enlace a la última versión que se subió.
+	root * /srv/clrs-website/current
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# El nombre de estos archivos cambia con su contenido.
+	@assets path /_astro/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
