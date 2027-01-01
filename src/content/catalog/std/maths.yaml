@@ -1,0 +1,431 @@
+order: 2
+name: Matemáticas
+text: Redondeos, raíces, logaritmos, trigonometría y números al azar.
+functions:
+  Absoluto:
+    text: Quita el signo de un número.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, "El mismo número, nunca negativo"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Absoluto(-7), Absoluto(7)
+    output: 7 7
+    see: [Minimo, Maximo]
+  Minimo:
+    text: Da el menor de dos números.
+    parameters:
+      a: [Número, Un número]
+      b: [Número, El otro]
+    returns: [Número, El menor de los dos]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Minimo(8, 3)
+    output: "3"
+    notes:
+      - "Para el menor de un arreglo, combínala con `Reducir`: `Reducir(A, Minimo, A[0])`."
+    see: [Maximo, Reducir]
+  Maximo:
+    text: Da el mayor de dos números.
+    parameters:
+      a: [Número, Un número]
+      b: [Número, El otro]
+    returns: [Número, El mayor de los dos]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Maximo(8, 3)
+      escribir Reducir([4, 9, 2], Maximo, 0)
+    output: |-
+      8
+      9
+    see: [Minimo, Reducir]
+  Redondear:
+    text: Redondea un número al entero más cercano.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, Un entero]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Redondear(2.4), Redondear(2.5), Redondear(-2.5)
+      escribir Redondear(3.14159 * 100) / 100
+    output: |-
+      2 3 -2
+      3.14
+    notes:
+      - "Justo en medio, sube: `2.5` da `3` y `-2.5` da `-2`."
+      - Para mostrar un número con sus decimales está `Formatear`.
+    see: [Piso, Techo, Truncar, Formatear]
+  Piso:
+    text: Da el entero de abajo.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, El mayor entero que no pasa del número]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Piso(3.9), Piso(-3.1)
+      escribir Piso(7 / 2)
+    output: |-
+      3 -4
+      3
+    notes:
+      - "Es la división entera de los algoritmos del libro: `Piso((inicio + fin) / 2)`."
+    see: [Techo, Truncar, Redondear]
+  Techo:
+    text: Da el entero de arriba.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, El menor entero que no es menor que el número]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Techo(2.1), Techo(-2.1)
+    output: 3 -2
+    see: [Piso, Truncar, Redondear]
+  Truncar:
+    text: Quita los decimales de un número, sin redondear.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, Un entero]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Truncar(2.7), Truncar(-2.7)
+    output: 2 -2
+    notes:
+      - "Con negativos no es igual que `Piso`: `Piso(-2.7)` es `-3`."
+    see: [Piso, Techo, Redondear]
+  RaizCuadrada:
+    text: Calcula la raíz cuadrada de un número.
+    parameters:
+      numero: [Número, Desde cero]
+    returns: [Número, "La raíz. Con un número negativo, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir RaizCuadrada(81)
+      escribir RaizCuadrada(2)
+    output: |-
+      9
+      1.4142135623730951
+    see: [RaizCubica, Exponencial]
+  RaizCubica:
+    text: Calcula la raíz cúbica de un número.
+    parameters:
+      numero: [Número, "Cualquiera, también negativo"]
+    returns: [Número, La raíz]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir RaizCubica(27), RaizCubica(-8)
+    output: 3 -2
+    see: [RaizCuadrada]
+  Exponencial:
+    text: Calcula el número de Euler elevado a otro número.
+    parameters:
+      numero: [Número, El exponente]
+    returns: [Número, El resultado]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Exponencial(0), Exponencial(1)
+    output: 1 2.718281828459045
+    notes:
+      - Para cualquier otra potencia está el operador `^`.
+    see: [LogaritmoN, E]
+  LogaritmoN:
+    text: Calcula el logaritmo natural de un número, que tiene el número de Euler como base.
+    parameters:
+      numero: [Número, Mayor que cero]
+    returns: [Número, "El logaritmo. Con un número negativo, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir LogaritmoN(1)
+      escribir LogaritmoN(E())
+    output: |-
+      0
+      1
+    see: [Logaritmo2, Logaritmo10, Exponencial]
+  Logaritmo10:
+    text: Calcula el logaritmo en base 10 de un número.
+    parameters:
+      numero: [Número, Mayor que cero]
+    returns: [Número, "El logaritmo. Con un número negativo, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Logaritmo10(1000)
+    output: "3"
+    see: [Logaritmo2, LogaritmoN]
+  Logaritmo2:
+    text: Calcula el logaritmo en base 2 de un número.
+    parameters:
+      numero: [Número, Mayor que cero]
+    returns: [Número, "El logaritmo. Con un número negativo, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Logaritmo2(1024)
+    output: "10"
+    notes:
+      - "Dice cuántas veces se puede partir algo por la mitad: los pasos de una búsqueda binaria."
+    see: [Logaritmo10, LogaritmoN, BuscarBinario]
+  Seno:
+    text: Calcula el seno de un ángulo.
+    parameters:
+      radianes: [Número, El ángulo]
+    returns: [Número, Un número de `-1` a `1`]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Seno(0)
+      escribir Redondear(Seno(ARadianes(30)) * 1000) / 1000
+    output: |-
+      0
+      0.5
+    notes:
+      - El ángulo va en radianes. Si lo tienes en grados, conviértelo con `ARadianes`.
+    see: [Coseno, Tangente, Arcoseno, ARadianes]
+  Coseno:
+    text: Calcula el coseno de un ángulo.
+    parameters:
+      radianes: [Número, El ángulo]
+    returns: [Número, Un número de `-1` a `1`]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Coseno(0), Coseno(PI())
+    output: 1 -1
+    notes:
+      - El ángulo va en radianes. Si lo tienes en grados, conviértelo con `ARadianes`.
+    see: [Seno, Tangente, Arcocoseno, ARadianes]
+  Tangente:
+    text: Calcula la tangente de un ángulo.
+    parameters:
+      radianes: [Número, El ángulo]
+    returns: [Número, La tangente]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Tangente(0)
+      escribir Redondear(Tangente(ARadianes(45)))
+    output: |-
+      0
+      1
+    notes:
+      - El ángulo va en radianes. Si lo tienes en grados, conviértelo con `ARadianes`.
+    see: [Seno, Coseno, Arcotangente]
+  Arcoseno:
+    text: Dice qué ángulo tiene ese seno.
+    parameters:
+      numero: [Número, De `-1` a `1`]
+    returns: [Número, "El ángulo en radianes. Fuera de ese intervalo, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Redondear(AGrados(Arcoseno(0.5)))
+    output: "30"
+    see: [Seno, Arcocoseno, AGrados]
+  Arcocoseno:
+    text: Dice qué ángulo tiene ese coseno.
+    parameters:
+      numero: [Número, De `-1` a `1`]
+    returns: [Número, "El ángulo en radianes. Fuera de ese intervalo, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Redondear(AGrados(Arcocoseno(0.5)))
+    output: "60"
+    see: [Coseno, Arcoseno, AGrados]
+  Arcotangente:
+    text: Dice qué ángulo tiene esa tangente.
+    parameters:
+      numero: [Número, La tangente]
+    returns: [Número, "El ángulo en radianes, entre `-PI() / 2` y `PI() / 2`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir AGrados(Arcotangente(1))
+    output: "45"
+    notes:
+      - Para el ángulo de un punto está `Arcotangente2`, que distingue hacia dónde mira.
+    see: [Arcotangente2, Tangente, AGrados]
+  Arcotangente2:
+    text: Dice el ángulo de un punto, medido desde el eje horizontal.
+    parameters:
+      y: [Número, La altura del punto]
+      x: [Número, Su posición horizontal]
+    returns: [Número, "El ángulo en radianes, entre `-PI()` y `PI()`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir AGrados(Arcotangente2(1, 1))
+      escribir AGrados(Arcotangente2(1, -1))
+      escribir AGrados(Arcotangente2(1, 0))
+    output: |-
+      45
+      135
+      90
+    notes:
+      - Primero va la `y`. A diferencia de `Arcotangente(y / x)`, distingue los cuatro cuadrantes y admite `x = 0`.
+    see: [Arcotangente, AGrados]
+  SenoHiperbolico:
+    text: Calcula el seno hiperbólico de un número.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, El resultado]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir SenoHiperbolico(0), SenoHiperbolico(1)
+    output: 0 1.1752011936438014
+    see: [CosenoHiperbolico, TangenteHiperbolica, ArcosenoHiperbolico]
+  CosenoHiperbolico:
+    text: Calcula el coseno hiperbólico de un número.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, "El resultado, desde `1`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir CosenoHiperbolico(0), CosenoHiperbolico(1)
+    output: 1 1.5430806348152437
+    see: [SenoHiperbolico, TangenteHiperbolica, ArcocosenoHiperbolico]
+  TangenteHiperbolica:
+    text: Calcula la tangente hiperbólica de un número.
+    parameters:
+      numero: [Número, El número]
+    returns: [Número, Un número entre `-1` y `1`]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir TangenteHiperbolica(0), TangenteHiperbolica(1)
+    output: 0 0.7615941559557649
+    see: [SenoHiperbolico, CosenoHiperbolico, ArcotangenteHiperbolica]
+  ArcosenoHiperbolico:
+    text: Dice qué número tiene ese seno hiperbólico.
+    parameters:
+      numero: [Número, El seno hiperbólico]
+    returns: [Número, El número]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ArcosenoHiperbolico(0), ArcosenoHiperbolico(1)
+    output: 0 0.881373587019543
+    see: [SenoHiperbolico, ArcocosenoHiperbolico]
+  ArcocosenoHiperbolico:
+    text: Dice qué número tiene ese coseno hiperbólico.
+    parameters:
+      numero: [Número, Desde `1`]
+    returns: [Número, "El número. Por debajo de `1`, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ArcocosenoHiperbolico(1), ArcocosenoHiperbolico(2)
+    output: 0 1.3169578969248166
+    see: [CosenoHiperbolico, ArcosenoHiperbolico]
+  ArcotangenteHiperbolica:
+    text: Dice qué número tiene esa tangente hiperbólica.
+    parameters:
+      numero: [Número, Entre `-1` y `1`]
+    returns: [Número, "El número. En los extremos, `-Infinity` e `Infinity`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ArcotangenteHiperbolica(0), ArcotangenteHiperbolica(0.5)
+    output: 0 0.5493061443340548
+    see: [TangenteHiperbolica, ArcosenoHiperbolico]
+  ARadianes:
+    text: Convierte un ángulo de grados a radianes.
+    parameters:
+      grados: [Número, El ángulo en grados]
+    returns: [Número, El ángulo en radianes]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ARadianes(180)
+    output: "3.141592653589793"
+    see: [AGrados, Seno, PI]
+  AGrados:
+    text: Convierte un ángulo de radianes a grados.
+    parameters:
+      radianes: [Número, El ángulo en radianes]
+    returns: [Número, El ángulo en grados]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir AGrados(PI() / 2)
+    output: "90"
+    see: [ARadianes, PI]
+  PI:
+    text: Da el número pi, la relación entre una circunferencia y su diámetro.
+    returns: [Número, "`3.141592653589793`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      radio = 2
+      escribir PI() * radio ^ 2
+    output: "12.566370614359172"
+    notes:
+      - Lleva paréntesis, como cualquier función.
+    see: [E, ARadianes]
+  E:
+    text: Da el número de Euler, la base del logaritmo natural.
+    returns: [Número, "`2.718281828459045`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir E()
+    output: "2.718281828459045"
+    see: [PI, Exponencial, LogaritmoN]
+  Aleatorio:
+    text: Da un número al azar, con decimales.
+    parameters:
+      minimo: [Número, Desde dónde. Puede salir]
+      maximo: [Número, Hasta dónde. Nunca sale]
+    returns: [Número, Un número distinto cada vez]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      dado = Piso(Aleatorio(1, 7))
+      escribir dado >= 1 y dado <= 6
+    output: VERDAD
+    notes:
+      - "Para un entero, combínala con `Piso` y suma uno al máximo: un dado es `Piso(Aleatorio(1, 7))`."
+    see: [Piso]

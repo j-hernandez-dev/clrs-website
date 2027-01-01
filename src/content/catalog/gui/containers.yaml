@@ -1,0 +1,110 @@
+order: 2
+name: Contenedores
+text: Meter un componente dentro de otro, y sacarlo.
+functions:
+  Contener:
+    text: Mete un componente en un contenedor que sólo admite uno, como una ventana.
+    parameters:
+      contenedor: [Identificador, Dónde va]
+      componente: [Identificador, Lo que se mete]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Caja("contenido", "vertical", 12)
+      Contener("principal", "contenido")
+    notes:
+      - Para poner varios, mete una `Caja` y añádelos en ella con `Anexar`.
+    errors:
+      - El contenedor ya tiene algo, o el componente ya está en otro sitio.
+    see: [Anexar, Quitar]
+  Quitar:
+    text: Saca un componente de donde está.
+    parameters:
+      contenedor: [Identificador, Dónde está]
+      componente: [Identificador, Lo que se saca]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Caja("contenido", "vertical", 12)
+      Etiqueta("aviso", "Hola")
+      Anexar("contenido", "aviso")
+      Quitar("contenido", "aviso")
+    notes:
+      - El componente sigue existiendo, con sus propiedades, y se puede poner en otro sitio.
+    errors:
+      - El componente no está ahí.
+    see: [Contener, Anexar, Ocultar]
+  Anexar:
+    text: Añade un componente al final de un contenedor.
+    parameters:
+      contenedor: [Identificador, Dónde va]
+      componente: [Identificador, Lo que se añade]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Caja("contenido", "vertical", 12)
+      Etiqueta("pregunta", "¿Cómo te llamas?")
+      CampoEntrada("nombre")
+      Anexar("contenido", "pregunta")
+      Anexar("contenido", "nombre")
+    errors:
+      - El componente ya está en otro sitio. Antes hay que sacarlo con `Quitar`.
+    see: [Preponer, Contener, Quitar]
+  Preponer:
+    text: Añade un componente al principio de un contenedor.
+    parameters:
+      contenedor: [Identificador, Dónde va]
+      componente: [Identificador, Lo que se añade]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Caja("contenido", "vertical", 12)
+      Boton("aceptar", "Aceptar")
+      Encabezado("titulo", "Registro")
+      Anexar("contenido", "aceptar")
+      Preponer("contenido", "titulo")
+    errors:
+      - El componente ya está en otro sitio. Antes hay que sacarlo con `Quitar`.
+    see: [Anexar, Quitar]
+  Colocar:
+    text: Pone un componente en una celda de una cuadrícula.
+    parameters:
+      contenedor: [Identificador, La `Cuadricula`]
+      componente: [Identificador, Lo que se coloca]
+      columna: [Número, "La columna, desde cero"]
+      fila: [Número, "La fila, desde cero"]
+      ancho: [Número, Cuántas columnas ocupa]
+      alto: [Número, Cuántas filas ocupa]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cuadricula("teclado")
+      Boton("uno", "1")
+      Boton("dos", "2")
+      Boton("cero", "0")
+      Colocar("teclado", "uno", 0, 0, 1, 1)
+      Colocar("teclado", "dos", 1, 0, 1, 1)
+      Colocar("teclado", "cero", 0, 1, 2, 1)
+    errors:
+      - El ancho o el alto son menores que `1`.
+    see: [Cuadricula, Anexar]
+  AgregarSeccion:
+    text: Añade una página a unas pestañas o una sección a un acordeón.
+    parameters:
+      contenedor: [Identificador, Las `Pestanas` o el `Acordeon`]
+      titulo: [Cadena, Lo que dice su título]
+      contenido: [Identificador, El componente que enseña]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Pestanas("fichas")
+      Etiqueta("datos", "Nombre y edad")
+      Etiqueta("notas", "Sin notas")
+      AgregarSeccion("fichas", "Datos", "datos")
+      AgregarSeccion("fichas", "Notas", "notas")
+    notes:
+      - Para retirarla se usa `Quitar` con su contenido.
+    errors:
+      - El título está vacío.
+    see: [Pestanas, Acordeon, Quitar]

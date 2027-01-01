@@ -6,25 +6,108 @@ Cómo está hecho. Cómo tiene que verse y organizarse lo dice el [sistema de id
 
 | Página | Archivo |
 | --- | --- |
-| `/` | `src/pages/index.astro` |
-| `/descargar/` | `src/pages/descargar.astro` |
+| `/` y `/descargar/` | `src/pages/index.astro` y `descargar.astro` |
+| `/aprendizaje/` | `src/pages/aprendizaje/index.astro` |
+| Una lección | `src/content/docs/aprendizaje/*.md` |
+| `/documentacion/` y `/documentacion/funciones/` | `src/pages/documentacion/index.astro` y `funciones.astro` |
+| «Cómo funciona» | `src/content/docs/documentacion/*.md` |
+| Una biblioteca | `src/pages/documentacion/[library]/index.astro` |
+| Un grupo, una función o un componente | `src/pages/documentacion/[library]/[entry].astro` |
 | La de una dirección que no existe | `src/pages/404.astro` |
 
-Las tres ocupan todo el ancho: usan la plantilla `splash` de Starlight y escriben su propio título. `isWide`, en
-[`isWide.ts`](../src/components/isWide.ts), las distingue de las de la documentación, que tendrán el índice a un lado.
+Inicio, Descargar y la de error ocupan todo el ancho: usan la plantilla `splash` de Starlight y escriben su propio título. `isWide`, en
+[`isWide.ts`](../src/components/isWide.ts), las distingue de las demás, que tienen el panel a un lado.
 
-Una página de documentación es un archivo Markdown en `src/content/docs/`. Todavía no hay ninguna, y por eso el buscador está apagado
-(`pagefind`, en [`astro.config.mjs`](../astro.config.mjs)). Mientras tanto, la de inicio enlaza a los documentos del SDK en GitHub.
+El texto está en el sitio. No se enlaza a los documentos de los repositorios, para que ningún enlace se rompa si cambian.
+
+## Añadir o cambiar una lección
+
+1. Escribe un archivo en `src/content/docs/aprendizaje/`, con `title` y `description`. El primer párrafo es la presentación, y se ve más grande. Si usa
+   alguna [pieza](#las-piezas-del-texto), termina en `.mdx`.
+2. Añade su nombre, sin extensión, al grupo que le toca en [`navigation.ts`](../src/data/navigation.ts). De ahí salen el panel y el orden de lectura. Si falta una
+   página, o si una no está en ningún grupo, el sitio no se construye y lo dice.
+3. Ejecuta [`npm run check`](#comprobarlo).
+
+Las de «Cómo funciona» se hacen igual, en `src/content/docs/documentacion/`.
+
+### Las piezas del texto
+
+| Se escribe | Se ve |
+| --- | --- |
+| Un bloque `clrs` | Código, con los colores de la extensión |
+| Un bloque `salida`, justo después | Lo que escribe ese programa, pegado debajo |
+| Un bloque `terminal` | Órdenes para copiar |
+| Un bloque `sesion`, con las órdenes detrás de `$` | Una conversación con la terminal |
+| Un bloque `requisitos` | Código con las etiquetas de los requisitos en color |
+| `:::note[Título]`, `:::tip`, `:::caution` | Un aviso |
+| `<Steps>`, `<Tabs>` | Las de Starlight |
+| `<Figure name="array" />` | Una figura de [`figures.ts`](../src/figures/figures.ts) |
+| `<Diagram name="while" />` | Un diagrama de [`src/figures/diagrams`](../src/figures/diagrams/) |
+| `<Beside>` alrededor de un código y su diagrama | Uno al lado del otro |
+| `<Flow steps={[["Texto", "insercion.clrs"], …]} />` | Cajas unidas por flechas |
+
+Un diagrama nuevo se exporta desde CLRS Kit con **Exportar diagrama de flujo**. Después se le quitan el título y la letra, se le da un identificador propio y un
+`aria-label`, y se añade a [`Diagram.astro`](../src/components/Diagram.astro).
+
+## El catálogo
+
+Cada biblioteca tiene un archivo en [`src/content/catalog/`](../src/content/catalog/), y cada grupo, otro en su carpeta. Así es una función:
+
+```yaml
+functions:
+  Repetir:
+    text: Escribe un texto varias veces seguidas.
+    parameters:
+      cadena: [Cadena, Lo que se repite]
+      veces: [Número, Cuántas veces]
+    returns: [Cadena, "El texto repetido. Con `0`, `\"\"`"]
+    cost: Crece con lo que mide el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Repetir("=", 12)
+    output: ============
+    notes: []
+    errors: [El primer argumento no es una cadena.]
+    see: [RellenarInicio, RellenarFin]
+```
+
+- **Los textos** admiten `` `código` `` y `**negrita**`.
+- **Un procedimiento** no tiene `returns`. Un componente está en `components`, y tiene además `properties`, `events` y `actions`.
+- **Qué puede llevar cada uno** está en [`content.config.ts`](../src/content.config.ts). Un campo mal escrito detiene la construcción.
+- **Las direcciones** salen del nombre: `IndiceDe` es `/documentacion/std/indice-de/`.
+
+## Comprobarlo
+
+```text
+npm run check
+```
+
+| Archivo | Qué comprueba |
+| --- | --- |
+| [`check-content.mjs`](../scripts/check-content.mjs) | Ejecuta cada ejemplo con CLRS SDK y compara lo que escribe con lo que dice la página. Compara también el catálogo: qué funciones hay, qué reciben y qué devuelven |
+| [`check-links.mjs`](../scripts/check-links.mjs) | Después de construir el sitio, que cada enlace lleve a algo que existe y que los de fuera sean los previstos |
+
+Usa el `clrs` instalado, o el que diga la variable `CLRS`. Los ejemplos de ventanas se ejecutan como pruebas, así que no abren ninguna. Los que abren un diálogo y
+esperan a una persona sólo se compilan, y los que usan `leer` no se comprueban.
 
 ## Los componentes
 
-Cada uno sustituye al de Starlight que se llama igual. Los que no cambian nada en una página de documentación usan el original.
+Estos sustituyen a los de Starlight que se llaman igual:
 
 | Componente | Qué cambia |
 | --- | --- |
-| `Header` | Los enlaces de arriba. Empieza y termina donde el contenido |
+| `Head` | Añade las letras |
+| `Header` | Los cuatro apartados |
+| `PageFrame` | El menú del móvil está en todas las páginas |
+| `Sidebar` | El panel de cada apartado, con el filtro de funciones. Sus ramas las dibuja `SidebarTree` |
+| `PageTitle` | El camino hasta la página y de qué clase es |
 | `Footer` | El pie de las páginas de todo el ancho |
-| `PageTitle`, `ContentPanel`, `MarkdownContent` | En las de todo el ancho, no ponen el título ni los márgenes |
+| `ContentPanel`, `MarkdownContent` | En las de todo el ancho, no ponen márgenes |
+
+[`routeData.ts`](../src/routeData.ts) da a cada página el panel de su apartado, su camino y las páginas anterior y siguiente.
+
+El buscador es el de Starlight, [Pagefind](https://pagefind.app). Su índice se crea al construir el sitio, así que mientras se edita no funciona.
 
 ## La descarga
 
@@ -52,10 +135,21 @@ La versión del SDK está en [`src/data/releases.json`](../src/data/releases.jso
 - [`site.css`](../src/styles/site.css) tiene el foco, los retoques a la documentación de Starlight y lo que comparten las páginas de todo el ancho: márgenes,
   botones, paneles y tablas.
 - El código siempre es oscuro. Sus colores están en [`CodeTheme.mjs`](../src/syntax/CodeTheme.mjs).
+- Lo que no es CLRS, como lo que contesta la terminal, se colorea con las gramáticas de [`OutputGrammars.mjs`](../src/syntax/OutputGrammars.mjs).
 - CLRS se colorea con la gramática de la extensión, copiada en [`clrs.tmLanguage.json`](../src/syntax/clrs.tmLanguage.json). Si cambia allí, hay
   que volver a copiarla.
 
-## Las imágenes
+## Las letras
 
-Las capturas de `src/assets/screenshots` son las de la extensión: si cambia lo que enseñan, se cambian en los dos sitios. Astro las reduce al
-construir el sitio, así que se guardan a tamaño completo.
+Inter y JetBrains Mono vienen de los paquetes [`@fontsource-variable/inter`](https://www.npmjs.com/package/@fontsource-variable/inter) y
+[`@fontsource-variable/jetbrains-mono`](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono), los dos con licencia OFL. Están en `fonts`, en
+[`astro.config.mjs`](../astro.config.mjs), y se publican con el sitio.
+
+- **Sólo van los alfabetos que se usan.** Cada uno es un archivo, que el navegador baja si la página tiene alguno de sus signos: la Θ está en el griego, y →
+  y ≤, en «extra». Los elige [`InstalledFonts.mjs`](../src/fonts/InstalledFonts.mjs).
+- **Se adelanta uno**, el del texto normal, de 49 KB. Lo hace [`Head.astro`](../src/components/Head.astro).
+
+## Las capturas
+
+Las de `src/assets/screenshots` son de la extensión: si cambia lo que enseñan, hay que repetirlas. Todas menos la de los requisitos están también en la portada de
+su repositorio. Astro las reduce al construir el sitio, así que se guardan a tamaño completo.

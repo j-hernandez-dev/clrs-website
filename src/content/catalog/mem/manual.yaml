@@ -1,0 +1,277 @@
+order: 1
+name: Memoria manual
+text: Reservar, usar y liberar bloques por tu cuenta.
+functions:
+  Reservar:
+    text: Reserva un bloque de memoria y da un puntero a su comienzo.
+    parameters:
+      tipo: [Tipo o Estructura, De qué es cada elemento]
+      cantidad: [Número, "Cuántos. Sin ella, uno"]
+    returns: [Puntero o NULO, "Un puntero, o `NULO` si no hay memoria"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 2)
+      datos[0] = 7
+      datos[1] = 9
+      escribir datos[0] + datos[1]
+      Liberar(datos)
+    output: "16"
+    notes:
+      - "Los elementos empiezan sin valor: leer uno antes de guardarlo es un error. Para empezar con ceros está `ReservarEnCero`."
+      - Hay que terminarlo con `Liberar`. Si se te olvida, al final del programa sale un aviso.
+    errors:
+      - La cantidad no es un entero desde cero.
+    see: [Liberar, ReservarEnCero, ReservarConPropiedad]
+  ReservarEnCero:
+    text: Reserva un bloque de memoria lleno de ceros.
+    parameters:
+      tipo: [Tipo o Estructura, De qué es cada elemento]
+      cantidad: [Número, "Cuántos. Sin ella, uno"]
+    returns: [Puntero o NULO, "Un puntero, o `NULO` si no hay memoria"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      contadores = ReservarEnCero(Natural16, 3)
+      contadores[1] = contadores[1] + 1
+      escribir contadores[0], contadores[1]
+      Liberar(contadores)
+    output: 0 1
+    notes:
+      - Un campo lógico empieza en `FALSO`, y uno de tipo `Puntero`, en `NULO`.
+    errors:
+      - La cantidad no es un entero desde cero.
+    see: [Reservar, RellenarMemoria]
+  ReservarAlineado:
+    text: Reserva un bloque que empieza en una dirección múltiplo de un número.
+    parameters:
+      tipo: [Tipo o Estructura, De qué es cada elemento]
+      cantidad: [Número, "Cuántos. Sin ella, uno"]
+      alineacion: [Número, De qué número es múltiplo la dirección]
+    returns: [Puntero o NULO, "Un puntero, o `NULO` si no hay memoria"]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.mem"
+
+      datos = ReservarAlineado(Entero32, 4, 64)
+      escribir TipoDe(datos)
+      Liberar(datos)
+    output: puntero
+    notes:
+      - "Hace falta pocas veces: casi siempre basta con `Reservar`."
+    errors:
+      - La alineación no es una potencia de dos.
+    see: [Reservar, Alineacion]
+  Redimensionar:
+    text: Cambia el tamaño de un bloque y conserva lo que cabe.
+    parameters:
+      bloque: [Puntero, El bloque]
+      cantidad: [Número, Cuántos elementos tendrá]
+    returns: [Puntero o NULO, "Un puntero al bloque con su nuevo tamaño, o `NULO` si no hay memoria"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 2)
+      datos[0] = 5
+      datos[1] = 6
+      datos = Redimensionar(datos, 3)
+      datos[2] = 7
+      escribir datos[0], datos[2]
+      Liberar(datos)
+    output: 5 7
+    notes:
+      - "Guarda lo que devuelve: los punteros anteriores dejan de servir, aunque el bloque no se mueva."
+    errors:
+      - El puntero no lleva al comienzo del bloque.
+    see: [Reservar, CopiarMemoria]
+  Liberar:
+    text: Devuelve la memoria de un bloque.
+    parameters:
+      bloque: [Puntero o NULO, El bloque. Con `NULO` no hace nada]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32)
+      datos[0] = 1
+      Liberar(datos)
+      escribir MemoriaEnUso()
+    output: "0"
+    notes:
+      - Después no sirve ningún puntero a ese bloque. Usarlo es un error que dice en qué línea se liberó.
+    errors:
+      - El bloque ya estaba liberado.
+      - El puntero no lleva al comienzo del bloque.
+    see: [Reservar, ReservarConPropiedad]
+  Direccion:
+    text: Da un puntero a una posición de un bloque o a un campo.
+    parameters:
+      posicion: [Posición, "Como `datos[2]` o `p.clave`"]
+    returns: [Puntero, El puntero]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 3)
+      datos[2] = 9
+      ultimo = Direccion(datos[2])
+      escribir *ultimo
+      Liberar(datos)
+    output: "9"
+    notes:
+      - "`*ultimo` lee lo que hay donde apunta."
+    errors:
+      - Lo que recibe es una variable, que no está en esta memoria.
+    see: [Reservar]
+  Tamano:
+    text: Dice cuántos bytes ocupa un tipo, una estructura o un bloque.
+    parameters:
+      algo: ["Tipo, Estructura o Puntero", Lo que se mide]
+    returns: [Número, Los bytes]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      Registro
+          activo: Logico
+          saldo: Entero32
+
+      escribir Tamano(Entero32), Tamano(Registro)
+    output: 4 8
+    notes:
+      - "Una estructura puede ocupar más que la suma de sus campos: entre ellos quedan huecos para que cada uno empiece donde debe."
+    see: [Alineacion, Desplazamiento]
+  Alineacion:
+    text: Dice de qué número es múltiplo la dirección de un tipo.
+    parameters:
+      tipo: [Tipo o Estructura, Lo que se mide]
+    returns: [Número, El número]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      escribir Alineacion(Entero8), Alineacion(Real64)
+    output: 1 8
+    notes:
+      - La de una estructura es la mayor de sus campos.
+    see: [Tamano, Desplazamiento]
+  Desplazamiento:
+    text: Dice en qué byte de una estructura empieza un campo.
+    parameters:
+      campo: [Campo, "Con su estructura, como `Registro.saldo`"]
+    returns: [Número, El número de bytes desde el comienzo]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      Registro
+          activo: Logico
+          saldo: Entero32
+
+      escribir Desplazamiento(Registro.saldo)
+    output: "4"
+    see: [Tamano, Alineacion]
+  CopiarMemoria:
+    text: Copia elementos de un bloque a otro del mismo tipo.
+    parameters:
+      destino: [Puntero, Dónde se guardan]
+      origen: [Puntero, De dónde se leen]
+      cantidad: [Número, Cuántos elementos]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = Reservar(Entero32, 2)
+      b = Reservar(Entero32, 2)
+      a[0] = 4
+      a[1] = 8
+      CopiarMemoria(b, a, 2)
+      escribir b[0], b[1]
+      Liberar(a)
+      Liberar(b)
+    output: 4 8
+    notes:
+      - Cuenta elementos, no bytes.
+      - También copia una estructura entera.
+    errors:
+      - Las dos zonas se pisan. Para eso está `MoverMemoria`.
+      - Los bloques son de tipos distintos, o no hay tantos elementos.
+    see: [MoverMemoria, Clonar]
+  MoverMemoria:
+    text: Copia elementos aunque las dos zonas se pisen.
+    parameters:
+      destino: [Puntero, Dónde se guardan]
+      origen: [Puntero, De dónde se leen]
+      cantidad: [Número, Cuántos elementos]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 4)
+      para i = 0 hasta 3
+          datos[i] = i + 1
+
+      MoverMemoria(datos + 1, datos, 3)
+      escribir datos[0], datos[1], datos[2], datos[3]
+      Liberar(datos)
+    output: 1 1 2 3
+    notes:
+      - Sirve para desplazar elementos dentro de un mismo bloque.
+    errors:
+      - Los bloques son de tipos distintos, o no hay tantos elementos.
+    see: [CopiarMemoria]
+  RellenarMemoria:
+    text: Guarda el mismo valor en varios elementos.
+    parameters:
+      destino: [Puntero, Dónde se empieza]
+      valor: [Valor, Lo que se guarda]
+      cantidad: [Número, Cuántos elementos]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 3)
+      RellenarMemoria(datos, 7, 3)
+      escribir datos[0], datos[2]
+      Liberar(datos)
+    output: 7 7
+    notes:
+      - Cuenta elementos, no bytes.
+    errors:
+      - El valor no cabe en el tipo del bloque.
+    see: [ReservarEnCero, CopiarMemoria]
+  CompararMemoria:
+    text: Compara elementos de dos bloques, uno a uno.
+    parameters:
+      a: [Puntero, Un bloque]
+      b: [Puntero, El otro]
+      cantidad: [Número, Cuántos elementos]
+    returns: [Número, "`0` si son iguales. Si no, `-1` o `1`, según cuál es menor en la primera diferencia"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = Reservar(Entero32, 2)
+      b = Reservar(Entero32, 2)
+      RellenarMemoria(a, 5, 2)
+      RellenarMemoria(b, 5, 2)
+      b[1] = 9
+      escribir CompararMemoria(a, b, 1), CompararMemoria(a, b, 2)
+      Liberar(a)
+      Liberar(b)
+    output: 0 -1
+    errors:
+      - Algún elemento no tiene valor todavía.
+    see: [CopiarMemoria, BuscarEnMemoria]
+  BuscarEnMemoria:
+    text: Busca un valor en un bloque.
+    parameters:
+      origen: [Puntero, Dónde se empieza]
+      valor: [Valor, Lo que se busca]
+      cantidad: [Número, En cuántos elementos]
+    returns: [Puntero o NULO, "Un puntero al primero que lo tiene, o `NULO`"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 3)
+      datos[0] = 4
+      datos[1] = 8
+      datos[2] = 15
+      encontrado = BuscarEnMemoria(datos, 8, 3)
+      escribir encontrado - datos
+      Liberar(datos)
+    output: "1"
+    notes:
+      - Al restar dos punteros del mismo bloque sale la posición.
+    see: [CompararMemoria]

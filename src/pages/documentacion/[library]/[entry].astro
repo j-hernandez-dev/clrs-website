@@ -1,0 +1,134 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import DataTable from "../../../components/DataTable.astro";
+import { type CatalogFunction, type CatalogGroup, findRelated, getLibraries } from "../../../data/catalog";
+import { inline, plain } from "../../../data/inline";
+
+export async function getStaticPaths() {
+    return (await getLibraries()).flatMap(library => library.groups.flatMap(group => [
+        { params: { library: library.id, entry: group.id }, props: { libraryId: library.id, groupId: group.id } },
+        ...group.functions.map(({ id }) => ({ params: { library: library.id, entry: id }, props: { libraryId: library.id, groupId: group.id, functionId: id } }))
+    ]));
+}
+
+const { libraryId, groupId, functionId } = Astro.props;
+const libraries = await getLibraries();
+const library = libraries.find(({ id }) => id === libraryId)!;
+const group: CatalogGroup = library.groups.find(({ id }) => id === groupId)!;
+const item: CatalogFunction | undefined = group.functions.find(({ id }) => id === functionId);
+const related = item ? findRelated(libraries, item) : [];
+const actions = item ? findRelated(libraries, { ...item, see: item.actions ?? [] }) : [];
+
+const catalog = { label: "Documentación", href: "/documentacion/" };
+const home = { label: library.name, href: library.href };
+
+Astro.locals.heading = item
+    ? { kind: item.kind, isName: true, crumbs: [catalog, home, { label: group.name, href: group.href }] }
+    : { kind: `Grupo de ${library.name}`, crumbs: [catalog, home] };
+
+const parameters = Object.entries(item?.parameters ?? {});
+const sections = item ? [
+    { slug: "parametros", text: "Parámetros", shown: parameters.length > 0 },
+    { slug: "devuelve", text: "Devuelve", shown: item.returns !== undefined },
+    { slug: "ejemplo", text: "Ejemplo", shown: item.example !== undefined },
+    { slug: "propiedades", text: "Propiedades", shown: (item.properties ?? []).length > 0 },
+    { slug: "eventos", text: "Eventos", shown: (item.events ?? []).length > 0 },
+    { slug: "acciones", text: "Acciones", shown: actions.length > 0 },
+    { slug: "comentarios", text: "Comentarios", shown: item.notes.length > 0 },
+    { slug: "errores", text: "Cuándo falla", shown: item.errors.length > 0 },
+    { slug: "tambien", text: "Consulta también", shown: related.length > 0 }
+].filter(({ shown }) => shown) : [];
+const has = (slug: string) => sections.some(section => section.slug === slug);
+const hasCost = group.functions.some(({ cost }) => cost !== undefined);
+---
+
+<StarlightPage
+    frontmatter={{ title: item?.name ?? group.name, description: plain(item?.text ?? group.text) }}
+    headings={sections.map(({ slug, text }) => ({ depth: 2, slug, text }))}
+>
+    {item ? (
+        <>
+            <p set:html={inline(item.text)} />
+            <div class="signature"><Code code={item.signature} lang="clrs" frame="none" /></div>
+            <dl>
+                <dt>Biblioteca</dt><dd><code>{`incluir "${library.name}"`}</code></dd>
+                {item.cost && <><dt>Costo</dt><dd>{item.cost}</dd></>}
+            </dl>
+
+            {has("parametros") && (
+                <>
+                    <h2 id="parametros">Parámetros</h2>
+                    <DataTable head={["Nombre", "Tipo", "Qué es"]} rows={parameters.map(([name, [type, text]]) => [`\`${name}\``, type, text])} />
+                </>
+            )}
+            {item.returns && <><h2 id="devuelve">Devuelve</h2><p set:html={inline(`**${item.returns[0]}.** ${item.returns[1]}.`)} /></>}
+            {item.example && (
+                <>
+                    <h2 id="ejemplo">Ejemplo</h2>
+                    <Code code={item.example} lang="clrs" frame="none" />
+                    {item.output && <Code code={item.output} lang="salida" frame="none" />}
+                </>
+            )}
+            {has("propiedades") && (
+                <>
+                    <h2 id="propiedades">Propiedades</h2>
+                    <DataTable head={["Nombre", "Qué es", "Valores", "Al crearlo"]} rows={(item.properties ?? []).map(([name, ...rest]) => [`\`${name}\``, ...rest])} />
+                </>
+            )}
+            {has("eventos") && (
+                <>
+                    <h2 id="eventos">Eventos</h2>
+                    <DataTable head={["Nombre", "Recibe la función", "Cuándo"]} rows={(item.events ?? []).map(([name, given, when]) => [`\`${name}\``, `\`${given}\``, when])} />
+                </>
+            )}
+            {item.kind === "Componente" && <p>Además tiene lo que <a href="/documentacion/gui/comunes/">comparten los componentes que se ven</a>.</p>}
+            {has("acciones") && (
+                <>
+                    <h2 id="acciones">Acciones</h2>
+                    <ul>{actions.map(({ name, href, text }) => <li><a href={href}><code>{name}</code></a>: <Fragment set:html={inline(text)} /></li>)}</ul>
+                </>
+            )}
+            {has("comentarios") && <><h2 id="comentarios">Comentarios</h2><ul>{item.notes.map(note => <li set:html={inline(note)} />)}</ul></>}
+            {has("errores") && <><h2 id="errores">Cuándo falla</h2><ul>{item.errors.map(error => <li set:html={inline(error)} />)}</ul></>}
+            {has("tambien") && (
+                <div data-pagefind-ignore>
+                    <h2 id="tambien">Consulta también</h2>
+                    <ul>{related.map(({ name, href, text }) => <li><a href={href}><code>{name}</code></a>: <Fragment set:html={inline(text)} /></li>)}</ul>
+                </div>
+            )}
+        </>
+    ) : (
+        <>
+            <p set:html={inline(group.text)} />
+            <DataTable
+                head={[group.functions[0]?.kind === "Componente" ? "Componente" : "Función", "Qué hace", ...hasCost ? ["Costo"] : []]}
+                rows={group.functions.map(({ name, text, cost }) => [`\`${name}\``, text, ...hasCost ? [cost ?? ""] : []])}
+                links={group.functions.map(({ href }) => href)}
+            />
+        </>
+    )}
+</StarlightPage>
+
+<style>
+    dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.25rem 1.5rem;
+        font-size: var(--sl-text-sm);
+    }
+
+    dl > * {
+        margin: 0;
+    }
+
+    dt {
+        color: var(--sl-color-gray-3);
+        font-weight: 400;
+    }
+
+    dd {
+        color: var(--sl-color-white);
+    }
+</style>

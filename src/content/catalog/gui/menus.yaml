@@ -1,0 +1,166 @@
+order: 7
+name: Menús y navegación
+text: Menús, pestañas y barras.
+components:
+  BarraMenu:
+    text: La barra de menús de una ventana. Se añade al principio de su `Caja` principal.
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Caja("contenido", "vertical", 0)
+      BarraMenu("barra")
+      Menu("archivo", "Archivo", ["Abrir", "Guardar"])
+      Anexar("barra", "archivo")
+      Anexar("contenido", "barra")
+      Contener("principal", "contenido")
+    properties:
+      - [cantidad, Cuántos menús tiene, Entero desde 0. Sólo se lee, "`0`"]
+    actions: [Anexar, Preponer, Quitar]
+    notes:
+      - Sólo admite `Menu`.
+      - Un menú que se quita queda libre, con sus propiedades y sus conexiones. Los que siguen en ella se cierran con ella.
+      - "`Enfocar` lleva el teclado al primer título que se puede abrir."
+    see: [Menu, MenuContextual, BarraHerramientas]
+  Menu:
+    text: "Un menú de una `BarraMenu`. Fuera de ella no se ve: no tiene propiedades comunes ni va en una `Caja`."
+    parameters:
+      id: *a1
+      titulo: [Cadena, Lo que dice su título]
+      opciones: &a2 [Arreglo, Los textos de sus opciones]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Elegir(id, indice, texto)
+          escribir texto
+
+      BarraMenu("barra")
+      Menu("archivo", "Archivo", ["Abrir", "Guardar", "Salir"])
+      Anexar("barra", "archivo")
+      Conectar("archivo", "opcion_activada", Elegir)
+    properties:
+      - [titulo, Lo que dice en la barra, Cadena, Su argumento]
+      - [opciones, Los textos de sus opciones, Arreglo de cadenas no vacías, Su argumento]
+      - [habilitado, Si se puede abrir, Lógico, "`VERDAD`"]
+    events:
+      - [opcion_activada, "id, indice, texto", Se elige una opción. `indice` distingue dos con el mismo texto]
+    notes:
+      - "Es un menú sencillo: no hay submenús, separadores ni atajos. Sin opciones o sin habilitar, el título se ve atenuado."
+      - Las opciones se pueden cambiar aunque esté abierto, y no avisa. Cerrarlo sin elegir, tampoco.
+    see: [BarraMenu, MenuContextual, BotonMenu]
+  MenuContextual:
+    text: El menú que sale con el botón derecho sobre `destino`, que es cualquier componente que se ve o una ventana.
+    parameters:
+      id: *a1
+      destino: [Identificador, Sobre qué componente sale]
+      opciones: *a2
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.gui"
+
+      Elegir(id, indice, texto)
+          escribir texto
+
+      Etiqueta("nota", "Pulsa aquí con el botón derecho")
+      MenuContextual("opciones", "nota", ["Copiar", "Borrar"])
+      Conectar("opciones", "opcion_activada", Elegir)
+    properties:
+      - [destino, Sobre qué sale, Identificador. Sólo se lee, Su argumento]
+      - [opciones, Los textos de sus opciones, Arreglo de cadenas no vacías, Su argumento]
+      - [habilitado, Si se abre, Lógico, "`VERDAD`"]
+    events:
+      - [opcion_activada, "id, indice, texto", "Se elige una opción. `id` es el del menú, no el de su destino"]
+    notes:
+      - "Cada destino admite uno, y dura lo mismo que él: no se retira, sólo se deshabilita."
+      - También se abre con la tecla Menú o `Mayús` + `F10` si el teclado está en el destino o en algo que contiene y, en una pantalla táctil, con una pulsación larga. Si un componente y quien lo contiene tienen menú, sale el del componente.
+      - Los campos de texto conservan su menú de edición, y las opciones se agregan al final.
+      - El destino recibe `presionado`, pero no `liberado`, porque el menú ya está abierto.
+    see: [Menu, BotonMenu]
+  Pestanas:
+    text: Varias páginas, de las que se ve una.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Pestanas("fichas")
+      Etiqueta("datos", "Nombre y edad")
+      Etiqueta("notas", "Sin notas")
+      AgregarSeccion("fichas", "Datos", "datos")
+      AgregarSeccion("fichas", "Notas", "notas")
+    properties:
+      - [cantidad, Cuántas páginas tiene, Entero desde 0. Sólo se lee, "`0`"]
+      - [seleccion, "La que se ve, desde 0. Sólo es `-1` si no hay ninguna", Entero desde -1, "`-1`"]
+    events:
+      - [seleccion_cambiada, "id, indice", "Cambia la página, también si otra ocupa el lugar de la elegida"]
+    actions: [AgregarSeccion, Quitar]
+    notes:
+      - Si los títulos no caben, las pestañas se desplazan.
+    see: [Acordeon, AgregarSeccion]
+  MigasPan:
+    text: "El camino hasta donde se está, como `Inicio › Cursos › Álgebra`. Son textos: no tienen que ver con carpetas."
+    parameters:
+      id: *a1
+      ruta: [Arreglo, "Los textos del camino, de la raíz al lugar actual"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ir(id, indice, texto)
+          escribir "Volver a", texto
+
+      MigasPan("camino", ["Inicio", "Cursos", "Álgebra"])
+      Conectar("camino", "elemento_activado", Ir)
+    properties:
+      - [ruta, De la raíz al lugar actual. Puede estar vacía, Arreglo de cadenas no vacías, Su argumento]
+      - [actual, "El último, o `NULO` si no hay ninguno", Cadena o `NULO`. Sólo se lee, El último]
+    events:
+      - [elemento_activado, "id, indice, texto", "Se elige cualquiera menos el último, que sólo informa"]
+    notes:
+      - "No cambia `ruta` por su cuenta: eso lo decide el programa."
+    see: [Pestanas]
+  BarraHerramientas:
+    text: Una fila de botones.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      BarraHerramientas("herramientas")
+      Boton("abrir", "Abrir")
+      Boton("guardar", "Guardar")
+      Anexar("herramientas", "abrir")
+      Anexar("herramientas", "guardar")
+    properties:
+      - [orientacion, Hacia dónde van, '`"horizontal"`, `"vertical"`', '`"horizontal"`']
+      - [separacion, Cuánto hay entre uno y otro, Entero desde 0, "`4`"]
+    actions: [Anexar, Preponer, Quitar]
+    notes:
+      - Sólo admite `Boton`, `BotonAlternable`, `BotonMenu`, `Enlace` y `Separador`.
+    see: [BarraMenu, BarraEstado]
+  BarraDesplazamiento:
+    text: Una barra que maneja un número. Para desplazar un componente está `ContenedorDesplazable`.
+    parameters:
+      id: *a1
+      orientacion: [Cadena, '`"horizontal"` o `"vertical"`']
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, valor)
+          escribir valor
+
+      BarraDesplazamiento("posicion", "horizontal")
+      Conectar("posicion", "valor_cambiado", Cambiar)
+    properties:
+      - [orientacion, Hacia dónde se extiende, '`"horizontal"`, `"vertical"`', Su argumento]
+      - [minimo, El menor valor, Número, "`0`"]
+      - [maximo, "El mayor, que se puede alcanzar", Número, "`100`"]
+      - [valor, Su número, Número, "`0`"]
+      - [paso, Cuánto cambia con las flechas, Número mayor que 0, "`1`"]
+      - [pagina, "Cuánto cambia con `RePág` y `AvPág`, y lo que mide su tirador", Número mayor que 0, "`10`"]
+    events:
+      - [valor_cambiado, "id, valor", "Cambia el número, también al ajustarlo a unos límites nuevos"]
+    notes:
+      - Los límites y el `valor` siguen las reglas de `CampoNumerico`. Al arrastrar y con la rueda puede haber decimales.
+    see: [ContenedorDesplazable, Deslizador]

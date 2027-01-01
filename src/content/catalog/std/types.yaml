@@ -1,0 +1,259 @@
+order: 4
+name: Tipos
+text: Saber de qué tipo es un valor y convertirlo.
+functions:
+  TipoDe:
+    text: Dice de qué tipo es un valor.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Cadena, '`"numero"`, `"cadena"`, `"logico"`, `"nulo"`, `"arreglo"`, `"funcion"` o `"puntero"`']
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir TipoDe(3.5), TipoDe("3.5"), TipoDe([]), TipoDe(NULO)
+    output: numero cadena arreglo nulo
+    notes:
+      - Los nombres van en minúsculas y sin acentos.
+    see: [EsNumero, EsCadena, EsArreglo]
+  EsNumero:
+    text: Dice si un valor es un número.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, "`VERDAD` si lo es"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsNumero(7), EsNumero("7")
+    output: VERDAD FALSO
+    notes:
+      - "`NaN` también es de tipo número. Para descartarlo está `EsFinito`."
+    see: [EsEntero, EsFinito, EsCadenaNumerica]
+  EsCadena:
+    text: Dice si un valor es un texto.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, "`VERDAD` si lo es"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsCadena("7"), EsCadena(7)
+    output: VERDAD FALSO
+    see: [TipoDe, EsCadenaNumerica]
+  EsLogico:
+    text: Dice si un valor es `VERDAD` o `FALSO`.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, "`VERDAD` si es uno de los dos"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsLogico(3 > 5), EsLogico(0)
+    output: VERDAD FALSO
+    see: [TipoDe, ALogico]
+  EsArreglo:
+    text: Dice si un valor es un arreglo.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, "`VERDAD` si lo es"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsArreglo([1, 2]), EsArreglo("hola")
+    output: VERDAD FALSO
+    see: [TipoDe]
+  EsEntero:
+    text: Dice si un valor es un número sin decimales.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, "`VERDAD` si lo es"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsEntero(3), EsEntero(3.0), EsEntero(3.5), EsEntero("3")
+    output: VERDAD VERDAD FALSO FALSO
+    see: [EsNumero, Piso]
+  EsFinito:
+    text: Dice si un valor es un número corriente, ni infinito ni `NaN`.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, "`VERDAD` si lo es"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsFinito(10 / 3), EsFinito(1 / 0), EsFinito(ANumero("hola"))
+    output: VERDAD FALSO FALSO
+    notes:
+      - "Dividir entre cero no es un error: da `Infinity`. Esta función sirve para comprobarlo."
+    see: [EsNumero, ANumero]
+  EsCadenaNumerica:
+    text: Dice si un texto se puede leer como un número.
+    parameters:
+      cadena: [Cadena, El texto]
+    returns: [Lógico, "`VERDAD` si se puede"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsCadenaNumerica("12.5"), EsCadenaNumerica("doce")
+    output: VERDAD FALSO
+    notes:
+      - Conviene preguntarlo antes de usar `ANumero` con algo que escribió una persona.
+    errors:
+      - El argumento no es una cadena.
+    see: [ANumero, EsNumero]
+  ANumero:
+    text: Convierte un valor en un número.
+    parameters:
+      valor: [Valor, "Casi siempre, un texto"]
+    returns: [Número, "El número. Si no se puede, `NaN`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ANumero("12.5") + 1
+      escribir ANumero("doce")
+    output: |-
+      13.5
+      NaN
+    notes:
+      - "`NaN` no es igual a nada, ni a sí mismo. Para saber si salió bien, pregunta con `EsFinito`."
+    see: [EsCadenaNumerica, ACadena, LeerEnteroEnBase]
+  ACadena:
+    text: Convierte un valor en texto, como lo muestra `escribir`.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Cadena, El texto]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Longitud(ACadena(2027))
+      escribir ACadena([1, 2]) + "!"
+    output: |-
+      4
+      [1, 2]!
+    see: [ANumero, Formatear]
+  ALogico:
+    text: Convierte un valor en `VERDAD` o `FALSO`, como lo haría una condición.
+    parameters:
+      valor: [Valor, El valor]
+    returns: [Lógico, '`FALSO` con `0`, `""`, `NULO`, `NaN` y `FALSO`. Con lo demás, `VERDAD`']
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ALogico(0), ALogico("0"), ALogico([])
+    output: FALSO VERDAD VERDAD
+    notes:
+      - Un arreglo vacío vale como `VERDAD`. Para saber si tiene elementos está `EsVacia`.
+    see: [EsLogico, EsVacia]
+  CodigoDeCaracter:
+    text: Dice qué número tiene una letra en Unicode, la lista de todos los caracteres.
+    parameters:
+      caracter: [Cadena, Un solo carácter]
+    returns: [Número, Su número]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir CodigoDeCaracter("A"), CodigoDeCaracter("ñ")
+    output: 65 241
+    errors:
+      - El argumento está vacío o tiene más de un carácter.
+    see: [CaracterDeCodigo, CodificarUTF8]
+  CaracterDeCodigo:
+    text: Da la letra que tiene un número en Unicode.
+    parameters:
+      codigo: [Número, De `0` a `1114111`]
+    returns: [Cadena, La letra]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir CaracterDeCodigo(65)
+      escribir CaracterDeCodigo(CodigoDeCaracter("a") + 3)
+    output: |-
+      A
+      d
+    errors:
+      - El número no es un entero de ese intervalo.
+    see: [CodigoDeCaracter]
+  ACadenaEnBase:
+    text: Escribe un entero en otra base, como la binaria o la hexadecimal.
+    parameters:
+      numero: [Número, Un entero]
+      base: [Número, De `2` a `36`]
+    returns: [Cadena, El número escrito en esa base]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ACadenaEnBase(5, 2)
+      escribir ACadenaEnBase(255, 16)
+    output: |-
+      101
+      FF
+    notes:
+      - Usa mayúsculas y no pone ningún prefijo. Para completar con ceros está `RellenarInicio`.
+    errors:
+      - El número tiene decimales.
+      - La base no es un entero de `2` a `36`.
+    see: [LeerEnteroEnBase, RellenarInicio]
+  LeerEnteroEnBase:
+    text: Lee un entero escrito en otra base.
+    parameters:
+      texto: [Cadena, El número escrito]
+      base: [Número, De `2` a `36`]
+    returns: [Número, "El número. Si alguna cifra no es de esa base, `NaN`"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir LeerEnteroEnBase("1011", 2)
+      escribir LeerEnteroEnBase("ff", 16)
+    output: |-
+      11
+      255
+    errors:
+      - El primer argumento no es una cadena.
+      - La base no es un entero de `2` a `36`.
+    see: [ACadenaEnBase, ANumero]
+  CodificarUTF8:
+    text: Da los bytes que ocupa un texto al guardarlo en un archivo.
+    parameters:
+      cadena: [Cadena, El texto]
+    returns: [Arreglo, Un arreglo de números de `0` a `255`]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir CodificarUTF8("sí")
+    output: "[115, 195, 173]"
+    notes:
+      - Una letra con acento ocupa dos bytes, y un emoji, cuatro.
+    errors:
+      - El argumento no es una cadena.
+    see: [DecodificarUTF8, EscribirBytes]
+  DecodificarUTF8:
+    text: Da el texto que forman unos bytes.
+    parameters:
+      bytes: [Arreglo, Números de `0` a `255`]
+    returns: [Cadena, El texto]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir DecodificarUTF8([115, 195, 173])
+    output: sí
+    notes:
+      - Lo que no forma un carácter se cambia por `�`.
+    errors:
+      - Algún elemento no es un entero de `0` a `255`.
+    see: [CodificarUTF8, LeerBytes]

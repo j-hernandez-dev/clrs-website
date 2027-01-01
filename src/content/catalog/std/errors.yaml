@@ -1,0 +1,125 @@
+order: 6
+name: Errores
+text: Producir un error, atraparlo y terminar.
+functions:
+  LanzarError:
+    text: Produce un error con el mensaje que elijas.
+    parameters:
+      mensaje: [Cadena, Qué pasó]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      Dividir2(a, b)
+          si b == 0
+              LanzarError("No se puede dividir entre cero")
+          retornar a / b
+
+      Intentar(Dividir2, [10, 0])
+      escribir ObtenerError()
+    output: No se puede dividir entre cero
+    notes:
+      - Si nadie lo atrapa con `Intentar`, el programa se detiene y muestra el mensaje y la línea.
+    see: [Asegurar, Intentar, ObtenerError]
+  Asegurar:
+    text: Produce un error si algo que debería cumplirse no se cumple.
+    parameters:
+      condicion: [Lógico, Lo que tiene que cumplirse]
+      mensaje: [Cadena, Qué decir si no se cumple]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      Retirar(saldo, monto)
+          Asegurar(monto > 0, "El monto debe ser positivo")
+          retornar saldo - monto
+
+      escribir Retirar(100, 30)
+      Intentar(Retirar, [100, -5])
+      escribir ObtenerError()
+    output: |-
+      70
+      El monto debe ser positivo
+    notes:
+      - Sirve al principio de una función, para comprobar lo que recibe.
+      - En las pruebas se usa `AfirmarVerdadero`.
+    errors:
+      - La condición es `FALSO`.
+      - La condición no es un lógico.
+    see: [LanzarError, Intentar]
+  Intentar:
+    text: Llama a una función que puede fallar y deja que el programa siga.
+    parameters:
+      funcion: [Función, "La que puede fallar, sin paréntesis"]
+      argumentos: [Arreglo, "Uno por parámetro, o `[]`"]
+    returns: [Valor, "Lo que devuelva la función, o `NULO` si falla"]
+    cost: Lo que cueste la función
+    example: |-
+      incluir "clrs.lib.std"
+
+      DividirEntre(a, b)
+          Asegurar(b != 0, "No se puede dividir entre cero")
+          retornar a / b
+
+      escribir Intentar(DividirEntre, [10, 2])
+      escribir Intentar(DividirEntre, [10, 0])
+      escribir ObtenerError()
+    output: |-
+      5
+      NULO
+      No se puede dividir entre cero
+    notes:
+      - "`NULO` también puede ser un resultado normal: para saber si falló, pregunta a `ObtenerError`."
+      - Lo que la función ya había cambiado se queda así.
+    errors:
+      - Los argumentos no coinciden con los parámetros de la función.
+    see: [ObtenerError, LanzarError, Asegurar]
+  ObtenerError:
+    text: Dice por qué falló el último `Intentar`.
+    returns: [Cadena o NULO, "El mensaje, o `NULO` si no falló"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      Abrir(ruta)
+          Asegurar(ExisteArchivo(ruta), "No existe " + ruta)
+          retornar LeerArchivo(ruta)
+
+      texto = Intentar(Abrir, ["notas.txt"])
+      si ObtenerError() != NULO
+          escribir ObtenerError()
+    output: No existe notas.txt
+    notes:
+      - "Consúltalo justo después: cada `Intentar` lo cambia."
+    see: [Intentar, LanzarError]
+  TerminarPrograma:
+    text: Termina el programa en ese momento.
+    parameters:
+      codigo: [Número, De `0` a `255`. `0` dice que todo salió bien]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir "Antes"
+      TerminarPrograma(0)
+      escribir "Esto ya no se escribe"
+    output: Antes
+    notes:
+      - El código lo recibe quien ejecutó el programa, como otro programa o la terminal.
+    errors:
+      - El código no es un entero de ese intervalo.
+    see: [LanzarError, EscribirError]
+  EscribirError:
+    text: Escribe una línea en la salida de errores, aparte de lo que muestra `escribir`.
+    parameters:
+      mensaje: [Valor, Lo que se escribe]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      EscribirError("Aviso: falta un dato")
+      escribir "El programa sigue"
+    output: El programa sigue
+    notes:
+      - No detiene nada. En la terminal se ven las dos salidas juntas, pero se pueden guardar por separado.
+    see: [LanzarError]

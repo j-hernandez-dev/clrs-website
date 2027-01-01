@@ -1,0 +1,16 @@
+order: 1
+name: clrs.lib.std
+text: "Lo que casi todo programa necesita: arreglos, matemáticas, cadenas, tipos, archivos y errores."
+example: |-
+  incluir "clrs.lib.std"
+
+  EsPar(n)
+      retornar n % 2 == 0
+
+  escribir Ordenar(Filtrar([5, 2, 8, 3], EsPar))
+output: "[2, 8]"
+rules:
+  - "**Las posiciones** empiezan en cero. Las funciones que buscan dan `-1` si no encuentran nada."
+  - "**Cambian el arreglo que reciben** `Agregar`, `Insertar`, `Eliminar`, `Ordenar`, `Invertir` y `Rellenar`. Las demás dan otro."
+  - "**Una cadena nunca cambia:** la función da otra."
+  - "**Las que reciben una función** la piden por su nombre, sin paréntesis."

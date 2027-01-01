@@ -1,0 +1,33 @@
+---
+// Los dibuja CLRS Kit, con «Exportar diagrama de flujo». Van en oscuro, como el código.
+import decision from "../figures/diagrams/decision.svg?raw";
+import loop from "../figures/diagrams/for.svg?raw";
+import insertionSort from "../figures/diagrams/insertion-sort.svg?raw";
+import repeat from "../figures/diagrams/while.svg?raw";
+
+const DIAGRAMS = { decision, for: loop, "insertion-sort": insertionSort, while: repeat };
+
+interface Props { name: keyof typeof DIAGRAMS }
+---
+
+<figure class="diagram" set:html={DIAGRAMS[Astro.props.name]} />
+
+<style>
+    .diagram {
+        margin: 0;
+        padding: 0.5rem;
+        overflow-x: auto;
+        border: 1px solid #2a3050;
+        border-radius: 0.625rem;
+        background: #12162a;
+    }
+
+    .diagram > :global(svg) {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-inline: auto;
+        font-family: var(--__sl-font-mono);
+        font-variant-ligatures: none;
+    }
+</style>

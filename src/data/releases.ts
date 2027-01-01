@@ -7,7 +7,8 @@ interface Release { version: string; date: string | null; windows: Package | nul
 
 export const SDK_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-sdk";
 export const EXTENSION_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-kit-esp";
-export const MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=j-hernandez-dev.clrs-kit-esp";
+export const EXTENSION = "j-hernandez-dev.clrs-kit-esp";
+export const MARKETPLACE = `https://marketplace.visualstudio.com/items?itemName=${EXTENSION}`;
 
 const { version, date, windows, linux }: Release = releases.sdk;
 

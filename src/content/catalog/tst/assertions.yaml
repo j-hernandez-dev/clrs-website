@@ -1,0 +1,127 @@
+order: 1
+name: Afirmaciones
+text: Lo que tiene que cumplirse para que la prueba pase.
+functions:
+  AfirmarIgual:
+    text: Afirma que dos valores son iguales.
+    parameters:
+      esperado: [Valor, Lo que debería salir]
+      obtenido: [Valor, Lo que salió]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      ProbarOrden()
+          AfirmarIgual([1, 2, 3], Ordenar([3, 1, 2]))
+    output: ✓ Orden
+    notes:
+      - Lo esperado va primero.
+      - En los arreglos compara todo el contenido, también anidado. Con `==`, dos arreglos sólo son iguales si son el mismo.
+    errors:
+      - Los valores son distintos. La prueba falla y dice en qué se diferencian.
+    see: [AfirmarDistinto, AfirmarAproximado, AfirmarContiene]
+  AfirmarDistinto:
+    text: Afirma que dos valores no son iguales.
+    parameters:
+      noEsperado: [Valor, Lo que no debería salir]
+      obtenido: [Valor, Lo que salió]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      ProbarQueCopiaCambia()
+          original = [1, 2]
+          copia = Copiar(original)
+          copia[0] = 9
+          AfirmarDistinto(original, copia)
+    output: ✓ Que copia cambia
+    errors:
+      - Los valores son iguales.
+    see: [AfirmarIgual]
+  AfirmarVerdadero:
+    text: Afirma que una condición se cumple.
+    parameters:
+      condicion: [Lógico, Lo que debería ser `VERDAD`]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      ProbarQueEsVacia()
+          AfirmarVerdadero(EsVacia([]))
+    output: ✓ Que es vacia
+    notes:
+      - Si comparas dos valores, `AfirmarIgual` explica mejor el fallo.
+    errors:
+      - La condición no es `VERDAD`.
+    see: [AfirmarFalso, AfirmarIgual]
+  AfirmarFalso:
+    text: Afirma que una condición no se cumple.
+    parameters:
+      condicion: [Lógico, Lo que debería ser `FALSO`]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      ProbarQueNoContiene()
+          AfirmarFalso(Contiene([1, 2, 3], 9))
+    output: ✓ Que no contiene
+    errors:
+      - La condición no es `FALSO`.
+    see: [AfirmarVerdadero]
+  AfirmarAproximado:
+    text: Afirma que dos números son casi iguales.
+    parameters:
+      esperado: [Número, Lo que debería salir]
+      obtenido: [Número, Lo que salió]
+      tolerancia: [Número, Cuánto pueden diferir]
+    example: |-
+      incluir "clrs.lib.tst"
+
+      ProbarSuma()
+          AfirmarAproximado(0.3, 0.1 + 0.2, 0.0001)
+    output: ✓ Suma
+    notes:
+      - Con decimales, `0.1 + 0.2` no es exactamente `0.3`. Por eso `AfirmarIgual` fallaría.
+    errors:
+      - La diferencia es mayor que la tolerancia.
+    see: [AfirmarIgual, Redondear]
+  AfirmarContiene:
+    text: Afirma que un arreglo tiene un elemento, o una cadena, un texto.
+    parameters:
+      elemento: [Valor, Lo que debería estar]
+      coleccion: [Arreglo o Cadena, Dónde se busca]
+    example: |-
+      incluir "clrs.lib.tst"
+
+      ProbarDias()
+          AfirmarContiene("lunes", ["lunes", "martes"])
+          AfirmarContiene("ritmo", "algoritmo")
+    output: ✓ Dias
+    notes:
+      - El elemento va primero, como lo esperado en `AfirmarIgual`.
+    errors:
+      - El elemento no está.
+    see: [AfirmarIgual, Contiene]
+  AfirmarError:
+    text: Afirma que una función falla.
+    parameters:
+      funcion: [Función, "La que debería fallar, sin paréntesis"]
+      argumentos: [Arreglo, "Uno por parámetro, o `[]`"]
+    returns: [Cadena, El mensaje del error]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      Retirar(saldo, monto)
+          Asegurar(monto <= saldo, "Saldo insuficiente")
+          retornar saldo - monto
+
+      ProbarSinSaldo()
+          mensaje = AfirmarError(Retirar, [100, 500])
+          AfirmarIgual("Saldo insuficiente", mensaje)
+    output: ✓ Sin saldo
+    notes:
+      - Con el mensaje puedes comprobar que falló por lo que esperabas.
+    errors:
+      - La función termina sin ningún error.
+    see: [Intentar, Asegurar, FallarPrueba]

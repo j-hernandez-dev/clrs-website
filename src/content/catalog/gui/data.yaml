@@ -1,0 +1,62 @@
+order: 9
+name: Mostrar datos
+text: Tablas y listas con niveles.
+components:
+  Tabla:
+    text: Filas y columnas de datos.
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+      columnas: [Arreglo, Los títulos de las columnas]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Elegir(id, indice, fila)
+          escribir fila[0]
+
+      Tabla("alumnos", ["Nombre", "Edad"])
+      Establecer("alumnos", "datos", [["Ana", 24], ["Luis", 31]])
+      AnexarFila("alumnos", ["Eva", 19])
+      Conectar("alumnos", "fila_activada", Elegir)
+    properties:
+      - [columnas, Los títulos, Arreglo de cadenas, Su argumento]
+      - [datos, "Las filas, cada una con tantas celdas como columnas", Arreglo de filas, "`[]`"]
+      - [modo_seleccion, Como en `CuadroLista`, '`"ninguno"`, `"unica"`, `"explorar"`, `"multiple"`', '`"unica"`']
+      - [seleccion, Como en `CuadroLista`, "Entero, arreglo o `NULO`", "`-1`"]
+      - [reordenable, Si la persona puede cambiar el orden de las columnas, Lógico, "`VERDAD`"]
+      - [separadores_filas, Si hay una línea entre las filas, Lógico, "`FALSO`"]
+      - [separadores_columnas, Si hay una línea entre las columnas, Lógico, "`FALSO`"]
+      - [activar_un_clic, Si basta un clic para activar una fila, Lógico, "`FALSO`"]
+      - [seleccion_arrastre, Si al arrastrar se eligen varias, Lógico, "`FALSO`"]
+    events:
+      - [fila_activada, "id, indice, fila", Se activa una fila. `fila` son sus datos]
+      - [seleccion_cambiada, "id, seleccion", Cambian las elegidas]
+    actions: [AnexarFila, QuitarFila, LimpiarFilas]
+    notes:
+      - Una celda es una cadena, un número, un lógico o `NULO`, y se ve como la muestra `escribir`. No es un componente.
+    see: [AnexarFila, CuadroLista, ListaJerarquica]
+  ListaJerarquica:
+    text: "Un árbol: elementos con otros dentro."
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      ListaJerarquica("temario")
+      Establecer("temario", "datos", [["a", NULO, "Álgebra"], ["a1", "a", "Matrices"], ["g", NULO, "Grafos"]])
+      Establecer("temario", "expandidos", ["a"])
+    properties:
+      - [datos, "Los elementos, cada uno `[clave, padre, texto]`", Arreglo de elementos, "`[]`"]
+      - [seleccion, La clave del elegido, Cadena no vacía o `NULO`, "`NULO`"]
+      - [expandidos, "Las claves de las ramas abiertas, en el orden de `datos`", Arreglo de cadenas no vacías, "`[]`"]
+    events:
+      - [expansion_cambiada, "id, expandidos", Se abre o se cierra una rama]
+      - [seleccion_cambiada, "id, clave", Cambia el elegido. `clave` es `NULO` si no queda ninguno]
+      - [elemento_activado, "id, clave, texto", "La persona activa un elemento, con `Entrar` o con dos clics"]
+    notes:
+      - "`clave` es una cadena que no se repite; `padre`, `NULO` o la clave de un elemento anterior, y `texto`, lo que se ve. Puede haber varias raíces."
+      - Un valor que no cumple eso se rechaza entero y no cambia nada.
+      - "El elegido nunca queda dentro de una rama cerrada: elegirlo abre las que lo contienen, y cerrar una de ellas la elige a ella."
+      - Al cambiar `datos` se conservan el elegido y las ramas abiertas cuyas claves siguen existiendo. Una rama recuerda las que tenía abiertas dentro.
+      - Las flechas de arriba y abajo recorren lo que se ve; la derecha abre una rama y la izquierda la cierra. `Ctrl` y un clic sobre el elegido lo quita.
+      - Si cambian las dos cosas, primero avisa `expansion_cambiada`.
+    see: [Tabla, CuadroLista]

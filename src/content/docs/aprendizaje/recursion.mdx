@@ -1,0 +1,24 @@
+---
+title: Recursión
+description: "Una función recursiva se llama a sí misma con un problema más pequeño, hasta llegar a uno que ya sabe resolver."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Una función recursiva se llama a sí misma con un problema más pequeño, hasta llegar a uno que ya sabe resolver.
+
+```clrs
+Factorial(n)
+    si n <= 1
+        retornar 1
+    retornar n * Factorial(n - 1)
+
+escribir Factorial(5)
+```
+```salida
+120
+```
+
+<Figure name="recursion" />
+
+El caso de `n <= 1` es el que la detiene. Sin él, las llamadas se acumulan hasta un límite de 100 000 y el programa termina con un error que lo explica.

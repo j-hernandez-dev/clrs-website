@@ -1,0 +1,68 @@
+---
+import type { SidebarGroup } from "../data/navigation";
+
+/** Los grupos de un apartado, con sus páginas. */
+interface Props {
+    groups: SidebarGroup[];
+    /** Con número y como apartados de la página, si no hay un título encima de ellos. */
+    numbered?: boolean;
+}
+
+const { groups, numbered = false } = Astro.props;
+const Title = numbered ? "h2" : "h3";
+---
+
+<ul class="topics">
+    {groups.map(({ label, entries }, index) => (
+        <li>
+            <Title>{numbered && `${index + 1}. `}{label}</Title>
+            <ul>{entries.map(entry => entry.type === "link" && <li><a href={entry.href}>{entry.label}</a></li>)}</ul>
+        </li>
+    ))}
+</ul>
+
+<style>
+    .topics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    .topics ul {
+        margin: 0;
+    }
+
+    .topics > li {
+        margin: 0;
+        padding: 1.25rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.625rem;
+    }
+
+    h2,
+    h3 {
+        margin-bottom: 0.5rem;
+        font-size: var(--sl-text-lg);
+    }
+
+    li li {
+        margin: 0;
+        font-size: var(--sl-text-sm);
+    }
+
+    a {
+        display: inline-block;
+        padding-block: 0.125rem;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>

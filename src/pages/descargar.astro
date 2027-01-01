@@ -1,13 +1,18 @@
 ---
-import { Code } from "@astrojs/starlight/components";
+import { Code, Icon, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 
-import { MARKETPLACE, sdk, SDK_REPOSITORY } from "../data/releases";
+import CardLink from "../components/CardLink.astro";
+import { EXTENSION, EXTENSION_REPOSITORY, MARKETPLACE, sdk, SDK_REPOSITORY } from "../data/releases";
 
 const { windows, linux, version, isPublished } = sdk;
 const DOWNLOADS = [
     { system: "windows", label: "Para Windows", needs: "10 u 11, 64 bits", file: windows },
     { system: "linux", label: "Para Linux", needs: "64 bits (x86-64)", file: linux }
+];
+const SECTIONS = [
+    { id: "instalar", label: "Instalar" }, { id: "terminal", label: "Desde la terminal" }, { id: "editor", label: "El editor" },
+    { id: "comprobar", label: "Comprobar la descarga" }, { id: "desinstalar", label: "Desinstalar" }, { id: "github", label: "GitHub y licencia" }
 ];
 ---
 
@@ -20,14 +25,11 @@ const DOWNLOADS = [
     <div class="hero">
         <div class="wrap">
             <h1 id="_top">Descargar CLRS</h1>
-            <p class="intro">
-                Son dos piezas. <strong>CLRS SDK</strong> lee y ejecuta tus programas, y se puede usar por sí mismo desde la terminal. <strong>CLRS Kit</strong>, la
-                extensión para Visual Studio Code, añade los diagramas, la complejidad, el depurador y las pruebas, y necesita el SDK.
-            </p>
+            <p class="intro">Instala primero el SDK y después la extensión. Los dos son gratuitos.</p>
             <ol class="pieces">
                 <li>
-                    <h2>1. CLRS SDK</h2>
-                    <p>El compilador, la máquina virtual y las cuatro bibliotecas. No necesita nada más.</p>
+                    <h2>CLRS SDK {version.includes("-") && <span class="badge">Beta</span>}</h2>
+                    <p>Lee y ejecuta tus programas, y trae las cuatro bibliotecas.</p>
                     {isPublished ? (
                         <div class="downloads">
                             {DOWNLOADS.map(({ system, label, needs, file }, index) => (
@@ -36,148 +38,162 @@ const DOWNLOADS = [
                                 </a>
                             ))}
                         </div>
-                        <p class="small">
-                            Versión {version}, del {sdk.date}. <a href="#comprobar">Comprobar la descarga</a> ·{" "}
-                            <a href={`${SDK_REPOSITORY}/releases`}>Otras versiones</a>
-                        </p>
+                        <p class="small">Versión {version}, del {sdk.date}. <a href="#comprobar">Comprobar la descarga</a></p>
                     ) : (
-                        <p class="note">
-                            La primera versión, {version}, todavía no está publicada. La descarga para Windows y Linux estará aquí. Mientras tanto, puedes
-                            seguirla <a href={SDK_REPOSITORY}>en GitHub</a>.
-                        </p>
+                        <p class="note">La primera versión, {version}, todavía no está publicada. La descarga para Windows y Linux estará aquí.</p>
                     )}
                 </li>
                 <li>
-                    <h2>2. CLRS Kit</h2>
-                    <p>La extensión para Visual Studio Code. Encuentra el SDK sola al terminar de instalarlo.</p>
+                    <h2>CLRS Kit</h2>
+                    <p>La extensión para Visual Studio Code: diagramas, complejidad, depurador y pruebas.</p>
                     {isPublished ? (
-                        <div class="downloads"><a class="button" href={MARKETPLACE}>Abrir en el Marketplace</a></div>
-                        <p class="small">También la encuentras dentro de VS Code: en Extensiones, busca «CLRS Kit».</p>
+                        <div class="downloads"><a class="button" href={MARKETPLACE}><span>Instalar en VS Code<small>Desde el Marketplace</small></span></a></div>
+                        <p class="small">También está en el propio editor: en Extensiones, busca «CLRS Kit».</p>
                     ) : (
                         <p class="note">La versión que usa el SDK, la 4.0, saldrá después que él.</p>
                     )}
                 </li>
             </ol>
-            <p class="small">Son gratuitos, con licencia MIT. No hay versión para macOS.</p>
+            <nav class="local" aria-label="En esta página">{SECTIONS.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}</nav>
         </div>
     </div>
 
     <section class="section" id="instalar">
-        <div class="wrap">
-            <h2>Instalar el SDK</h2>
-            <p class="lead">Se instala sólo para tu usuario y no pide permisos de administrador. Una versión nueva sustituye a la anterior.</p>
-            <div class="columns">
-                <div class="panel">
-                    <h3>En Windows</h3>
-                    <ol>
-                        <li>Abre el archivo descargado, <code>{windows.name}</code>.</li>
-                        <li>
-                            El instalador todavía no lleva firma digital, así que puede aparecer «Windows protegió su PC». Si la{" "}
-                            <a href="#comprobar">suma del archivo</a> es la de esta página, pulsa <strong>Más información</strong> y
-                            después <strong>Ejecutar de todas formas</strong>.
-                        </li>
-                        <li>Lee lo que va a cambiar y pulsa <strong>Instalar</strong>.</li>
-                        <li>Abre una terminal nueva y comprueba que responde:</li>
-                    </ol>
-                    <Code code="clrs --version" lang="powershell" frame="none" />
-                </div>
-                <div class="panel">
-                    <h3>En Linux</h3>
-                    <ol>
-                        <li>Abre una terminal en la carpeta de la descarga y ejecuta:</li>
-                    </ol>
-                    <Code code={`tar xf ${linux.name}\nsh ${linux.folder}/instalar.sh`} lang="sh" frame="none" />
-                    <ol start="2">
-                        <li>El instalador dice si la orden ya se puede usar, o qué falta. Compruébalo con:</li>
-                    </ol>
-                    <Code code="clrs --version" lang="sh" frame="none" />
-                    <p>Necesita la biblioteca de C 2.35 o posterior: Ubuntu 22.04, Debian 12, Fedora 36 y los que vinieron después.</p>
-                </div>
+        <div class="wrap split">
+            <div>
+                <h2>Instalar en cuatro pasos</h2>
+                <p class="lead">Se instala sólo para tu usuario, sin permisos de administrador. Una versión nueva sustituye a la anterior.</p>
             </div>
+            <Tabs syncKey="sistema">
+                <TabItem label="Windows">
+                    <Steps>
+                        <ol>
+                            <li>
+                                Abre el archivo descargado. Si aparece «Windows protegió su PC», pulsa <strong>Más información</strong> y <strong>Ejecutar de
+                                todas formas</strong>: el instalador todavía no lleva firma digital.
+                            </li>
+                            <li>Lee lo que va a cambiar y pulsa <strong>Instalar</strong>.</li>
+                            <li>Instala la extensión <strong>CLRS Kit</strong> en Visual Studio Code.</li>
+                            <li>Abre la paleta de comandos y ejecuta <strong>Crear programa CLRS</strong>.</li>
+                        </ol>
+                    </Steps>
+                </TabItem>
+                <TabItem label="Linux">
+                    <Steps>
+                        <ol>
+                            <li>Descomprime el archivo descargado.</li>
+                            <li>Abre una terminal en esa carpeta y ejecuta <code>sh instalar.sh</code>.</li>
+                            <li>Instala la extensión <strong>CLRS Kit</strong> en Visual Studio Code.</li>
+                            <li>Abre la paleta de comandos y ejecuta <strong>Crear programa CLRS</strong>.</li>
+                        </ol>
+                    </Steps>
+                    <p class="small">Necesita la biblioteca de C 2.35 o posterior: Ubuntu 22.04, Debian 12, Fedora 36 y los que vinieron después.</p>
+                </TabItem>
+            </Tabs>
         </div>
     </section>
 
-    <section class="section" id="usar">
-        <div class="wrap">
-            <h2>Ejecutar el primer programa</h2>
-            <div class="columns first">
-                <div class="panel">
-                    <h3>En Visual Studio Code</h3>
-                    <ol>
-                        <li>Instala la extensión <strong>CLRS Kit</strong>.</li>
-                        <li>Abre la paleta de comandos y ejecuta <strong>Crear programa CLRS</strong>.</li>
-                        <li>Pulsa <strong>Ejecutar</strong>, arriba a la derecha.</li>
-                    </ol>
-                    <p>Si ya tenías VS Code abierto al instalar el SDK, no hace falta reiniciarlo.</p>
-                </div>
-                <div class="panel">
-                    <h3>En la terminal</h3>
-                    <p>Guarda el programa en un archivo que termine en <code>.clrs</code> y ejecútalo:</p>
-                    <Code code="clrs programa.clrs" lang="sh" frame="none" />
-                    <p>Para crear un ejecutable, que funciona en un equipo sin nada instalado:</p>
-                    <Code code="clrs exportar programa.clrs" lang="sh" frame="none" />
-                    <p><code>clrs --ayuda</code> explica las demás órdenes.</p>
-                </div>
+    <section class="section" id="terminal">
+        <div class="wrap split">
+            <div>
+                <h2>Instalar desde la terminal</h2>
+                <p class="lead">Lo mismo, sin abrir el navegador ni el instalador.</p>
+            </div>
+            {isPublished ? (
+                <Tabs syncKey="sistema">
+                    <TabItem label="Windows">
+                        <Code code={`curl.exe -LO ${windows.link}\n.\\${windows.name} --silencioso\ncode --install-extension ${EXTENSION}`} lang="terminal" frame="none" />
+                        <p>Abre una terminal nueva y comprueba que responde:</p>
+                        <Code code="clrs --version" lang="terminal" frame="none" />
+                    </TabItem>
+                    <TabItem label="Linux">
+                        <Code code={`curl -LO ${linux.link}\ntar xf ${linux.name}\nsh ${linux.folder}/instalar.sh\ncode --install-extension ${EXTENSION}`} lang="terminal" frame="none" />
+                        <p>Comprueba que responde:</p>
+                        <Code code="clrs --version" lang="terminal" frame="none" />
+                    </TabItem>
+                </Tabs>
+            ) : <p class="note">Las órdenes estarán aquí cuando se publique la primera versión.</p>}
+        </div>
+    </section>
+
+    <section class="section" id="editor">
+        <div class="wrap split">
+            <div>
+                <h2>El editor que recomendamos</h2>
+                <p class="lead">Visual Studio Code es gratuito, y es donde funciona CLRS Kit.</p>
+            </div>
+            <div class="stack">
+                <p>
+                    Con él tienes los diagramas, el informe de complejidad, el depurador y las pruebas junto al código. Si no lo tienes, instálalo antes que
+                    la extensión.
+                </p>
+                <p><a class="button" href="https://code.visualstudio.com/">Ir a la página de VS Code <Icon name="external" size="1.25rem" /></a></p>
+                <p class="small">
+                    ¿Usas otro editor? El SDK funciona desde la terminal, y cualquiera que hable LSP y DAP{" "}
+                    <a href="/documentacion/editores/">se puede conectar</a>.
+                </p>
             </div>
         </div>
     </section>
 
     <section class="section" id="comprobar">
-        <div class="wrap">
-            <h2>Comprobar la descarga</h2>
-            <p class="lead">
-                Si la suma SHA-256 de tu archivo es la misma, llegó entero y es el que se publicó. Da igual que salga en mayúsculas. Los paquetes los crea
-                GitHub a partir del código, y ahí se instalan y se prueban antes de publicarse.
-            </p>
-            {isPublished ? (
-                <div class="table">
-                    <table>
-                        <thead><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr></thead>
-                        <tbody>
-                            {[windows, linux].map(({ name, link, size, sum }) => (
-                                <tr><td><a href={link}>{name}</a></td><td>{size}</td><td><code>{sum}</code></td></tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            ) : <p class="note">Las sumas estarán aquí cuando se publique la primera versión.</p>}
-            <div class="columns sums">
-                <div class="panel">
-                    <h3>En Windows, con PowerShell</h3>
-                    <Code code={`Get-FileHash ${windows.name}`} lang="powershell" frame="none" />
-                </div>
-                <div class="panel">
-                    <h3>En Linux</h3>
-                    <Code code={`sha256sum ${linux.name}`} lang="sh" frame="none" />
-                </div>
+        <div class="wrap split">
+            <div>
+                <h2>Comprobar la descarga</h2>
+                <p class="lead">Si la suma SHA-256 de tu archivo es la de aquí, llegó entero y es el que se publicó.</p>
             </div>
+            <Tabs syncKey="sistema">
+                {[{ label: "Windows", order: `Get-FileHash ${windows.name}`, file: windows }, { label: "Linux", order: `sha256sum ${linux.name}`, file: linux }].map(({ label, order, file }) => (
+                    <TabItem label={label}>
+                        <Code code={order} lang="terminal" frame="none" />
+                        {isPublished ? <p>Tiene que dar <code>{file.sum}</code>. Da igual que salga en mayúsculas.</p> : <p class="note">La suma estará aquí cuando se publique la primera versión.</p>}
+                    </TabItem>
+                ))}
+            </Tabs>
         </div>
     </section>
 
-    <section class="section" id="quitar">
-        <div class="wrap">
-            <h2>Qué cambia en tu equipo, y cómo quitarlo</h2>
-            <p class="lead">Sólo esto, y se deshace al quitarlo. Tus programas y los ejecutables que hayas exportado no se tocan.</p>
-            <div class="columns">
-                <div class="panel">
-                    <h3>En Windows</h3>
-                    <ul>
-                        <li>Los programas van a <code>%LOCALAPPDATA%\Programs\CLRS SDK</code>.</li>
-                        <li>La orden <code>clrs</code> se añade a tu <code>PATH</code>. Se puede desmarcar.</li>
-                        <li>Aparece en las aplicaciones instaladas.</li>
-                    </ul>
-                    <p>Para quitarlo: Configuración → Aplicaciones → Aplicaciones instaladas → <strong>CLRS SDK</strong> → Desinstalar.</p>
+    <section class="section" id="desinstalar">
+        <div class="wrap split">
+            <div>
+                <h2>Desinstalar</h2>
+                <p class="lead">Todo queda como estaba. Tus programas y los ejecutables que hayas creado no se tocan.</p>
+            </div>
+            <Tabs syncKey="sistema">
+                <TabItem label="Windows">
+                    <Steps>
+                        <ol>
+                            <li>Abre <strong>Configuración → Aplicaciones → Aplicaciones instaladas</strong>.</li>
+                            <li>Busca <strong>CLRS SDK</strong> y pulsa <strong>Desinstalar</strong>.</li>
+                            <li>En Visual Studio Code, abre <strong>Extensiones</strong>, busca <strong>CLRS Kit</strong> y pulsa <strong>Desinstalar</strong>.</li>
+                        </ol>
+                    </Steps>
+                    <p class="small">El SDK está en <code>%LOCALAPPDATA%\Programs\CLRS SDK</code>, y añade <code>clrs</code> a tu <code>PATH</code>. No hay nada más que quitar.</p>
+                </TabItem>
+                <TabItem label="Linux">
+                    <Code code={`sh ~/.local/share/clrs-sdk/desinstalar.sh\ncode --uninstall-extension ${EXTENSION}`} lang="terminal" frame="none" />
+                    <p class="small">El SDK está en <code>~/.local/share/clrs-sdk</code>, con un enlace en <code>~/.local/bin</code>. No hay nada más que quitar.</p>
+                </TabItem>
+            </Tabs>
+        </div>
+    </section>
+
+    <section class="section" id="github">
+        <div class="wrap split">
+            <div class="stack">
+                <div>
+                    <h2>GitHub y licencia</h2>
+                    <p class="lead">El código es abierto, con licencia MIT.</p>
                 </div>
-                <div class="panel">
-                    <h3>En Linux</h3>
-                    <ul>
-                        <li>Los programas van a <code>~/.local/share/clrs-sdk</code>.</li>
-                        <li>La orden <code>clrs</code> es un enlace en <code>~/.local/bin</code>.</li>
-                        <li>No se toca ningún archivo de configuración.</li>
-                    </ul>
-                    <p>Para quitarlo:</p>
-                    <Code code="sh ~/.local/share/clrs-sdk/desinstalar.sh" lang="sh" frame="none" />
-                </div>
+                <p>
+                    Puedes usarlo, estudiarlo, cambiarlo y compartirlo, también con fines comerciales. Sólo hay que conservar el aviso de la licencia. Se
+                    ofrece sin garantía.
+                </p>
+                <p>Lo que escribas en CLRS es tuyo. <code>clrs --licencias</code> muestra las de las piezas de otros autores que incluye el SDK.</p>
+            </div>
+            <div class="stack">
+                <CardLink title="clrs-sdk" href={SDK_REPOSITORY} icon="github">El compilador, la máquina virtual y las bibliotecas.</CardLink>
+                <CardLink title="clrs-kit-esp" href={EXTENSION_REPOSITORY} icon="github">La extensión para Visual Studio Code.</CardLink>
             </div>
         </div>
     </section>
@@ -252,78 +268,57 @@ const DOWNLOADS = [
         font-size: var(--sl-text-sm);
     }
 
-    .hero .wrap > .small {
-        margin-top: 1.25rem;
+    .pieces h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
     }
 
-    .first {
+    .badge {
+        padding: 0.125rem 0.625rem;
+        border-radius: 1rem;
+        background: var(--clrs-active);
+        color: var(--sl-color-accent-high);
+        font-size: var(--sl-text-xs);
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .downloads .button {
+        flex: 1 1 11rem;
+        justify-content: center;
+        min-height: 3.5rem;
+        text-align: center;
+    }
+
+    .local {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
         margin-top: 1.5rem;
-    }
-
-    .sums {
-        margin-top: 1.5rem;
-    }
-
-    .table {
-        overflow-x: auto;
-        border: 1px solid var(--sl-color-hairline-light);
-        border-radius: 0.875rem;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
         font-size: var(--sl-text-sm);
     }
 
-    th,
-    td {
-        padding: 0.75rem 1.25rem;
-        border-top: 1px solid var(--sl-color-hairline-light);
-        text-align: start;
-        vertical-align: top;
+    .local a {
+        padding-block: 0.25rem;
     }
 
-    tr:first-child > * {
-        border-top: 0;
+    .split {
+        align-items: start;
     }
 
-    tbody tr:first-child > * {
-        border-top: 1px solid var(--sl-color-hairline-light);
+    .split .lead {
+        margin-bottom: 0;
     }
 
-    th {
-        background: var(--clrs-surface);
-        color: var(--sl-color-gray-3);
-        font-weight: 500;
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
     }
 
-    td code {
-        padding: 0;
-        background: none;
-        font-size: var(--sl-text-xs);
-    }
-
-    /* En una pantalla estrecha, cada archivo ocupa todo el ancho. */
-    @media (max-width: 45rem) {
-        thead {
-            display: none;
-        }
-
-        tbody tr {
-            display: block;
-            padding: 0.75rem 1.25rem;
-        }
-
-        tbody tr + tr {
-            border-top: 1px solid var(--sl-color-hairline-light);
-        }
-
-        tbody tr > td,
-        tbody tr:first-child > td {
-            display: block;
-            padding: 0.125rem 0;
-            border: 0;
-        }
+    [role="tabpanel"] > :global(* + *),
+    .split :global(starlight-tabs [role="tabpanel"] > * + *) {
+        margin-top: 1rem;
     }
 </style>

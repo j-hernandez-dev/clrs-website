@@ -1,0 +1,52 @@
+order: 12
+name: Tema y logo
+text: El aspecto de todo el programa.
+functions:
+  EstablecerTema:
+    text: Elige los colores de todas las ventanas del programa.
+    parameters:
+      nombre: [Cadena, '`"sistema"`, `"claro"` u `"oscuro"`']
+    example: |-
+      incluir "clrs.lib.gui"
+
+      EstablecerTema("oscuro")
+      Ventana("principal", "Mi programa")
+      Mostrar("principal")
+    notes:
+      - Se puede cambiar en cualquier momento. Con `"sistema"` sigue al del equipo.
+    errors:
+      - El nombre no es uno de los tres.
+    see: [ObtenerTema, EstablecerLogo]
+  ObtenerTema:
+    text: Dice qué tema se eligió.
+    returns: [Cadena, '`"sistema"`, `"claro"` u `"oscuro"`. Al empezar, `"sistema"`']
+    example: |-
+      incluir "clrs.lib.gui"
+
+      EstablecerTema("claro")
+      escribir ObtenerTema()
+    see: [EstablecerTema]
+  EstablecerLogo:
+    text: "Elige el icono del programa: el de sus ventanas y el de su ejecutable."
+    parameters:
+      archivo: [Cadena o NULO, La imagen. Con `NULO` vuelve al de CLRS]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      EstablecerLogo("logo.png")
+      Ventana("principal", "Mi programa")
+      Mostrar("principal")
+    notes:
+      - Puede ser PNG, JPEG, GIF, BMP, ICO o SVG, de cualquier tamaño. Lo que mejor queda es un cuadrado de 256 píxeles o más.
+      - Al usar `clrs exportar`, la imagen va dentro del ejecutable.
+      - "Si no se puede usar, no es un error: queda el de CLRS y sale un aviso en la terminal."
+    see: [ObtenerLogo]
+  ObtenerLogo:
+    text: Dice qué imagen se eligió como icono del programa.
+    returns: [Cadena o NULO, "El archivo, o `NULO` si el programa tiene el de CLRS"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      si ObtenerLogo() == NULO
+          escribir "Tiene el logo de CLRS"
+    see: [EstablecerLogo]

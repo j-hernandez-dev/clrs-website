@@ -1,0 +1,102 @@
+order: 5
+name: Escribir
+text: Campos para texto y números.
+components:
+  CampoEntrada:
+    text: Un campo de texto de una línea.
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Saludar(id, texto)
+          escribir "Hola, " + texto
+
+      CampoEntrada("nombre")
+      Establecer("nombre", "marcador", "Tu nombre")
+      Conectar("nombre", "activar", Saludar)
+    properties:
+      - [texto, Lo que tiene escrito, Cadena, '`""`']
+      - [editable, Si la persona puede cambiarlo, Lógico, "`VERDAD`"]
+      - [marcador, Lo que se ve mientras está vacío, Cadena o `NULO`, "`NULO`"]
+      - [longitud_maxima, Cuántos caracteres admite. Con `0` no hay límite, Entero de 0 a 65535, "`0`"]
+      - [ancho_caracteres, Cuántos caracteres ocupa como mínimo. Con `-1` decide él, Entero desde -1, "`-1`"]
+      - [alineacion_texto, "Dónde va el texto: `0` es al principio y `1`, al final", De 0 a 1, "`0`"]
+      - [marco, Si tiene borde, Lógico, "`VERDAD`"]
+    events:
+      - [cambio, "id, texto", Cambia el texto]
+      - [activar, "id, texto", Se pulsa `Entrar`]
+    notes:
+      - "`longitud_maxima` descarta los caracteres que sobran, al escribir y también al asignar `texto`."
+    see: [CampoContrasena, AreaTexto, CampoNumerico]
+  CampoContrasena:
+    text: Un campo que no enseña lo que se escribe ni deja copiarlo.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      CampoContrasena("clave")
+      Establecer("clave", "marcador", "Contraseña")
+      Establecer("clave", "mostrar_revelar", VERDAD)
+    properties:
+      - [texto, Lo que tiene escrito, Cadena, '`""`']
+      - [editable, Si la persona puede cambiarlo, Lógico, "`VERDAD`"]
+      - [marcador, Lo que se ve mientras está vacío, Cadena o `NULO`, "`NULO`"]
+      - [mostrar_revelar, Si tiene un botón para ver lo escrito, Lógico, "`FALSO`"]
+      - [activar_predeterminado, "Se guarda, pero no hace nada: una ventana no tiene botón predeterminado", Lógico, "`FALSO`"]
+    events:
+      - [cambio, "id, texto", Cambia el texto]
+      - [activar, "id, texto", Se pulsa `Entrar`]
+    notes:
+      - Una contraseña no aparece en ningún mensaje de error.
+    see: [CampoEntrada]
+  AreaTexto:
+    text: Un campo de texto de varias líneas.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      AreaTexto("notas")
+      Establecer("notas", "modo_ajuste", "palabra")
+      Establecer("notas", "texto", "Primera línea\nSegunda línea")
+    properties:
+      - [texto, Lo que tiene escrito, Cadena, '`""`']
+      - [editable, Si la persona puede cambiarlo, Lógico, "`VERDAD`"]
+      - [modo_ajuste, Por dónde saltan las líneas que no caben, '`"ninguno"`, `"caracter"`, `"palabra"`, `"palabra_caracter"`', '`"ninguno"`']
+      - [monoespaciado, Si todas sus letras miden lo mismo, Lógico, "`FALSO`"]
+      - [acepta_tabulador, Si el tabulador escribe en ella en vez de pasar al control siguiente, Lógico, "`VERDAD`"]
+      - [cursor_visible, Si se ve dónde se escribe, Lógico, "`VERDAD`"]
+      - [sobrescritura, Si lo que se escribe reemplaza lo que había, Lógico, "`FALSO`"]
+    events:
+      - [cambio, "id, texto", Cambia el texto]
+    see: [CampoEntrada, ContenedorDesplazable]
+  CampoNumerico:
+    text: Un número con dos flechas. `minimo` no puede ser mayor que `maximo`, e `incremento` tiene que ser mayor que 0.
+    parameters:
+      id: *a1
+      minimo: [Número, El menor que admite]
+      maximo: [Número, El mayor que admite]
+      incremento: [Número, Cuánto cambia cada vez]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      CampoNumerico("edad", 0, 120, 1)
+      Establecer("edad", "valor", 18)
+    properties:
+      - [valor, Su número, Número, "`minimo`"]
+      - [minimo, El menor que admite, Número, Su argumento]
+      - [maximo, El mayor, Número, Su argumento]
+      - [paso, Cuánto cambia con cada flecha, Número mayor que 0, El argumento `incremento`]
+      - [decimales, Con cuántos se escribe, Entero desde 0, "`0`"]
+      - [solo_numeros, Si sólo deja escribir números, Lógico, "`VERDAD`"]
+      - [ajustar_saltos, Si el número siempre está a un número entero de pasos del mínimo, Lógico, "`FALSO`"]
+      - [ciclico, Si después del máximo sigue el mínimo, Lógico, "`FALSO`"]
+    events:
+      - [valor_cambiado, "id, valor", Cambia el número]
+      - [activar, "id, valor", Se pulsa `Entrar`]
+    notes:
+      - Un `valor` fuera del intervalo es un error y no cambia nada. Al cambiar un límite, el otro se conserva y el valor pasa al más cercano si quedó fuera.
+      - El argumento se llama `incremento` porque `paso` es una palabra del lenguaje.
+    see: [Deslizador, CampoEntrada]

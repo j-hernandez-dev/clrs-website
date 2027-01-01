@@ -7,47 +7,46 @@ import complexity from "../assets/screenshots/complexity.png";
 import debuggerView from "../assets/screenshots/debugger.png";
 import diagram from "../assets/screenshots/diagram.png";
 import tests from "../assets/screenshots/tests.png";
-import { SDK_REPOSITORY } from "../data/releases";
+import CardLink from "../components/CardLink.astro";
 
-const manual = (document: string) => `${SDK_REPOSITORY}/blob/main/docs/${document}.md`;
+const PROGRAM = `incluir "clrs.lib.std"
+
+OrdenarPorInsercion(A)
+    para i = 1 hasta Longitud(A) - 1
+        clave = A[i]
+        j = i - 1
+
+        mientras j >= 0 y A[j] > clave
+            A[j + 1] = A[j]
+            j = j - 1
+
+        A[j + 1] = clave
+
+    retornar A
+
+escribir OrdenarPorInsercion([5, 2, 9, 1, 6])`;
+
+const REASONS = [
+    { title: "Del libro al programa, sin traducir", text: "Los ciclos, las condiciones y las funciones se escriben como en el pseudocódigo." },
+    { title: "Se ve lo que pasa", text: "El diagrama y el depurador enseñan cada paso y cuánto vale cada variable." },
+    { title: "Se sabe cuánto cuesta", text: "El informe da el mejor y el peor caso de tu propia función, y explica por qué." },
+    { title: "Los errores enseñan", text: "Están en español y dicen qué pasó, dónde y cómo arreglarlo." }
+];
 
 const VIEWS = [
     {
         name: "cost", image: complexity, alt: "Informe de complejidad del ordenamiento por inserción: mejor caso Θ(n), con su explicación y su gráfica",
-        title: "Sabe cuánto cuesta", text: "El informe da el mejor y el peor caso de cada función, con su gráfica, y explica cómo se llega a ellos."
+        title: "La complejidad de cada función", text: "Con su gráfica y la explicación de cómo se llega a ella."
     },
     {
         name: "debugger", image: debuggerView, alt: "El depurador detenido en una línea del ciclo, con los valores del arreglo y de las variables",
-        title: "Detenlo donde quieras", text: "El depurador para en la línea que elijas y enseña cuánto vale cada variable en ese momento."
+        title: "El programa, detenido donde quieras", text: "Con lo que vale cada variable en ese momento."
     },
     {
         name: "tests", image: tests, alt: "El panel de pruebas con tres casos correctos, junto al archivo donde están escritos",
-        title: "Comprueba que acierta", text: "Las pruebas se escriben en CLRS. Si una falla, dice qué esperaba y qué obtuvo."
+        title: "Las pruebas que lo comprueban", text: "Si una falla, dice qué esperaba y qué obtuvo."
     }
 ];
-
-const LIBRARIES = [
-    { name: "clrs.lib.std", document: "libraries/standard", text: "106 funciones de arreglos, matemáticas, archivos, cadenas, tipos y errores." },
-    { name: "clrs.lib.gui", document: "libraries/gui", text: "Ventanas con 48 componentes, sus eventos y sus diálogos." },
-    { name: "clrs.lib.tst", document: "libraries/testing", text: "Pruebas con afirmaciones, casos y etiquetas." },
-    { name: "clrs.lib.mem", document: "libraries/memory", text: "Punteros, estructuras y métodos, con propiedad y préstamos." }
-];
-
-const DOCUMENTS = [
-    { document: "language", label: "Las reglas del lenguaje" },
-    { document: "tools/command", label: "El comando clrs" },
-    { document: "internals/architecture", label: "Cómo está hecho el SDK" },
-    { document: "internals/bytecode", label: "El bytecode y la máquina virtual" }
-];
-
-/** Las órdenes van en azul y lo que contestan, en el color del texto. */
-const order = (text: string) => `\u001b[34m${text}\u001b[0m`;
-const TERMINAL = `${order("clrs insercion.clrs")}
-[1, 2, 5, 6, 9]
-
-${order("clrs exportar insercion.clrs")}
-\u001b[32m✓\u001b[0m Se creó insercion.exe (1.8 MB).
-  Funciona en Windows de 64 bits sin instalar nada.`;
 ---
 
 <StarlightPage
@@ -65,7 +64,7 @@ ${order("clrs exportar insercion.clrs")}
             </p>
             <div class="actions">
                 <a class="button main" href="/descargar/">Descargar CLRS</a>
-                <a class="button" href={SDK_REPOSITORY}>Ver el código en GitHub</a>
+                <a class="button" href="/aprendizaje/que-es/">Empezar a aprender</a>
             </div>
             <p class="facts">Gratuito y de código abierto, para Windows y Linux.</p>
             <figure>
@@ -78,10 +77,83 @@ ${order("clrs exportar insercion.clrs")}
         </div>
     </div>
 
-    <section class="section">
+    <section class="section" id="que-es">
+        <div class="wrap split">
+            <div>
+                <h2>¿Qué es CLRS?</h2>
+                <p class="lead">Un lenguaje de programación para estudiar algoritmos.</p>
+                <p>El pseudocódigo de los libros se lee bien, pero no se ejecuta. Para probarlo hay que pasarlo a otro lenguaje, con otras reglas y en otro idioma.</p>
+                <p>
+                    En CLRS lo escribes casi igual que en el libro, en español, y funciona. Su nombre son las iniciales de los autores: Cormen, Leiserson,
+                    Rivest y Stein.
+                </p>
+            </div>
+            <div>
+                <Code code={PROGRAM} lang="clrs" frame="none" />
+                <Code code="[1, 2, 5, 6, 9]" lang="salida" frame="none" />
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="piezas">
         <div class="wrap">
-            <h2>Entiende lo que hace, no sólo lo que da</h2>
-            <p class="lead">La extensión para Visual Studio Code enseña tu algoritmo por dentro mientras lo escribes.</p>
+            <h2>Dos piezas que trabajan juntas</h2>
+            <p class="lead">Una ejecuta tus programas y la otra te los enseña por dentro.</p>
+            <div class="columns">
+                <div class="panel">
+                    <h3>¿Qué es CLRS SDK?</h3>
+                    <p>El programa que entiende el lenguaje. Lee tu código, explica los errores y lo ejecuta.</p>
+                    <ul>
+                        <li>Trae cuatro bibliotecas: estándar, ventanas, pruebas y memoria.</li>
+                        <li>Convierte tus programas en ejecutables.</li>
+                        <li>Funciona solo, desde la terminal.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>¿Qué es CLRS Kit?</h3>
+                    <p>La extensión para Visual Studio Code. Pone el lenguaje en el editor y añade herramientas para estudiarlo.</p>
+                    <ul>
+                        <li>Dibuja el diagrama de flujo y lo recorre contigo.</li>
+                        <li>Calcula la complejidad de cada función.</li>
+                        <li>Necesita el SDK instalado.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="por-que">
+        <div class="wrap">
+            <h2>¿Por qué elegir CLRS?</h2>
+            <p class="lead">Porque está pensado para entender un algoritmo, además de ejecutarlo.</p>
+            <ul class="reasons">
+                {REASONS.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+            </ul>
+            <div class="reasons scope">
+                <div>
+                    <h3>Es una buena elección para</h3>
+                    <ul>
+                        <li>Seguir un curso de algoritmos o de estructuras de datos.</li>
+                        <li>Aprender a programar en español.</li>
+                        <li>Dar clase y enseñar un algoritmo en marcha.</li>
+                        <li>Entender la memoria con errores que se explican.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Conviene otro lenguaje para</h3>
+                    <ul>
+                        <li>Páginas web y aplicaciones para móviles.</li>
+                        <li>Programas que usan bibliotecas de otras personas.</li>
+                        <li>Sistemas grandes o trabajo en producción.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="editor">
+        <div class="wrap">
+            <h2>Lo que verás en el editor</h2>
             <div class="views">
                 {VIEWS.map(({ name, image, alt, title, text }) => (
                     <article class={name}>
@@ -96,35 +168,13 @@ ${order("clrs exportar insercion.clrs")}
         </div>
     </section>
 
-    <section class="section">
-        <div class="wrap terminal">
-            <div>
-                <h2>También en la terminal</h2>
-                <p class="lead">
-                    Un solo comando, <code>clrs</code>, lee, ejecuta, prueba y depura tus programas. También los convierte en ejecutables que funcionan
-                    en un equipo sin nada instalado.
-                </p>
-                <p>Cualquier editor que hable LSP o DAP puede usarlo para dar sugerencias, errores y depurador.</p>
-            </div>
-            <Code code={TERMINAL} lang="ansi" frame="terminal" title="Terminal" />
-        </div>
-    </section>
-
-    <section class="section">
+    <section class="section" id="seguir">
         <div class="wrap">
-            <h2>Cuatro bibliotecas</h2>
-            <p class="lead">Vienen con el lenguaje. Se incluyen con una línea, como <code>incluir "clrs.lib.std"</code>.</p>
-            <ul class="libraries">
-                {LIBRARIES.map(({ name, document, text }) => (
-                    <li>
-                        <h3><a href={manual(document)}>{name}</a></h3>
-                        <p>{text}</p>
-                    </li>
-                ))}
-            </ul>
-            <div class="note">
-                <p>La documentación se está pasando a este sitio. Mientras tanto, se lee en GitHub:</p>
-                <ul>{DOCUMENTS.map(({ document, label }) => <li><a href={manual(document)}>{label}</a></li>)}</ul>
+            <h2>Por dónde seguir</h2>
+            <div class="cards">
+                <CardLink title="Descargar" href="/descargar/">Instala el SDK y la extensión.</CardLink>
+                <CardLink title="Aprendizaje" href="/aprendizaje/">El lenguaje, desde la primera línea.</CardLink>
+                <CardLink title="Documentación" href="/documentacion/">Cómo funciona y todas las funciones.</CardLink>
             </div>
         </div>
     </section>
@@ -220,38 +270,41 @@ ${order("clrs exportar insercion.clrs")}
         }
     }
 
-    .terminal {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-        gap: 2rem 3rem;
-        align-items: center;
+    .split p + p {
+        margin-top: 1rem;
     }
 
-    .terminal .lead {
+    .split .lead {
         margin-bottom: 1rem;
     }
 
-    .libraries {
+    .reasons {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-        gap: 1.5rem 2rem;
-        margin-bottom: 2.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+        gap: 2rem 3rem;
         padding: 0;
         list-style: none;
     }
 
-    .libraries h3 {
-        margin-bottom: 0.375rem;
-        font-family: var(--__sl-font-mono);
-        font-size: var(--sl-text-base);
+    .reasons > li {
+        padding-top: 1rem;
+        border-top: 1px solid var(--sl-color-hairline-light);
     }
 
-    .note ul {
+    .scope {
+        margin-top: 3rem;
+    }
+
+    .scope ul {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.375rem 1.5rem;
-        margin-top: 0.5rem;
-        padding: 0;
-        list-style: none;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.625rem;
+        padding-inline-start: 1.375rem;
+    }
+
+    .views,
+    .cards {
+        margin-top: 2rem;
     }
 </style>

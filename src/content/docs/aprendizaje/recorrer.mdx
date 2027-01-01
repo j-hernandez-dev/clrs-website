@@ -1,0 +1,29 @@
+---
+title: Recorrer un arreglo
+description: "Lo habitual es un para desde cero hasta la última posición, que es su longitud menos uno."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Lo habitual es un `para` desde cero hasta la última posición, que es su longitud menos uno.
+
+```clrs
+incluir "clrs.lib.std"
+
+precios = [12, 5, 8]
+suma = 0
+
+para i = 0 hasta Longitud(precios) - 1
+    suma = suma + precios[i]
+
+escribir suma
+```
+```salida
+25
+```
+
+<Figure name="loop" />
+
+:::tip[Ya está hecho]
+La biblioteca estándar ordena, busca, filtra y transforma arreglos. Mira el grupo [Arreglos](/documentacion/std/arreglos/) de la documentación.
+:::

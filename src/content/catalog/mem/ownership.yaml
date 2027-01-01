@@ -1,0 +1,223 @@
+order: 2
+name: Propiedad y préstamos
+text: Bloques que se liberan solos, y quién puede usarlos.
+functions:
+  ReservarConPropiedad:
+    text: Reserva un bloque que se libera solo.
+    parameters:
+      tipo: [Tipo o Estructura, De qué es cada elemento]
+      cantidad: [Número, "Cuántos. Sin ella, uno"]
+    returns: [Puntero, Un puntero. Quien lo guarda es el dueño del bloque]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      Medir()
+          datos = ReservarConPropiedad(Entero32, 10)
+          escribir MemoriaEnUso()
+
+      Medir()
+      escribir MemoriaEnUso()
+    output: |-
+      40
+      0
+    notes:
+      - "Se libera cuando termina su dueño: al acabar la función o el bloque de código donde está la variable."
+      - Un bloque sólo tiene un dueño. Para dejárselo a otra función están `Prestar` y `Transferir`.
+    errors:
+      - No hay memoria. El programa se detiene.
+    see: [Transferir, Prestar, Clonar, ReservarCompartido]
+  Transferir:
+    text: Pasa la propiedad de un bloque a otro dueño.
+    parameters:
+      bloque: [Puntero, El bloque]
+    returns: [Puntero o NULO, "El puntero, para guardarlo en el nuevo dueño"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarConPropiedad(Entero32)
+      a[0] = 5
+      b = Transferir(a)
+      escribir b[0]
+    output: "5"
+    notes:
+      - Después, la primera variable no se puede usar hasta que recibe otro valor.
+    errors:
+      - El bloque no tiene dueño, o está prestado.
+    see: [Prestar, Clonar]
+  Clonar:
+    text: Crea otro bloque igual, con su propio dueño.
+    parameters:
+      bloque: [Puntero, El que se copia. No cambia]
+    returns: [Puntero o NULO, Un puntero al bloque nuevo]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarConPropiedad(Entero32)
+      a[0] = 5
+      b = Clonar(a)
+      b[0] = 9
+      escribir a[0], b[0]
+    output: 5 9
+    notes:
+      - Copia también los bloques que posee, como el resto de una lista.
+    errors:
+      - El bloque no tiene dueño.
+    see: [Transferir, CopiarMemoria]
+  Prestar:
+    text: Deja leer un bloque sin cambiar de dueño.
+    parameters:
+      bloque: [Puntero, El bloque]
+    returns: [Puntero o NULO, Un préstamo de lectura]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      Sumar(datos)
+          retornar datos[0] + datos[1]
+
+      a = ReservarConPropiedad(Entero32, 2)
+      a[0] = 3
+      a[1] = 4
+      escribir Sumar(Prestar(a))
+    output: "7"
+    notes:
+      - Puede haber varios a la vez. Mientras dura alguno, nadie puede cambiar el bloque.
+      - Termina con la variable que lo guarda.
+    errors:
+      - El bloque está prestado para escribir.
+    see: [PrestarMutable, FinalizarPrestamo]
+  PrestarMutable:
+    text: Deja leer y cambiar un bloque sin que cambie de dueño.
+    parameters:
+      bloque: [Puntero, El bloque]
+    returns: [Puntero o NULO, Un préstamo de escritura]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      Duplicar(datos)
+          datos[0] = datos[0] * 2
+
+      a = ReservarConPropiedad(Entero32)
+      a[0] = 21
+      Duplicar(PrestarMutable(a))
+      escribir a[0]
+    output: "42"
+    notes:
+      - "Mientras dura es el único: ni el dueño puede usar el bloque."
+    errors:
+      - El bloque ya está prestado.
+    see: [Prestar, FinalizarPrestamo]
+  FinalizarPrestamo:
+    text: Termina un préstamo antes de tiempo.
+    parameters:
+      prestamo: [Puntero, El préstamo]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarConPropiedad(Entero32)
+      a[0] = 1
+      lectura = Prestar(a)
+      escribir lectura[0]
+      FinalizarPrestamo(lectura)
+      a[0] = 2
+      escribir a[0]
+    output: |-
+      1
+      2
+    notes:
+      - Sin esto, el préstamo dura hasta que termina su variable, y el dueño no puede cambiar el bloque.
+    see: [Prestar, PrestarMutable]
+  ReservarCompartido:
+    text: Reserva un bloque que puede tener varios dueños.
+    parameters:
+      tipo: [Tipo o Estructura, De qué es cada elemento]
+      cantidad: [Número, "Cuántos. Sin ella, uno"]
+    returns: [Puntero, Un puntero. Quien lo guarda es el primer dueño]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarCompartido(Entero32)
+      a[0] = 5
+      b = Compartir(a)
+      b[0] = 6
+      escribir a[0], ContarReferencias(a)
+    output: 6 2
+    notes:
+      - Se libera cuando desaparece el último dueño. Todos pueden leerlo y cambiarlo.
+    errors:
+      - No hay memoria. El programa se detiene.
+    see: [Compartir, ContarReferencias, ReferenciaDebil]
+  Compartir:
+    text: Añade un dueño a un bloque compartido.
+    parameters:
+      bloque: [Puntero, El bloque]
+    returns: [Puntero o NULO, Un puntero para el nuevo dueño]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarCompartido(Entero32)
+      b = Compartir(a)
+      escribir ContarReferencias(a)
+      Liberar(b)
+      escribir ContarReferencias(a)
+    output: |-
+      2
+      1
+    errors:
+      - El bloque tiene un solo dueño. Se reserva con `ReservarCompartido`.
+    see: [ReservarCompartido, ReferenciaDebil]
+  ContarReferencias:
+    text: Dice cuántos dueños tiene un bloque compartido.
+    parameters:
+      bloque: [Puntero, El bloque]
+    returns: [Número, El número de dueños]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarCompartido(Entero32)
+      b = Compartir(a)
+      c = Compartir(b)
+      escribir ContarReferencias(c)
+    output: "3"
+    notes:
+      - Las referencias débiles no cuentan.
+    see: [Compartir, ReferenciaDebil]
+  ReferenciaDebil:
+    text: Apunta a un bloque compartido sin ser su dueño.
+    parameters:
+      bloque: [Puntero, El bloque]
+    returns: [Puntero o NULO, "Una referencia, que se usa como un puntero"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      Nodo
+          padre: Puntero
+          hijo: Puntero
+
+      padre = ReservarCompartido(Nodo)
+      hijo = ReservarCompartido(Nodo)
+      padre.hijo = Compartir(hijo)
+      hijo.padre = ReferenciaDebil(padre)
+      escribir ContarReferencias(padre), ContarReferencias(hijo)
+    output: 1 2
+    notes:
+      - Sirve cuando dos bloques se señalan entre sí. Si los dos fueran dueños, ninguno se liberaría nunca.
+    see: [EstaVigente, Compartir]
+  EstaVigente:
+    text: Dice si el bloque de una referencia débil todavía existe.
+    parameters:
+      referencia: [Puntero o NULO, La referencia]
+    returns: [Lógico, "`VERDAD` si existe. Con `NULO`, `FALSO`"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      a = ReservarCompartido(Entero32)
+      debil = ReferenciaDebil(a)
+      escribir EstaVigente(debil)
+      Liberar(a)
+      escribir EstaVigente(debil)
+    output: |-
+      VERDAD
+      FALSO
+    notes:
+      - Conviene preguntarlo antes de usar la referencia.
+    see: [ReferenciaDebil]

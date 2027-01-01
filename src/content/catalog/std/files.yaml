@@ -1,0 +1,214 @@
+order: 5
+name: Archivos
+text: Leer, escribir y mover archivos.
+functions:
+  LeerArchivo:
+    text: Lee todo el texto de un archivo.
+    parameters:
+      ruta: [Cadena, Dónde está]
+    returns: [Cadena, 'El texto. Si el archivo no existe, `""`']
+    cost: Crece con lo que mide el archivo
+    example: |-
+      incluir "clrs.lib.std"
+
+      SobrescribirArchivo("lista.txt", "pan\nleche\n")
+      escribir Lineas(LeerArchivo("lista.txt"))
+      EliminarArchivo("lista.txt")
+    output: '["pan", "leche"]'
+    notes:
+      - La ruta parte de la carpeta donde se ejecuta el programa.
+      - Para distinguir un archivo vacío de uno que no existe está `ExisteArchivo`.
+    errors:
+      - El archivo existe, pero no se puede leer.
+    see: [Lineas, SobrescribirArchivo, ExisteArchivo]
+  AnexarTexto:
+    text: Añade texto al final de un archivo.
+    parameters:
+      ruta: [Cadena, "Dónde está. Si no existe, se crea"]
+      contenido: [Valor, "Lo que se añade, como lo muestra `escribir`"]
+    cost: Crece con lo que mide el contenido
+    example: |-
+      incluir "clrs.lib.std"
+
+      AnexarTexto("diario.txt", "Lunes\n")
+      AnexarTexto("diario.txt", "Martes\n")
+      escribir Lineas(LeerArchivo("diario.txt"))
+      EliminarArchivo("diario.txt")
+    output: '["Lunes", "Martes"]'
+    notes:
+      - 'No pone el salto de línea: añádelo con `"\n"`.'
+    errors:
+      - No se puede escribir en esa ruta.
+    see: [SobrescribirArchivo, LeerArchivo]
+  SobrescribirArchivo:
+    text: Cambia todo lo que tenía un archivo por otro texto.
+    parameters:
+      ruta: [Cadena, "Dónde está. Si no existe, se crea"]
+      contenido: [Valor, "El texto nuevo, como lo muestra `escribir`"]
+    cost: Crece con lo que mide el contenido
+    example: |-
+      incluir "clrs.lib.std"
+
+      SobrescribirArchivo("nota.txt", 8)
+      SobrescribirArchivo("nota.txt", 9)
+      escribir LeerArchivo("nota.txt")
+      EliminarArchivo("nota.txt")
+    output: "9"
+    notes:
+      - Lo que había se pierde. Para conservarlo está `AnexarTexto`.
+    errors:
+      - No se puede escribir en esa ruta.
+    see: [AnexarTexto, LeerArchivo, EscribirBytes]
+  CrearArchivo:
+    text: Crea un archivo vacío.
+    parameters:
+      ruta: [Cadena, Dónde se crea]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      CrearArchivo("vacio.txt")
+      escribir ExisteArchivo("vacio.txt"), PesoArchivo("vacio.txt")
+      EliminarArchivo("vacio.txt")
+    output: VERDAD 0
+    notes:
+      - Si el archivo ya existe, borra lo que tenía.
+    errors:
+      - No se puede escribir en esa ruta.
+    see: [SobrescribirArchivo, ExisteArchivo]
+  EliminarArchivo:
+    text: Borra un archivo.
+    parameters:
+      ruta: [Cadena, Dónde está]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      CrearArchivo("temporal.txt")
+      EliminarArchivo("temporal.txt")
+      escribir ExisteArchivo("temporal.txt")
+    output: FALSO
+    notes:
+      - "No pasa por la papelera: no se puede recuperar."
+      - Si el archivo no existe, no hace nada.
+    errors:
+      - El archivo existe, pero no se puede borrar.
+    see: [CrearArchivo, MoverArchivo]
+  ExisteArchivo:
+    text: Dice si un archivo existe.
+    parameters:
+      ruta: [Cadena, Dónde se busca]
+    returns: [Lógico, "`VERDAD` si existe. Con una carpeta, `FALSO`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ExisteArchivo("no-existe.txt")
+    output: FALSO
+    see: [LeerArchivo, PesoArchivo]
+  PesoArchivo:
+    text: Dice cuántos bytes ocupa un archivo.
+    parameters:
+      ruta: [Cadena, Dónde está]
+    returns: [Número, "Los bytes. Si no existe, `0`"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      SobrescribirArchivo("saludo.txt", "Hola")
+      escribir PesoArchivo("saludo.txt")
+      EliminarArchivo("saludo.txt")
+    output: "4"
+    see: [ExisteArchivo, LeerBytes]
+  UltimaModificacion:
+    text: Dice cuándo se cambió un archivo por última vez.
+    parameters:
+      ruta: [Cadena, Dónde está]
+    returns: [Cadena o NULO, 'La fecha y la hora, como `"2026-12-31 14:50:24"`. Si no existe, `NULO`']
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      CrearArchivo("hoy.txt")
+      fecha = UltimaModificacion("hoy.txt")
+      escribir Longitud(Dividir(fecha, "-"))
+      EliminarArchivo("hoy.txt")
+    output: "3"
+    notes:
+      - Dos fechas se comparan con `<`, y sus partes se sacan con `Dividir`.
+    see: [ExisteArchivo, Dividir]
+  MoverArchivo:
+    text: Cambia un archivo de carpeta o de nombre.
+    parameters:
+      origen: [Cadena, Dónde está]
+      destino: [Cadena, "Dónde quedará, con su nombre"]
+    cost: Crece con lo que mide el archivo
+    example: |-
+      incluir "clrs.lib.std"
+
+      SobrescribirArchivo("borrador.txt", "Hola")
+      MoverArchivo("borrador.txt", "final.txt")
+      escribir ExisteArchivo("borrador.txt"), LeerArchivo("final.txt")
+      EliminarArchivo("final.txt")
+    output: FALSO Hola
+    notes:
+      - El destino es la ruta del archivo, no la de una carpeta.
+    errors:
+      - El origen no existe o es una carpeta.
+      - El destino ya existe. Nunca se sustituye un archivo sin avisar.
+    see: [CopiarArchivo, EliminarArchivo]
+  CopiarArchivo:
+    text: Crea otro archivo igual.
+    parameters:
+      origen: [Cadena, El que se copia]
+      destino: [Cadena, "Dónde va la copia, con su nombre"]
+    cost: Crece con lo que mide el archivo
+    example: |-
+      incluir "clrs.lib.std"
+
+      SobrescribirArchivo("datos.txt", "Hola")
+      CopiarArchivo("datos.txt", "copia.txt")
+      escribir LeerArchivo("copia.txt")
+      EliminarArchivo("datos.txt")
+      EliminarArchivo("copia.txt")
+    output: Hola
+    errors:
+      - El origen no existe o es una carpeta.
+      - El destino ya existe. Nunca se sustituye un archivo sin avisar.
+    see: [MoverArchivo]
+  LeerBytes:
+    text: Lee un archivo como una lista de bytes.
+    parameters:
+      ruta: [Cadena, Dónde está]
+    returns: [Arreglo, "Un arreglo de números de `0` a `255`. Si no existe, `[]`"]
+    cost: Crece con lo que mide el archivo
+    example: |-
+      incluir "clrs.lib.std"
+
+      SobrescribirArchivo("letras.txt", "AB")
+      escribir LeerBytes("letras.txt")
+      EliminarArchivo("letras.txt")
+    output: "[65, 66]"
+    notes:
+      - Sirve para archivos que no son de texto, como una imagen.
+    errors:
+      - El archivo existe, pero no se puede leer.
+    see: [EscribirBytes, DecodificarUTF8]
+  EscribirBytes:
+    text: Guarda una lista de bytes en un archivo.
+    parameters:
+      ruta: [Cadena, "Dónde está. Si no existe, se crea"]
+      bytes: [Arreglo, Números de `0` a `255`]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      EscribirBytes("letras.txt", [72, 111, 108, 97])
+      escribir LeerArchivo("letras.txt")
+      EliminarArchivo("letras.txt")
+    output: Hola
+    notes:
+      - Lo que había se pierde.
+    errors:
+      - Algún elemento no es un entero de `0` a `255`. El archivo queda como estaba.
+    see: [LeerBytes, CodificarUTF8]

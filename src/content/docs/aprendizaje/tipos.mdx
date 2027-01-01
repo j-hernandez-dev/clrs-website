@@ -1,0 +1,42 @@
+---
+title: Tipos de datos
+description: "Cada valor es de un tipo. CLRS los reconoce por cómo se escriben."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Cada valor es de un tipo. CLRS los reconoce por cómo se escriben.
+
+| Tipo | Ejemplos | Para qué |
+| --- | --- | --- |
+| **Número** | `12`, `3.5`, `1e3` | Enteros y decimales, sin distinguirlos |
+| **Cadena** | `"hola"`, `""` | Texto, siempre entre comillas dobles |
+| **Lógico** | `VERDAD`, `FALSO` | Lo que se cumple y lo que no |
+| **Arreglo** | `[4, 8, 15]` | [Varios valores](/aprendizaje/arreglos/) en orden |
+| **Nulo** | `NULO` | Que no hay ningún valor |
+| **Función** | `Duplicar` | Una función también se puede [pasar a otra](/aprendizaje/funciones/) |
+
+`TipoDe`, de la biblioteca estándar, dice de qué tipo es un valor:
+
+```clrs
+incluir "clrs.lib.std"
+
+escribir TipoDe(3.5), TipoDe("3.5"), TipoDe(VERDAD)
+```
+```salida
+numero cadena logico
+```
+
+## Las letras de una cadena
+
+Se leen con su posición, que empieza en cero. Una cadena no se modifica: se crea otra.
+
+<Figure name="string" />
+
+```clrs
+palabra = "árbol"
+escribir palabra[0], palabra[4]
+```
+```salida
+á l
+```

@@ -1,0 +1,43 @@
+order: 3
+name: Entrada y salida
+text: Probar programas que leen y escriben.
+functions:
+  PrepararEntrada:
+    text: Decide lo que recibirán los siguientes `leer`, en lugar de pedirlo en la terminal.
+    parameters:
+      lineas: [Arreglo, Una cadena por cada `leer`]
+    example: |-
+      incluir "clrs.lib.tst"
+
+      Saludar()
+          nombre = ""
+          leer nombre
+          escribir "Hola, " + nombre
+
+      ProbarSaludo()
+          PrepararEntrada(["Ana"])
+          Saludar()
+          AfirmarIgual(["Hola, Ana"], ObtenerSalida())
+    output: ✓ Saludo
+    notes:
+      - Cada llamada sustituye a la anterior.
+      - Un `leer` sin datos preparados hace fallar la prueba, en vez de quedarse esperando.
+    see: [ObtenerSalida]
+  ObtenerSalida:
+    text: Da lo que el programa ha escrito hasta ese momento.
+    returns: [Arreglo, Un arreglo con una cadena por línea]
+    example: |-
+      incluir "clrs.lib.tst"
+
+      Contar()
+          para i = 1 hasta 3
+              escribir i
+
+      ProbarContar()
+          Contar()
+          AfirmarIgual(["1", "2", "3"], ObtenerSalida())
+    output: ✓ Contar
+    notes:
+      - Cada línea es un texto, también si se escribió un número.
+      - Lo que sale con `EscribirError` no cuenta.
+    see: [PrepararEntrada]

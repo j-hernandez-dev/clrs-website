@@ -1,0 +1,178 @@
+order: 10
+name: Informar
+text: Texto, imágenes y avance.
+components:
+  Etiqueta:
+    text: "Un texto. Se ve tal como está escrito, como todos los de la biblioteca: no hay marcas de formato."
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+      texto: &a2 [Cadena, Lo que dice]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Etiqueta("aviso", "Falta el nombre")
+      Establecer("aviso", "texto", "Todo listo")
+    properties:
+      - [texto, Lo que dice, Cadena, Su argumento]
+      - [seleccionable, Si se puede seleccionar para copiarlo, Lógico, "`FALSO`"]
+      - [ajuste_linea, Si salta de línea al no caber, Lógico, "`FALSO`"]
+      - [modo_ajuste, Por dónde salta, '`"ninguno"`, `"caracter"`, `"palabra"`, `"palabra_caracter"`', '`"ninguno"`']
+      - [justificacion, Cómo se alinean sus líneas, '`"izquierda"`, `"derecha"`, `"centro"`, `"rellenar"`', '`"izquierda"`']
+      - [elipsis, Por dónde se recorta si no cabe, '`"ninguno"`, `"inicio"`, `"medio"`, `"fin"`', '`"ninguno"`']
+      - [ancho_caracteres, "Cuántos caracteres ocupa como mínimo. Con `-1`, los que tenga", Entero desde -1, "`-1`"]
+    see: [Encabezado, Insignia]
+  Encabezado:
+    text: Un título. Salta de línea si no cabe, y un lector de pantalla lo anuncia con su nivel.
+    parameters:
+      id: *a1
+      texto: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Encabezado("titulo", "Registro de alumnos")
+      Encabezado("parte", "Datos personales")
+      Establecer("parte", "nivel", 2)
+    properties:
+      - [texto, Lo que dice, Cadena, Su argumento]
+      - [nivel, "De `1`, el más grande, a `3`", Entero de 1 a 3, "`1`"]
+    see: [Etiqueta]
+  Imagen:
+    text: Una imagen PNG, JPEG, GIF, BMP, ICO o SVG, o un icono.
+    parameters:
+      id: *a1
+      archivo: [Cadena, La ruta de la imagen]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Imagen("foto", "foto.png")
+      Establecer("foto", "tamano_pixel", 128)
+    properties:
+      - [archivo, La ruta de la imagen, Cadena. Sólo se escribe, Su argumento]
+      - [icono, Nombre de un icono, Cadena o `NULO`, "`NULO`"]
+      - [tamano_pixel, "Cuánto mide. Con `-1`, lo que mida la imagen", Entero desde -1, "`-1`"]
+    actions: [LimpiarImagen]
+    notes:
+      - Poner un archivo quita el icono, y al revés. Con `icono` en `NULO` sólo se quita un icono.
+      - Si el archivo no se puede abrir se ve el icono `image-missing`, y eso da entonces `Obtener`.
+    see: [LimpiarImagen, EstablecerLogo]
+  AyudaEmergente:
+    text: El texto que sale al dejar el puntero sobre `destino`, que es cualquier componente que se ve o una ventana.
+    parameters:
+      id: *a1
+      destino: [Identificador, Sobre qué componente sale]
+      texto: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Boton("guardar", "Guardar")
+      AyudaEmergente("explicacion", "guardar", "Guarda los cambios en el archivo")
+    properties:
+      - [destino, Sobre qué sale, Identificador. Sólo se lee, Su argumento]
+      - [texto, "Lo que dice. Vacío, no sale", Cadena, Su argumento]
+      - [habilitado, Si sale, Lógico, "`VERDAD`"]
+    notes:
+      - "Cada destino admite una, y dura lo mismo que él: no se retira, sólo se deshabilita. Una segunda es el error `CLRS_GUI_TARGET_CONFLICT`."
+    see: [Etiqueta]
+  Insignia:
+    text: Un distintivo, solo o en la esquina de un componente.
+    parameters:
+      id: *a1
+      texto: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Insignia("pendientes", "3")
+      Boton("correo", "Correo")
+      Contener("pendientes", "correo")
+    properties:
+      - [texto, "Lo que dice. Vacío, no se ve", Cadena, Su argumento]
+      - [posicion, En qué esquina de arriba va, '`"inicio"`, `"fin"`', '`"fin"`']
+    actions: [Contener, Quitar]
+    notes:
+      - Admite un solo componente dentro.
+      - Sin nada dentro va centrada, como una etiqueta. Con algo dentro reserva un margen para no taparlo, que se conserva cuando el texto queda vacío.
+      - "Los clics llegan a lo que contiene: los eventos se conectan ahí. En la ventana se coloca la insignia, no lo que lleva dentro."
+    see: [Etiqueta]
+  BarraProgreso:
+    text: Cuánto falta para terminar algo.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      BarraProgreso("avance")
+      Establecer("avance", "mostrar_texto", VERDAD)
+      Establecer("avance", "progreso", 0.4)
+    properties:
+      - [orientacion, Hacia dónde se extiende, '`"horizontal"`, `"vertical"`', '`"horizontal"`']
+      - [progreso, Cuánto lleva, De 0 a 1, "`0`"]
+      - [texto, "Lo que dice, si no es el porcentaje", Cadena o `NULO`, "`NULO`"]
+      - [mostrar_texto, Si se ve el texto, Lógico, "`FALSO`"]
+      - [invertido, Si crece al revés, Lógico, "`FALSO`"]
+      - [paso_pulso, Cuánto avanza cada pulso, De 0 a 1, "`0.1`"]
+    actions: [PulsarProgreso]
+    see: [PulsarProgreso, Medidor, IndicadorCarga]
+  Medidor:
+    text: El nivel de algo dentro de un rango, como la batería o el espacio en disco. Para saber cuánto falta está `BarraProgreso`.
+    parameters:
+      id: *a1
+      minimo: [Número, El menor que admite]
+      maximo: [Número, El mayor que admite]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Medidor("procesador", 0, 100)
+      Establecer("procesador", "bajo", 60)
+      Establecer("procesador", "alto", 85)
+      Establecer("procesador", "optimo", 0)
+      Establecer("procesador", "valor", 90)
+    properties:
+      - [valor, Su número, Número, "`minimo`"]
+      - [minimo, El menor, Número, Su argumento]
+      - [maximo, El mayor, Número, Su argumento]
+      - [bajo, Hasta dónde llega la zona baja, Número o `NULO`, "`NULO`"]
+      - [alto, Desde dónde empieza la alta, Número o `NULO`, "`NULO`"]
+      - [optimo, Un valor de la zona buena, Número o `NULO`, "`NULO`"]
+      - [nivel, Cómo está el valor, '`"normal"`, `"atencion"`, `"critico"`. Sólo se lee', '`"normal"`']
+      - [texto, "Lo que dice, si no es el porcentaje", Cadena o `NULO`, "`NULO`"]
+      - [mostrar_texto, Si se ve el texto, Lógico, "`FALSO`"]
+      - [orientacion, Hacia dónde se extiende. Uno vertical se llena de abajo arriba, '`"horizontal"`, `"vertical"`', '`"horizontal"`']
+    notes:
+      - '`bajo` y `alto` dividen el rango en tres zonas, y la de `optimo` es la buena; sin `optimo`, la de en medio. En la buena, `nivel` es `"normal"`; en la de al lado, `"atencion"`, y en la del otro extremo, `"critico"`. Cada nivel tiene su color y su señal.'
+      - Un valor igual a `bajo` o a `alto` está en la zona de en medio. Sin ninguno de los dos, siempre es `"normal"`; con uno solo, hay dos zonas.
+      - "`minimo` es menor que `maximo`, y se cumple `minimo` ≤ `bajo` ≤ `alto` ≤ `maximo`. Si no, es un error y no cambia nada. Un `valor` que queda fuera al cambiar el rango pasa al extremo más cercano."
+    see: [BarraProgreso]
+  IndicadorCarga:
+    text: Una rueda que gira mientras se espera. Empieza parada.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      IndicadorCarga("espera")
+      Iniciar("espera")
+    properties:
+      - [activo, Si está girando, Lógico. Sólo se lee, "`FALSO`"]
+    actions: [Iniciar, Parar]
+    see: [BarraProgreso, Iniciar, Parar]
+  BarraEstado:
+    text: Lo que pasa en la ventana, en su borde de abajo. Se añade al final de su `Caja` principal.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Caja("contenido", "vertical", 0)
+      BarraEstado("estado")
+      Establecer("estado", "texto", "Listo")
+      Anexar("contenido", "estado")
+      Contener("principal", "contenido")
+    properties:
+      - [texto, "El mensaje, a la izquierda", Cadena, '`""`']
+    actions: [Anexar, Preponer, Quitar]
+    notes:
+      - Sólo admite `Etiqueta`, `BarraProgreso`, `IndicadorCarga`, `Medidor` y `Separador`, que van a la derecha.
+      - Queda abajo aunque sobre sitio, sin tener que expandir nada. Si no cabe todo, primero se estrechan las barras y después se recorta el texto.
+      - Un lector de pantalla anuncia cada mensaje sin mover el teclado. Para un error que pide una respuesta está `DialogoAlerta`.
+    see: [BarraMenu, BarraProgreso]

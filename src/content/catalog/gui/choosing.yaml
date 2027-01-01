@@ -1,0 +1,238 @@
+order: 6
+name: Elegir
+text: Casillas, listas, fechas y colores.
+components:
+  Casilla:
+    text: Una opción que se marca o no, sin depender de las demás. Para elegir una entre varias está `BotonRadio`.
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+      texto: &a2 [Cadena, Lo que dice]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, activo)
+          escribir activo
+
+      Casilla("acepto", "Acepto las condiciones")
+      Conectar("acepto", "alternado", Cambiar)
+    properties:
+      - [texto, Lo que dice, Cadena, Su argumento]
+      - [activo, Si está marcada, Lógico, "`FALSO`"]
+      - [indeterminado, Si no se ve ni marcada ni sin marcar, Lógico, "`FALSO`"]
+    events:
+      - [alternado, "id, activo", Cambia `activo`]
+      - [activar, id, Se pulsa con el teclado]
+    see: [BotonRadio, Interruptor]
+  BotonRadio:
+    text: Una opción de la que sólo puede haber una elegida en su grupo. `grupo` es un nombre que comparten las opciones, no un componente.
+    parameters:
+      id: *a1
+      texto: *a2
+      grupo: [Cadena, El nombre que comparten las opciones de su grupo]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      BotonRadio("pequeno", "Pequeño", "tamano")
+      BotonRadio("grande", "Grande", "tamano")
+      Establecer("grande", "activo", VERDAD)
+    properties:
+      - [texto, Lo que dice, Cadena, Su argumento]
+      - [activo, Si es la elegida, Lógico, "`FALSO`"]
+      - [grupo, El nombre de su grupo, Cadena no vacía. Sólo se lee, Su argumento]
+    events:
+      - [alternado, "id, activo", Cambia `activo`]
+    notes:
+      - Elegir una quita la anterior. Asignar `FALSO` a la elegida deja el grupo sin ninguna; pulsarla otra vez, no.
+      - Al cambiar se avisa a las dos, primero a la que se quita. Cuando se atiende el primer aviso, el grupo ya está como queda.
+    see: [Casilla, ListaDesplegable]
+  Interruptor:
+    text: Algo que se enciende o se apaga.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, activo)
+          si activo
+              EstablecerTema("oscuro")
+          sino
+              EstablecerTema("claro")
+
+      Interruptor("oscuro")
+      Conectar("oscuro", "alternado", Cambiar)
+    properties:
+      - [activo, Si está encendido, Lógico, "`FALSO`"]
+    events:
+      - [alternado, "id, activo", Cambia `activo`]
+    notes:
+      - Tiene un tamaño fijo. Por eso empieza con `alineacion_horizontal` en `"inicio"` y `alineacion_vertical` en `"centro"`, y no en `"rellenar"` como los demás.
+    see: [Casilla, BotonAlternable]
+  ListaDesplegable:
+    text: Una lista de la que se elige una opción.
+    parameters:
+      id: *a1
+      opciones: &a3 [Arreglo, Los textos de sus opciones]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Elegir(id, indice, valor)
+          escribir valor
+
+      ListaDesplegable("curso", ["Primero", "Segundo", "Tercero"])
+      Conectar("curso", "seleccion_cambiada", Elegir)
+    properties:
+      - [opciones, Los textos de las opciones, Arreglo de cadenas, Su argumento]
+      - [seleccion, "La elegida, desde 0. `-1` es ninguna", Entero desde -1, "`0`"]
+      - [valor, El texto de la elegida, Cadena o `NULO`. Sólo se lee, El de la primera]
+      - [busqueda, Si deja buscar entre ellas, Lógico, "`FALSO`"]
+      - [mostrar_flecha, Si se ve la flecha, Lógico, "`VERDAD`"]
+    events:
+      - [seleccion_cambiada, "id, indice, valor", "Cambia la elegida. Sin ninguna, `indice` es `-1` y `valor`, `NULO`"]
+      - [activar, id, Se abre con el teclado]
+    notes:
+      - Sin opciones, `seleccion` es `-1`. Al reemplazarlas se conserva la posición elegida si sigue existiendo; si no, pasa a `-1`.
+    see: [CuadroCombinado, CuadroLista, BotonRadio]
+  CuadroCombinado:
+    text: Un campo en el que se escribe o se elige una opción. Puede no tener opciones, o tenerlas repetidas.
+    parameters:
+      id: *a1
+      opciones: *a3
+    example: |-
+      incluir "clrs.lib.gui"
+
+      CuadroCombinado("ciudad", ["Lima", "Quito", "Bogotá"])
+      Establecer("ciudad", "marcador", "Escribe o elige")
+    properties:
+      - [opciones, Los textos de las opciones, Arreglo de cadenas, Su argumento]
+      - [texto, Lo que tiene escrito, Cadena, '`""`']
+      - [marcador, Lo que se ve mientras está vacío, Cadena o `NULO`, "`NULO`"]
+      - [seleccion, "La opción que coincide con el texto, desde 0. `-1` es ninguna", Entero desde -1, "`-1`"]
+    events:
+      - [cambio, "id, texto", Cambia el texto]
+      - [seleccion_cambiada, "id, indice, valor", "Cambia la opción. Sin ninguna, `indice` es `-1` y `valor`, `NULO`"]
+      - [activar, "id, texto", Se pulsa `Entrar` o se elige una opción de la lista. Nunca lo causa el programa]
+    notes:
+      - "`texto` y `seleccion` van siempre de acuerdo. Asignar una posición copia su texto; `-1` la quita y conserva el texto. Un texto igual al de una opción la elige: la primera, si hay varias."
+      - Al reemplazar `opciones` se conserva el texto y se vuelve a buscar.
+      - Al escribir se ven las opciones que contienen el texto, sin distinguir mayúsculas; con el botón o la flecha abajo, todas. Las flechas las recorren, `Entrar` acepta la señalada y `Escape` cierra la lista.
+      - Los tres eventos ocurren en el orden de la tabla.
+    see: [ListaDesplegable, CampoEntrada]
+  CuadroLista:
+    text: Una lista en la que cada fila es un componente.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Elegir(id, indice)
+          escribir "Fila", indice
+
+      CuadroLista("tareas")
+      Etiqueta("leer", "Leer el capítulo 2")
+      Etiqueta("repasar", "Repasar los ciclos")
+      Anexar("tareas", "leer")
+      Anexar("tareas", "repasar")
+      Conectar("tareas", "fila_activada", Elegir)
+    properties:
+      - [modo_seleccion, "Cuántas filas se pueden elegir. `explorar` es como `unica`, pero la persona no puede dejarla vacía", '`"ninguno"`, `"unica"`, `"explorar"`, `"multiple"`', '`"unica"`']
+      - [activar_un_clic, "Si basta un clic para activar una fila. Si no, hacen falta dos", Lógico, "`VERDAD`"]
+      - [separadores, Si hay una línea entre las filas, Lógico, "`FALSO`"]
+      - [seleccion, "Las filas elegidas, desde 0", "Entero, arreglo o `NULO`", "`-1`"]
+    events:
+      - [fila_activada, "id, indice", Se activa una fila]
+      - [seleccion_cambiada, "id, seleccion", Cambian las elegidas]
+    actions: [Anexar, Preponer, Quitar]
+    notes:
+      - "`seleccion` es un entero en los modos `unica` y `explorar`, con `-1` si no hay ninguna; un arreglo de enteros en `multiple`, y `NULO` en `ninguno`."
+    see: [Tabla, ListaJerarquica, ListaDesplegable]
+  Deslizador:
+    text: Un número que se elige arrastrando. Sus límites y su `incremento` siguen las reglas de `CampoNumerico`.
+    parameters:
+      id: *a1
+      orientacion: [Cadena, '`"horizontal"` o `"vertical"`']
+      minimo: [Número, El menor que admite]
+      maximo: [Número, El mayor que admite]
+      incremento: [Número, Cuánto cambia cada vez]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, valor)
+          escribir valor
+
+      Deslizador("volumen", "horizontal", 0, 100, 5)
+      Establecer("volumen", "mostrar_valor", VERDAD)
+      Conectar("volumen", "valor_cambiado", Cambiar)
+    properties:
+      - [valor, Su número, Número, "`minimo`"]
+      - [minimo, El menor que admite, Número, Su argumento]
+      - [maximo, El mayor, Número, Su argumento]
+      - [paso, Cuánto cambia con cada flecha, Número mayor que 0, El argumento `incremento`]
+      - [decimales, Con cuántos se escribe, Entero desde 0, "`0`"]
+      - [orientacion, Hacia dónde se extiende, '`"horizontal"`, `"vertical"`', Su argumento]
+      - [mostrar_valor, Si se ve el número, Lógico, "`FALSO`"]
+      - [posicion_valor, De qué lado se ve, '`"izquierda"`, `"derecha"`, `"arriba"`, `"abajo"`', '`"arriba"`']
+      - [mostrar_origen, Si se resalta desde el principio hasta donde está, Lógico, "`VERDAD`"]
+      - [invertido, Si crece al revés, Lógico, "`FALSO`"]
+    events:
+      - [valor_cambiado, "id, valor", Cambia el número]
+    see: [CampoNumerico, BarraDesplazamiento]
+  SelectorFecha:
+    text: "Un calendario. Una fecha es `[año, mes, día]`, con el mes de 1 a 12: `[2026, 9, 9]`."
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, fecha)
+          escribir fecha[0], fecha[1], fecha[2]
+
+      SelectorFecha("entrega")
+      Establecer("entrega", "fecha", [2027, 1, 15])
+      Conectar("entrega", "fecha_cambiada", Cambiar)
+    properties:
+      - [fecha, La elegida, "`[año, mes, día]`", La de hoy]
+      - [mostrar_dias_semana, Si se ven los nombres de los días, Lógico, "`VERDAD`"]
+      - [mostrar_encabezado, Si se ven el mes y el año, Lógico, "`VERDAD`"]
+      - [mostrar_numeros_semana, Si se ve el número de cada semana, Lógico, "`FALSO`"]
+    events:
+      - [fecha_cambiada, "id, fecha", Cambia la fecha]
+    actions: [MarcarDia, DesmarcarDia, LimpiarMarcas]
+    see: [SelectorHora, MarcarDia]
+  SelectorHora:
+    text: Una hora, con un campo para cada parte.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      SelectorHora("alarma")
+      Establecer("alarma", "valor", [7, 30])
+    properties:
+      - [valor, "`[hora, minuto]` o `[hora, minuto, segundo]`, de 0 a 23 y de 0 a 59", Arreglo de 2 o 3 enteros, "`[0, 0]`"]
+    events:
+      - [valor_cambiado, "id, valor", "Cambia la hora. Avisa una vez, aunque cambien varias partes"]
+    notes:
+      - Los segundos se ven si la hora que se asigna los lleva, y al leerla tiene la misma forma. Una hora que no existe es un error y no cambia nada.
+    see: [SelectorFecha]
+  SelectorColor:
+    text: Un botón con la muestra y el código de un color. Al pulsarlo abre un panel con la gama, el tono, unas muestras y un campo para escribir el código.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, color)
+          escribir color
+
+      SelectorColor("fondo")
+      Establecer("fondo", "color", "#1f6cc9")
+      Conectar("fondo", "color_cambiado", Cambiar)
+    properties:
+      - [color, El elegido. Admite minúsculas y se lee en mayúsculas, '`"#RRGGBB"`', '`"#000000"`']
+    events:
+      - [color_cambiado, "id, color", Cambia el color]
+    notes:
+      - No hay transparencia. Un texto que no es un color es un error y no cambia nada.
+      - Se abre con un clic, `Entrar`, `Espacio` o flecha abajo, y se cierra con `Escape`, al pulsar fuera o al pasar a otro control.
+      - En la gama y en el tono se avanza con las flechas, y diez veces más con `Mayús`. Un código vale en cuanto está completo, con `#` o sin él.
+    see: [SelectorFecha]

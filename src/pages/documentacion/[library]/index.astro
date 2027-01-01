@@ -1,0 +1,30 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import CardLink from "../../../components/CardLink.astro";
+import { getLibraries } from "../../../data/catalog";
+import { inline } from "../../../data/inline";
+
+export const getStaticPaths = async () => (await getLibraries()).map(({ id }) => ({ params: { library: id } }));
+
+const library = (await getLibraries()).find(({ id }) => id === Astro.params.library)!;
+
+Astro.locals.heading = { kind: "Biblioteca", isName: true, crumbs: [{ label: "Documentación", href: "/documentacion/" }, { label: "Bibliotecas" }] };
+---
+
+<StarlightPage
+    frontmatter={{ title: library.name, description: library.text }}
+    headings={[{ depth: 2, slug: "grupos", text: "Grupos" }, { depth: 2, slug: "reglas", text: "Lo que vale para todas" }]}
+>
+    <p>{library.text}</p>
+    <Code code={library.example} lang="clrs" frame="none" />
+    {library.output && <Code code={library.output} lang="salida" frame="none" />}
+    <h2 id="grupos">Grupos</h2>
+    <div class="cards">
+        {library.groups.map(({ name, text, href, functions }) => <CardLink title={name} href={href}>{text} {functions.length} {functions.length === 1 ? "función" : "funciones"}.</CardLink>)}
+        {library.id === "gui" && <CardLink title="Lo que tienen todos" href="/documentacion/gui/comunes/">Propiedades y eventos de los componentes que se ven.</CardLink>}
+    </div>
+    <h2 id="reglas">Lo que vale para todas</h2>
+    <ul>{library.rules.map(rule => <li set:html={inline(rule)} />)}</ul>
+</StarlightPage>

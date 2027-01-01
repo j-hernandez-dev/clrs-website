@@ -1,0 +1,24 @@
+---
+import { inline } from "../data/inline";
+
+/** Una tabla con los textos del catálogo. En una pantalla estrecha, cada fila es una ficha. */
+interface Props {
+    head: string[];
+    rows: string[][];
+    /** Adónde lleva la primera celda de cada fila. */
+    links?: string[];
+}
+
+const { head, rows, links } = Astro.props;
+---
+
+<div class="data">
+    <table>
+        <thead><tr>{head.map(title => <th>{title}</th>)}</tr></thead>
+        <tbody>
+            {rows.map((row, index) => (
+                <tr>{row.map((cell, column) => column === 0 && links ? <td><a href={links[index]} set:html={inline(cell)} /></td> : <td set:html={inline(cell)} />)}</tr>
+            ))}
+        </tbody>
+    </table>
+</div>

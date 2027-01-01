@@ -11,10 +11,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "node scripts/check-content.mjs && astro build && node scripts/check-links.mjs",
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",
+    "@fontsource-variable/inter": "6.0.3",
+    "@fontsource-variable/jetbrains-mono": "6.0.3",
     "astro": "7.5.8"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
   }
 }

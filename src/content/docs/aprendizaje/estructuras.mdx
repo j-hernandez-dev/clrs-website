@@ -1,0 +1,30 @@
+---
+title: Estructuras
+description: "Una estructura reúne varios datos con un nombre para cada uno. Necesita la biblioteca clrs.lib.mem."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Una estructura reúne varios datos con un nombre para cada uno. Necesita la biblioteca `clrs.lib.mem`.
+
+```clrs
+incluir "clrs.lib.mem"
+
+Punto
+    x: Real64
+    y: Real64
+
+p = ReservarConPropiedad(Punto)
+p.x = 3
+p.y = 4
+escribir p.x, p.y
+```
+```salida
+3 4
+```
+
+<Figure name="structure" />
+
+- **Se declara** con su nombre y, debajo, un campo por línea: `nombre: Tipo`. Aquí el tipo sí se escribe.
+- **Se crea** reservando sitio para ella. `ReservarConPropiedad` la libera sola cuando deja de usarse.
+- **Se usa** campo a campo, con un punto.

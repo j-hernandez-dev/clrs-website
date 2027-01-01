@@ -1,0 +1,46 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+/** Una tarjeta que lleva a otro sitio. Toda ella se puede pulsar. */
+interface Props { title: string; href: string; icon?: "right-arrow" | "github" }
+
+const { title, href, icon = "right-arrow" } = Astro.props;
+---
+
+<a class="card-link" href={href}><strong>{title}<Icon name={icon} size="1.25rem" /></strong><span><slot /></span></a>
+
+<style>
+    a {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.625rem;
+        background: var(--sl-color-bg);
+        text-decoration: none;
+    }
+
+    a:hover {
+        border-color: var(--sl-color-text-accent);
+    }
+
+    strong {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        color: var(--sl-color-white);
+        font-size: var(--sl-text-base);
+        font-weight: 600;
+    }
+
+    svg {
+        color: var(--sl-color-text-accent);
+    }
+
+    span {
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-sm);
+    }
+</style>

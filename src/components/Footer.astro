@@ -1,14 +1,13 @@
 ---
 import Default from "@astrojs/starlight/components/Footer.astro";
 
-import { EXTENSION_REPOSITORY, SDK_REPOSITORY } from "../data/releases";
 import { isWide } from "./isWide";
 
 const LINKS = [
     { href: "/descargar/", label: "Descargar" },
-    { href: SDK_REPOSITORY, label: "Código del SDK" },
-    { href: EXTENSION_REPOSITORY, label: "Código de la extensión" },
-    { href: `${EXTENSION_REPOSITORY}/issues`, label: "Avisar de un problema" }
+    { href: "/aprendizaje/", label: "Aprendizaje" },
+    { href: "/documentacion/", label: "Documentación" },
+    { href: "/descargar/#github", label: "GitHub y licencia" }
 ];
 ---
 

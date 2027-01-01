@@ -1,0 +1,47 @@
+---
+title: Arreglos
+description: "Un arreglo guarda varios valores en orden. Cada uno tiene una posición, que empieza en cero."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Un arreglo guarda varios valores en orden. Cada uno tiene una posición, que empieza en cero.
+
+```clrs
+incluir "clrs.lib.std"
+
+notas = [8, 6, 9]
+notas[1] = 7
+Agregar(notas, 10)
+
+escribir notas
+escribir notas[0], Longitud(notas)
+```
+```salida
+[8, 7, 9, 10]
+8 4
+```
+
+<Figure name="array" />
+
+Se crea con `[]` o con sus valores, y crece al añadirle elementos.
+
+## Se comparten
+
+Asignar un arreglo a otra variable no lo copia: las dos miran el mismo.
+
+```clrs
+incluir "clrs.lib.std"
+
+a = [1, 2]
+b = a
+c = Copiar(a)
+
+b[0] = 99
+escribir a, c
+```
+```salida
+[99, 2] [1, 2]
+```
+
+<Figure name="shared" />

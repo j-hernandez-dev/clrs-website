@@ -1,0 +1,102 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import { getLibraries } from "../../data/catalog";
+import { inline } from "../../data/inline";
+
+const functions = (await getLibraries()).flatMap(library => library.groups.flatMap(group => group.functions.map(item => ({ ...item, group: group.name, library: library.name }))))
+    .sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+Astro.locals.heading = { crumbs: [{ label: "Documentación", href: "/documentacion/" }, { label: "Bibliotecas" }] };
+---
+
+<StarlightPage frontmatter={{ title: "Todas las funciones", description: "Las funciones de las cuatro bibliotecas de CLRS en una sola lista, con un filtro.", tableOfContents: false }}>
+    <p>Las cuatro bibliotecas en una sola lista, por orden alfabético.</p>
+    <function-explorer>
+        <label hidden><Icon name="magnifier" size="1rem" /><input type="search" placeholder="Busca por nombre o por lo que hace" aria-label="Busca por nombre o por lo que hace" autocomplete="off" /></label>
+        <p role="status">{functions.length} funciones</p>
+        <div class="data">
+            <table>
+                <thead><tr><th>Función</th><th>Qué hace</th><th>Dónde está</th></tr></thead>
+                <tbody>
+                    {functions.map(({ name, href, text, group, library }) => (
+                        <tr><td><a href={href}><code>{name}</code></a></td><td set:html={inline(text)} /><td>{group}<br /><code>{library}</code></td></tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </function-explorer>
+</StarlightPage>
+
+<script>
+    import { matches } from "../../data/search";
+
+    /** Acorta la lista a lo que contiene todas las palabras escritas. */
+    class FunctionExplorer extends HTMLElement {
+        connectedCallback() {
+            const label = this.querySelector("label"), input = this.querySelector("input"), status = this.querySelector("[role=status]"), rows = [...this.querySelectorAll("tbody tr")];
+
+            if (!label || !input || !status) { return; }
+            label.hidden = false;
+            input.addEventListener("input", () => {
+                let shown = 0;
+
+                for (const row of rows) {
+                    const isFound = input.value.trim() === "" || matches(row.textContent ?? "", input.value.trim());
+
+                    row.toggleAttribute("hidden", !isFound);
+                    shown += Number(isFound);
+                }
+                status.textContent = shown === 0 ? "Nada coincide. Prueba con otra palabra." : shown === 1 ? "1 función" : `${shown} funciones`;
+            });
+        }
+    }
+
+    customElements.define("function-explorer", FunctionExplorer);
+</script>
+
+<style>
+    function-explorer {
+        display: block;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--sl-color-gray-5);
+        border-radius: 0.5rem;
+        color: var(--sl-color-gray-3);
+    }
+
+    label[hidden] {
+        display: none;
+    }
+
+    label:focus-within {
+        outline: 2px solid var(--clrs-focus);
+        outline-offset: 2px;
+    }
+
+    input {
+        width: 100%;
+        min-height: 2.5rem;
+        border: 0;
+        outline: 0;
+        background: none;
+        color: var(--sl-color-white);
+    }
+
+    input::placeholder {
+        color: var(--sl-color-gray-3);
+        opacity: 1;
+    }
+
+    [role="status"] {
+        margin-block: 0.5rem;
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-sm);
+    }
+</style>

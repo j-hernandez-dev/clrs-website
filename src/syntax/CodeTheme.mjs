@@ -1,6 +1,6 @@
 const COLORS = Object.freeze({
     background: "#12162a", bar: "#0e1122", border: "#2a3050", text: "#e6e9f5", muted: "#a7aecb",
-    keyword: "#c4a1ff", function: "#7cc4ff", number: "#f5b97a", string: "#9be3a9", comment: "#969ebd"
+    keyword: "#c4a1ff", function: "#7cc4ff", number: "#f5b97a", string: "#9be3a9", comment: "#969ebd", error: "#f6b3ad"
 });
 
 const rule = (foreground, ...scope) => ({ scope, settings: { foreground } });
@@ -32,6 +32,7 @@ export const CODE_THEME = {
         rule(COLORS.keyword, "keyword.control", "keyword.operator.logical", "storage.type", "variable.language"),
         rule(COLORS.function, "entity.name.function", "support.function", "entity.name.type", "support.type"),
         rule(COLORS.number, "constant.numeric", "constant.language"),
-        rule(COLORS.string, "string", "punctuation.definition.string", "constant.character.escape")
+        rule(COLORS.string, "string", "punctuation.definition.string", "constant.character.escape"),
+        rule(COLORS.error, "invalid")
     ]
 };

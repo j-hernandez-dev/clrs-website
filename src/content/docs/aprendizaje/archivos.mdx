@@ -1,0 +1,21 @@
+---
+title: Dividir en archivos
+description: "Un programa puede repartirse en varios archivos. incluir recibe entonces una ruta, que parte de la carpeta donde está quien la escribe:"
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Un programa puede repartirse en varios archivos. `incluir` recibe entonces una ruta, que parte de la carpeta donde está quien la escribe:
+
+```clrs
+incluir "./orden.clrs"
+
+Principal()
+    escribir OrdenarPorInsercion([3, 1, 2])
+```
+
+<Figure name="files" />
+
+- **La ruta empieza con `./` o `../`** y termina en `.clrs`.
+- **Cada archivo se ejecuta una vez,** antes que el que lo incluye.
+- **Las inclusiones van al principio,** antes de cualquier otra instrucción.

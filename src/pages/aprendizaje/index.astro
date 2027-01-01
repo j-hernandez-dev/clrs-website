@@ -1,0 +1,14 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import TopicList from "../../components/TopicList.astro";
+import { getLessons } from "../../data/navigation";
+
+const lessons = await getLessons(), count = lessons.reduce((sum, { entries }) => sum + entries.length, 0);
+---
+
+<StarlightPage frontmatter={{ title: "Aprendizaje", description: "Aprende CLRS desde la primera línea: el lenguaje, los comandos del SDK y las herramientas de CLRS Kit, en lecciones cortas.", tableOfContents: false }}>
+    <p>El lenguaje, desde la primera línea. Son {count} lecciones cortas, para leer en orden o buscar lo que necesites.</p>
+    <p><a class="button main" href="/aprendizaje/que-es/">Empezar por la primera</a></p>
+    <TopicList groups={lessons} numbered />
+</StarlightPage>

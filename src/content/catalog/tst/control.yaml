@@ -1,0 +1,35 @@
+order: 2
+name: Control
+text: Hacer que una prueba falle, o saltársela.
+functions:
+  FallarPrueba:
+    text: Hace fallar la prueba con el mensaje que elijas.
+    parameters:
+      mensaje: [Cadena, Por qué falla]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      ProbarBusqueda()
+          si IndiceDe([4, 8], 8) == -1
+              FallarPrueba("No encontró el 8")
+    output: ✓ Busqueda
+    notes:
+      - Es para los sitios a los que no se debería llegar.
+    see: [AfirmarError, OmitirPrueba]
+  OmitirPrueba:
+    text: Termina la prueba sin aprobarla ni hacerla fallar.
+    parameters:
+      motivo: [Cadena, Por qué no se hace]
+    example: |-
+      incluir "clrs.lib.std"
+      incluir "clrs.lib.tst"
+
+      ProbarConArchivoGrande()
+          si no ExisteArchivo("grande.txt")
+              OmitirPrueba("Falta grande.txt")
+          AfirmarVerdadero(PesoArchivo("grande.txt") > 0)
+    output: "○ Con archivo grande — omitida: Falta grande.txt"
+    notes:
+      - Aparece como omitida, con su motivo.
+    see: [FallarPrueba]

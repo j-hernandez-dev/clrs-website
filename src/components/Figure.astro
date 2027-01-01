@@ -1,0 +1,71 @@
+---
+import { FIGURES } from "../figures/figures";
+
+interface Props { name: keyof typeof FIGURES }
+---
+
+<figure class="drawing" set:html={FIGURES[Astro.props.name]} />
+
+<style is:global>
+    /* Toman los colores de la página, en claro y en oscuro. */
+    .drawing {
+        margin: 0;
+        padding: 1rem;
+        overflow-x: auto;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.625rem;
+        background: var(--clrs-surface);
+    }
+
+    .drawing svg {
+        display: block;
+        width: 100%;
+        min-width: min(var(--width), 18rem);
+        max-width: var(--width);
+        height: auto;
+        margin-inline: auto;
+    }
+
+    .drawing text {
+        fill: var(--sl-color-text);
+        font-size: 15px;
+    }
+
+    .drawing .mono {
+        font-family: var(--__sl-font-mono);
+        font-variant-ligatures: none;
+    }
+
+    .drawing .small { font-size: 13px; }
+    .drawing .soft { fill: var(--sl-color-gray-3); }
+    .drawing .strong { fill: var(--sl-color-white); font-weight: 600; }
+    .drawing .accent { fill: var(--sl-color-text-accent); }
+
+    .drawing rect {
+        fill: var(--sl-color-bg);
+        stroke: var(--sl-color-gray-5);
+        stroke-width: 1.25;
+    }
+
+    .drawing .hot { fill: var(--clrs-active); stroke: var(--sl-color-text-accent); }
+    .drawing .dim { fill: none; stroke-dasharray: 4 4; }
+    .drawing .frame { fill: none; }
+    .drawing .inner { fill: var(--clrs-surface); }
+
+    .drawing path {
+        fill: none;
+        stroke: var(--sl-color-gray-3);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .drawing .axis { stroke: var(--sl-color-gray-4); }
+    .drawing .curve { stroke-width: 2.25; }
+    .drawing path.logarithmic { stroke: #0f8fb8; }
+    .drawing path.linear { stroke: var(--sl-color-text-accent); }
+    .drawing path.linearithmic { stroke: #7a35e8; }
+    .drawing path.quadratic { stroke: var(--sl-color-orange); }
+    [data-theme="dark"] .drawing path.logarithmic { stroke: #1cb1fa; }
+    [data-theme="dark"] .drawing path.linearithmic { stroke: #c4a1ff; }
+</style>

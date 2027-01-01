@@ -1,0 +1,151 @@
+order: 8
+name: Organizar
+text: Dónde va cada componente.
+components:
+  Caja:
+    text: Pone lo que contiene en una fila o en una columna.
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+      orientacion: &a3 [Cadena, '`"horizontal"` o `"vertical"`']
+      separacion: [Número, Cuántos píxeles hay entre uno y otro]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Caja("botones", "horizontal", 8)
+      Boton("cancelar", "Cancelar")
+      Boton("aceptar", "Aceptar")
+      Anexar("botones", "cancelar")
+      Anexar("botones", "aceptar")
+    properties:
+      - [orientacion, Hacia dónde va lo que contiene, '`"horizontal"`, `"vertical"`', Su argumento]
+      - [separacion, Cuánto hay entre uno y otro, Entero desde 0, Su argumento]
+      - [homogeneo, Si todos ocupan lo mismo, Lógico, "`FALSO`"]
+    actions: [Anexar, Preponer, Quitar]
+    see: [Cuadricula, Grupo, Anexar]
+  Cuadricula:
+    text: Pone lo que contiene en filas y columnas.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cuadricula("ficha")
+      Etiqueta("pregunta", "Nombre")
+      CampoEntrada("nombre")
+      Colocar("ficha", "pregunta", 0, 0, 1, 1)
+      Colocar("ficha", "nombre", 1, 0, 1, 1)
+      Establecer("ficha", "separacion_columnas", 12)
+    properties:
+      - [separacion_filas, Cuánto hay entre una fila y otra, Entero de 0 a 32767, "`0`"]
+      - [separacion_columnas, Cuánto hay entre una columna y otra, Entero de 0 a 32767, "`0`"]
+      - [filas_homogeneas, Si todas las filas miden lo mismo, Lógico, "`FALSO`"]
+      - [columnas_homogeneas, Si todas las columnas miden lo mismo, Lógico, "`FALSO`"]
+    actions: [Colocar, Quitar]
+    see: [Caja, Colocar]
+  ContenedorDesplazable:
+    text: Enseña una parte de algo que no cabe, con barras para moverse.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      ContenedorDesplazable("vista")
+      AreaTexto("texto")
+      Contener("vista", "texto")
+      Establecer("vista", "alto_contenido_minimo", 200)
+    properties:
+      - [politica_horizontal, Cuándo se ve la barra horizontal, '`"automatico"`, `"siempre"`, `"nunca"`', '`"automatico"`']
+      - [politica_vertical, Cuándo se ve la vertical, '`"automatico"`, `"siempre"`, `"nunca"`', '`"automatico"`']
+      - [desplazamiento_cinetico, Si sigue moviéndose al soltarlo, Lógico, "`VERDAD`"]
+      - [desplazamiento_superpuesto, Si las barras van encima de lo que contiene, Lógico, "`VERDAD`"]
+      - [marco, Si tiene borde, Lógico, "`FALSO`"]
+      - [ancho_contenido_minimo, El ancho que debe verse como mínimo. Con `-1` decide él, Entero desde -1, "`-1`"]
+      - [alto_contenido_minimo, "El alto, igual", Entero desde -1, "`-1`"]
+      - [ancho_contenido_maximo, "El ancho que puede ocupar. Con `-1`, el que haga falta", Entero desde -1, "`-1`"]
+      - [alto_contenido_maximo, "El alto, igual", Entero desde -1, "`-1`"]
+    events:
+      - [borde_alcanzado, "id, borde", 'Llega a un borde: `"izquierda"`, `"derecha"`, `"arriba"` o `"abajo"`']
+      - [borde_excedido, "id, borde", Intenta seguir después del borde]
+    actions: [Contener, Quitar]
+    notes:
+      - Admite un solo componente dentro.
+    see: [BarraDesplazamiento, AreaTexto]
+  Grupo:
+    text: "Un marco con un título alrededor de algo. No hace que sus opciones se excluyan: eso lo decide el `grupo` de `BotonRadio`."
+    parameters:
+      id: *a1
+      titulo: &a2 [Cadena, Lo que dice su título]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Grupo("envio", "Forma de envío")
+      Caja("opciones", "vertical", 4)
+      BotonRadio("normal", "Normal", "envio")
+      BotonRadio("urgente", "Urgente", "envio")
+      Anexar("opciones", "normal")
+      Anexar("opciones", "urgente")
+      Contener("envio", "opciones")
+    properties:
+      - [titulo, "Lo que dice. Vacío, sólo queda el marco", Cadena, Su argumento]
+    actions: [Contener, Quitar]
+    notes:
+      - Admite un solo componente dentro.
+    see: [Caja, Expandible, BotonRadio]
+  Expandible:
+    text: Una sección que se abre y se cierra.
+    parameters:
+      id: *a1
+      titulo: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Expandible("detalles", "Más detalles")
+      Etiqueta("texto", "Se creó el 15 de enero")
+      Contener("detalles", "texto")
+    properties:
+      - [titulo, Lo que dice, Cadena, Su argumento]
+      - [expandido, Si está abierta, Lógico, "`FALSO`"]
+    events:
+      - [alternado, "id, expandido", Se abre o se cierra]
+    actions: [Contener, Quitar]
+    notes:
+      - Admite un solo componente dentro.
+      - Cerrarla conserva lo que contiene. Mientras está cerrada, `Enfocar` algo de dentro da `FALSO`.
+    see: [Acordeon, Grupo]
+  Acordeon:
+    text: Varias secciones, de las que como mucho hay una abierta.
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Acordeon("preguntas")
+      Etiqueta("primera", "Es un lenguaje para aprender algoritmos")
+      Etiqueta("segunda", "Sí, es gratuito")
+      AgregarSeccion("preguntas", "¿Qué es CLRS?", "primera")
+      AgregarSeccion("preguntas", "¿Es gratuito?", "segunda")
+    properties:
+      - [cantidad, Cuántas secciones tiene, Entero desde 0. Sólo se lee, "`0`"]
+      - [seleccion, "La abierta, desde 0. `-1` es ninguna", Entero desde -1, "`-1`"]
+    events:
+      - [seleccion_cambiada, "id, indice", "Cambia la abierta. Pasar de una a otra es un solo aviso, y cerrarla da `-1`"]
+    actions: [AgregarSeccion, Quitar]
+    see: [Expandible, Pestanas, AgregarSeccion]
+  Separador:
+    text: Una línea.
+    parameters:
+      id: *a1
+      orientacion: *a3
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Caja("contenido", "vertical", 12)
+      Etiqueta("arriba", "Arriba")
+      Separador("linea", "horizontal")
+      Etiqueta("abajo", "Abajo")
+      Anexar("contenido", "arriba")
+      Anexar("contenido", "linea")
+      Anexar("contenido", "abajo")
+    properties:
+      - [orientacion, 'La de la línea: dentro de una `Caja` vertical se usa `"horizontal"`', '`"horizontal"`, `"vertical"`', Su argumento]
+    see: [Caja]

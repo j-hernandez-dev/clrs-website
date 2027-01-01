@@ -1,0 +1,56 @@
+---
+title: Tu primer programa
+description: "Un programa de CLRS es un archivo de texto que termina en .clrs. El más corto tiene una línea:"
+---
+
+import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+
+Un programa de CLRS es un archivo de texto que termina en `.clrs`. El más corto tiene una línea:
+
+```clrs
+escribir "Hola"
+```
+```salida
+Hola
+```
+
+## Ejecutarlo
+
+<Tabs syncKey="lugar">
+<TabItem label="En Visual Studio Code">
+
+<Steps>
+
+1. Crea un archivo llamado `hola.clrs`.
+2. Escribe la línea de arriba.
+3. Pulsa **Ejecutar**, arriba a la derecha.
+
+</Steps>
+
+</TabItem>
+<TabItem label="En la terminal">
+
+Guárdalo y escribe, en la misma carpeta:
+```terminal
+clrs hola.clrs
+```
+
+</TabItem>
+</Tabs>
+
+## Con una función principal
+
+Los programas más largos suelen empezar en `Principal`. CLRS la llama sola:
+
+```clrs
+Saludar(nombre)
+    escribir "Hola, " + nombre
+
+Principal()
+    Saludar("Ana")
+    Saludar("Luis")
+```
+```salida
+Hola, Ana
+Hola, Luis
+```

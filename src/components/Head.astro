@@ -1,0 +1,9 @@
+---
+// La cabecera de Starlight, con las letras. Se adelanta la de todo el texto; las demás se bajan si la página las usa.
+import Head from "@astrojs/starlight/components/Head.astro";
+import { Font } from "astro:assets";
+---
+
+<Head />
+<Font cssVariable="--sl-font" preload={[{ style: "normal", subset: "latin" }]} />
+<Font cssVariable="--sl-font-mono" />

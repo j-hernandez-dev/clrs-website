@@ -1,0 +1,31 @@
+---
+title: Repetir con mientras
+description: "mientras repite su bloque hasta que la condición deja de cumplirse. Sirve cuando no sabes cuántas vueltas harán falta."
+---
+
+import Beside from "../../../components/Beside.astro";
+import Diagram from "../../../components/Diagram.astro";
+
+`mientras` repite su bloque hasta que la condición deja de cumplirse. Sirve cuando no sabes cuántas vueltas harán falta.
+
+<Beside>
+
+```clrs
+n = 3
+
+mientras n > 0
+    escribir n
+    n = n - 1
+```
+```salida
+3
+2
+1
+```
+<Diagram name="while" />
+
+</Beside>
+
+:::caution[Un ciclo que no termina]
+Algo de dentro tiene que acercar la condición a su final. Si no, el programa sigue para siempre. Se detiene con `Ctrl` + `C` o con el botón **Detener**.
+:::

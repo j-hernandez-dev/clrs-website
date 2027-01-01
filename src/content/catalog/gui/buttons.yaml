@@ -1,0 +1,96 @@
+order: 4
+name: Botones
+text: Lo que se pulsa.
+components:
+  Boton:
+    text: Un botón de acción.
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+      texto: &a2 [Cadena, Lo que dice]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Saludar(id)
+          escribir "Hola"
+
+      Boton("saludar", "Saludar")
+      Conectar("saludar", "clic", Saludar)
+    properties:
+      - [texto, Lo que dice. Vacío si muestra un icono, Cadena, Su argumento]
+      - [icono, "Nombre de un icono, que ocupa el lugar del texto", Cadena o `NULO`, "`NULO`"]
+      - [marco, Si tiene borde, Lógico, "`VERDAD`"]
+    events:
+      - [clic, id, "Se pulsa, con el puntero o con el teclado"]
+      - [activar, id, "Se pulsa con el teclado, antes de `clic`"]
+    notes:
+      - "El texto y el icono ocupan el mismo lugar: poner uno quita el otro. Con `icono` en `NULO` se quita el icono; si no había, el texto se conserva. Lo mismo en los demás botones."
+    see: [BotonAlternable, BotonMenu, Enlace]
+  BotonAlternable:
+    text: Un botón que se queda pulsado.
+    parameters:
+      id: *a1
+      texto: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Cambiar(id, activo)
+          escribir activo
+
+      BotonAlternable("negrita", "Negrita")
+      Conectar("negrita", "alternado", Cambiar)
+    properties:
+      - [texto, Lo que dice. Vacío si muestra un icono, Cadena, Su argumento]
+      - [icono, "Nombre de un icono, que ocupa el lugar del texto", Cadena o `NULO`, "`NULO`"]
+      - [marco, Si tiene borde, Lógico, "`VERDAD`"]
+      - [activo, Si está pulsado, Lógico, "`FALSO`"]
+      - [grupo, "Otro `BotonAlternable`: de los que forman un grupo sólo puede haber uno pulsado", Identificador o `NULO`, "`NULO`"]
+    events:
+      - [clic, id, Se pulsa]
+      - [alternado, "id, activo", Cambia `activo`]
+    see: [Boton, Interruptor, Casilla]
+  BotonMenu:
+    text: Un botón que abre una lista de acciones. Siempre muestra una flecha, para que se vea que abre algo.
+    parameters:
+      id: *a1
+      texto: *a2
+      opciones: [Arreglo, Los textos de sus opciones]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Elegir(id, indice, texto)
+          escribir texto
+
+      BotonMenu("crear", "Crear", ["Carpeta", "Documento"])
+      Conectar("crear", "opcion_activada", Elegir)
+    properties:
+      - [texto, Lo que dice. Vacío si muestra un icono, Cadena, Su argumento]
+      - [icono, "Nombre de un icono, que ocupa el lugar del texto", Cadena o `NULO`, "`NULO`"]
+      - [marco, Si tiene borde, Lógico, "`VERDAD`"]
+      - [opciones, Los textos de las acciones, Arreglo de cadenas no vacías, Su argumento]
+    events:
+      - [opcion_activada, "id, indice, texto", Se elige una acción. `indice` cuenta desde 0]
+    notes:
+      - Se abre con un clic, `Entrar`, `Espacio` o flecha abajo, y se cierra con `Escape`.
+      - "No recuerda la última acción: para elegir un valor está `ListaDesplegable`."
+      - Sin opciones se ve atenuado y no se abre.
+    see: [Boton, Menu, ListaDesplegable]
+  Enlace:
+    text: Un texto que abre una dirección de Internet.
+    parameters:
+      id: *a1
+      uri: [Cadena, La dirección que abre]
+      texto: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Enlace("ayuda", "https://clrs-lang.org", "Ir a la página de CLRS")
+    properties:
+      - [texto, Lo que dice. Vacío si muestra un icono, Cadena, Su argumento]
+      - [icono, "Nombre de un icono, que ocupa el lugar del texto", Cadena o `NULO`, "`NULO`"]
+      - [marco, Si tiene borde, Lógico, "`FALSO`"]
+      - [uri, La dirección, Cadena, Su argumento]
+      - [visitado, Si ya se abrió, Lógico, "`FALSO`"]
+    events:
+      - [clic, id, Se pulsa]
+      - [activar_enlace, "id, uri", "Se va a abrir. Si la función devuelve `VERDAD`, no se abre: lo atendió el programa"]
+    see: [Boton]

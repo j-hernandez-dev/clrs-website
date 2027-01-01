@@ -1,0 +1,25 @@
+---
+title: De tu código al resultado
+description: "Esto ocurre entre que pulsas Ejecutar y ves el resultado."
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Flow from "../../../components/Flow.astro";
+
+Esto ocurre entre que pulsas **Ejecutar** y ves el resultado.
+
+<Flow steps={[
+    ["Texto", "insercion.clrs"],
+    ["Árbol", "qué instrucción contiene a cuál"],
+    ["Bytecode", "instrucciones sencillas"],
+    ["Máquina virtual", "las ejecuta"]
+]} />
+
+<Steps>
+
+1. **clrsc lee el texto** y forma un árbol. Si algo está mal escrito, se detiene y lo explica.
+2. **Revisa lo que significa:** que cada nombre exista y que cada operación tenga sentido.
+3. **Lo convierte en bytecode,** un código más simple que el tuyo.
+4. **CLRS VM lo ejecuta,** instrucción a instrucción.
+
+</Steps>

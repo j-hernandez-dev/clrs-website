@@ -1,0 +1,16 @@
+order: 4
+name: clrs.lib.mem
+text: Estructuras, punteros y el manejo de la memoria, a mano o con propiedad.
+example: |-
+  incluir "clrs.lib.mem"
+
+  datos = Reservar(Entero32, 2)
+  datos[0] = 7
+  datos[1] = 9
+  escribir datos[0] + datos[1]
+  Liberar(datos)
+output: "16"
+rules:
+  - "**Un tipo** sólo se escribe donde una función lo pide o en el campo de una estructura."
+  - "**Si algo se usa mal**, el error dice qué bloque es y en qué línea se reservó."
+  - "**Al terminar** se avisa de lo que quedó sin liberar."

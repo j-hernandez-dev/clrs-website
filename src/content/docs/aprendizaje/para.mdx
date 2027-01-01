@@ -1,0 +1,48 @@
+---
+title: Contar con para
+description: "para repite un bloque contando, y el límite también cuenta."
+---
+
+import Beside from "../../../components/Beside.astro";
+import Diagram from "../../../components/Diagram.astro";
+
+`para` repite un bloque contando, y el límite también cuenta.
+
+<Beside>
+
+```clrs
+para i = 1 hasta 3
+    escribir "Vuelta", i
+```
+```salida
+Vuelta 1
+Vuelta 2
+Vuelta 3
+```
+<Diagram name="for" />
+
+</Beside>
+
+## Hacia abajo y de varios en varios
+
+```clrs
+para i = 3 bajahasta 1
+    escribir i
+
+para i = 0 hasta 10 paso 5
+    escribir i
+```
+```salida
+3
+2
+1
+0
+5
+10
+```
+
+| Forma | En el libro | Cuenta |
+| --- | --- | --- |
+| `hasta` | *to* | Hacia arriba |
+| `bajahasta` | *downto* | Hacia abajo |
+| `paso` | *by* | De cuánto en cuánto. Siempre es mayor que cero |

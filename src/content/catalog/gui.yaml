@@ -1,0 +1,23 @@
+order: 2
+name: clrs.lib.gui
+text: "Programas con ventanas: 48 componentes, sus eventos y sus diálogos."
+example: |-
+  incluir "clrs.lib.gui"
+
+  Saludar(id)
+      Establecer("saludo", "texto", "¡Hola!")
+
+  Ventana("principal", "Mi programa")
+  Caja("contenido", "vertical", 12)
+  Boton("aceptar", "Saludar")
+  Etiqueta("saludo", "")
+
+  Anexar("contenido", "aceptar")
+  Anexar("contenido", "saludo")
+  Contener("principal", "contenido")
+  Conectar("aceptar", "clic", Saludar)
+  Mostrar("principal")
+rules:
+  - "**Cada componente se crea** con la función que lleva su nombre y un identificador, que eliges tú."
+  - "**Un estado es una propiedad**, un aviso es un evento y una orden es una acción."
+  - "**El programa sigue** mientras quede una ventana."

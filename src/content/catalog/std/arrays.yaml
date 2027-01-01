@@ -1,0 +1,442 @@
+order: 1
+name: Arreglos
+text: Crear, recorrer, buscar, ordenar y transformar.
+functions:
+  Longitud:
+    text: Dice cuántos elementos tiene un arreglo, o cuántas letras una cadena.
+    parameters:
+      estructura: [Arreglo o Cadena, Lo que se mide]
+    returns: [Número, "La cantidad, desde cero"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Longitud([4, 8, 15])
+      escribir Longitud("grafo")
+    output: |-
+      3
+      5
+    notes:
+      - La última posición es la longitud menos uno.
+      - Un emoji suele contar como dos letras.
+    errors:
+      - El argumento no es un arreglo ni una cadena.
+    see: [EsVacia, Ultimo, Agregar]
+  Agregar:
+    text: Añade un elemento al final de un arreglo.
+    parameters:
+      arreglo: [Arreglo, El que crece. Cambia]
+      valor: [Valor, Lo que se añade]
+    returns: [Arreglo, El mismo arreglo]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      cola = [3, 7]
+      Agregar(cola, 9)
+      escribir cola
+    output: "[3, 7, 9]"
+    errors:
+      - El primer argumento no es un arreglo.
+    see: [Insertar, ExtraerUltimo, Eliminar]
+  Insertar:
+    text: Pone un elemento en una posición y mueve los siguientes.
+    parameters:
+      arreglo: [Arreglo, El que crece. Cambia]
+      indice: [Número, La posición que tendrá. Una negativa cuenta desde el final]
+      valor: [Valor, Lo que se inserta]
+    returns: [Arreglo, El mismo arreglo]
+    cost: Θ(n) en el peor caso. Depende de cuántos elementos mueve
+    example: |-
+      incluir "clrs.lib.std"
+
+      dias = ["lunes", "miércoles"]
+      Insertar(dias, 1, "martes")
+      escribir dias
+    output: '["lunes", "martes", "miércoles"]'
+    notes:
+      - Cuanto más cerca del principio, más elementos hay que mover.
+      - Una posición que se pasa del final lo pone el último.
+    errors:
+      - El primer argumento no es un arreglo.
+    see: [Agregar, Eliminar]
+  Eliminar:
+    text: Quita el elemento de una posición y mueve los siguientes.
+    parameters:
+      arreglo: [Arreglo, El que pierde el elemento. Cambia]
+      indice: [Número, La posición. Una negativa cuenta desde el final]
+    returns: [Arreglo, "El mismo arreglo, no el elemento quitado"]
+    cost: Θ(n) en el peor caso. Depende de cuántos elementos mueve
+    example: |-
+      incluir "clrs.lib.std"
+
+      turnos = ["Ana", "Luis", "Eva"]
+      Eliminar(turnos, 0)
+      escribir turnos
+      Eliminar(turnos, -1)
+      escribir turnos
+    output: |-
+      ["Luis", "Eva"]
+      ["Luis"]
+    notes:
+      - Para quedarte con el elemento, léelo antes. Si es el último, está `ExtraerUltimo`.
+    errors:
+      - El primer argumento no es un arreglo.
+    see: [ExtraerUltimo, Insertar]
+  Copiar:
+    text: Crea un arreglo igual a otro, con una copia también de los arreglos que contiene.
+    parameters:
+      arreglo: [Arreglo o Cadena, El que se copia. No cambia]
+    returns: [Arreglo, Un arreglo nuevo]
+    cost: Θ(n), contando los elementos de todos los niveles
+    example: |-
+      incluir "clrs.lib.std"
+
+      original = [1, [2, 3]]
+      copia = Copiar(original)
+      copia[1][0] = 99
+      escribir original, copia
+    output: "[1, [2, 3]] [1, [99, 3]]"
+    notes:
+      - "Con `b = a` no se copia nada: las dos variables llevan al mismo arreglo."
+    errors:
+      - El argumento no es un arreglo ni una cadena.
+    see: [Mapear, Filtrar]
+  Invertir:
+    text: Pone los elementos de un arreglo en el orden contrario.
+    parameters:
+      arreglo: [Arreglo, El que se invierte. Cambia]
+    returns: [Arreglo, El mismo arreglo]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Invertir([1, 2, 3])
+    output: "[3, 2, 1]"
+    notes:
+      - Para no cambiar el original, usa `Invertir(Copiar(A))`.
+    errors:
+      - El argumento no es un arreglo.
+    see: [Ordenar, Copiar]
+  Ordenar:
+    text: "Ordena un arreglo de menor a mayor: los números por su valor y los textos por orden alfabético."
+    parameters:
+      arreglo: [Arreglo, El que se ordena. Cambia]
+    returns: [Arreglo, "El mismo arreglo, ya ordenado"]
+    cost: Θ(n) en el mejor caso y Θ(n log n) en el peor
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Ordenar([10, 9, 2, 33])
+      escribir Ordenar(["zorro", "árbol", "casa"])
+    output: |-
+      [2, 9, 10, 33]
+      ["árbol", "casa", "zorro"]
+    notes:
+      - "El orden alfabético es el del español: los acentos no separan las palabras y la `ñ` va después de la `n`."
+      - Las posiciones sin valor quedan al final.
+    errors:
+      - El argumento no es un arreglo.
+    see: [BuscarBinario, Invertir, Comparar, Copiar]
+  Unir:
+    text: Junta los elementos de un arreglo en un solo texto, con un separador entre ellos.
+    parameters:
+      arreglo: [Arreglo, Lo que se une]
+      separador: [Cadena, Lo que va entre uno y otro]
+    returns: [Cadena, El texto completo]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Unir(["ana", "luis", "eva"], ", ")
+      escribir Unir([2027, 1, 15], "-")
+    output: |-
+      ana, luis, eva
+      2027-1-15
+    notes:
+      - Hace lo contrario que `Dividir`.
+    errors:
+      - El primer argumento no es un arreglo.
+    see: [Dividir, ACadena]
+  IndiceDe:
+    text: Dice en qué posición está un elemento por primera vez, o un texto dentro de otro.
+    parameters:
+      arreglo: [Arreglo o Cadena, Dónde se busca]
+      valor: [Valor, Lo que se busca]
+    returns: [Número, "La posición, desde cero. Si no está, `-1`"]
+    cost: Θ(1) en el mejor caso y Θ(n) en el peor
+    example: |-
+      incluir "clrs.lib.std"
+
+      frutas = ["pera", "uva", "kiwi", "uva"]
+      escribir IndiceDe(frutas, "uva")
+      escribir IndiceDe(frutas, "melón")
+      escribir IndiceDe("algoritmo", "ritmo")
+    output: |-
+      1
+      -1
+      4
+    notes:
+      - "Compara como `==`: dos arreglos son iguales sólo si son el mismo."
+    errors:
+      - El primer argumento no es un arreglo ni una cadena.
+    see: [UltimoIndiceDe, Contiene, IndiceSi, BuscarBinario]
+  Contiene:
+    text: Dice si un arreglo tiene un elemento, o una cadena, otro texto.
+    parameters:
+      arreglo: [Arreglo o Cadena, Dónde se busca]
+      valor: [Valor, Lo que se busca]
+    returns: [Lógico, "`VERDAD` si está"]
+    cost: Θ(1) en el mejor caso y Θ(n) en el peor
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Contiene([4, 8, 15], 8)
+      escribir Contiene("algoritmo", "ritmo")
+    output: |-
+      VERDAD
+      VERDAD
+    notes:
+      - Distingue las mayúsculas. Para no hacerlo, convierte antes los dos textos con `AMinusculas`.
+    errors:
+      - El primer argumento no es un arreglo ni una cadena.
+    see: [IndiceDe, Alguno]
+  UltimoIndiceDe:
+    text: Dice en qué posición está un elemento por última vez, o un texto dentro de otro.
+    parameters:
+      arreglo: [Arreglo o Cadena, Dónde se busca]
+      valor: [Valor, Lo que se busca]
+    returns: [Número, "La posición, desde cero. Si no está, `-1`"]
+    cost: Θ(1) en el mejor caso y Θ(n) en el peor
+    example: |-
+      incluir "clrs.lib.std"
+
+      frutas = ["pera", "uva", "kiwi", "uva"]
+      escribir UltimoIndiceDe(frutas, "uva")
+      escribir UltimoIndiceDe("notas.final.txt", ".")
+    output: |-
+      3
+      11
+    notes:
+      - Empieza a buscar por el final.
+    errors:
+      - El primer argumento no es un arreglo ni una cadena.
+    see: [IndiceDe, Contiene]
+  Ultimo:
+    text: Da el último elemento de un arreglo, sin quitarlo.
+    parameters:
+      arreglo: [Arreglo, De dónde se lee. No cambia]
+    returns: [Valor, "El elemento, o `NULO` si el arreglo está vacío"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      pila = [3, 7, 9]
+      escribir Ultimo(pila)
+      escribir pila
+    output: |-
+      9
+      [3, 7, 9]
+    errors:
+      - El argumento no es un arreglo.
+    see: [ExtraerUltimo, Longitud]
+  ExtraerUltimo:
+    text: Quita el último elemento de un arreglo y lo devuelve.
+    parameters:
+      arreglo: [Arreglo, El que pierde el elemento. Cambia]
+    returns: [Valor, "El elemento, o `NULO` si el arreglo está vacío"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      pila = [3, 7, 9]
+      escribir ExtraerUltimo(pila)
+      escribir pila
+    output: |-
+      9
+      [3, 7]
+    notes:
+      - "Con `Agregar`, un arreglo funciona como una pila: lo último que entra es lo primero que sale."
+    errors:
+      - El argumento no es un arreglo.
+    see: [Ultimo, Agregar, Eliminar]
+  Rellenar:
+    text: Pone el mismo valor en las primeras posiciones de un arreglo.
+    parameters:
+      arreglo: [Arreglo, "El que se rellena. Cambia, y crece si es más corto"]
+      valor: [Valor, Lo que se pone]
+      cantidad: [Número, En cuántas posiciones]
+    returns: [Arreglo, El mismo arreglo]
+    cost: Θ(cantidad)
+    example: |-
+      incluir "clrs.lib.std"
+
+      ceros = Rellenar([], 0, 4)
+      escribir ceros
+
+      matriz = Rellenar([], Rellenar([], 0, 2), 3)
+      matriz[0][0] = 7
+      escribir matriz
+    output: |-
+      [0, 0, 0, 0]
+      [[7, 0], [0, 0], [0, 0]]
+    notes:
+      - Si el valor es un arreglo, cada posición recibe su propia copia. Por eso sirve para crear matrices.
+      - Si el arreglo es más largo que la cantidad, el resto no cambia.
+    errors:
+      - El primer argumento no es un arreglo.
+      - La cantidad no es un entero desde cero.
+    see: [Agregar, Copiar]
+  BuscarBinario:
+    text: Busca un elemento en un arreglo ordenado, partiéndolo por la mitad una y otra vez.
+    parameters:
+      arreglo: [Arreglo, Ordenado de menor a mayor]
+      valor: [Número o Cadena, Lo que se busca]
+    returns: [Número, "La posición, o `-1` si no está"]
+    cost: Θ(log n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      edades = [12, 15, 18, 18, 40]
+      escribir BuscarBinario(edades, 18)
+      escribir BuscarBinario(edades, 20)
+    output: |-
+      2
+      -1
+    notes:
+      - El arreglo tiene que estar como lo deja `Ordenar`. No lo comprueba, porque costaría más que buscar.
+      - Si el valor se repite, da la posición del primero.
+    errors:
+      - El primer argumento no es un arreglo.
+      - El arreglo mezcla números y cadenas, o se busca un número entre cadenas.
+    see: [IndiceDe, Ordenar, Contiene]
+  Mapear:
+    text: Aplica una función a cada elemento de un arreglo y reúne los resultados en otro.
+    parameters:
+      arreglo: [Arreglo, El que se recorre. No cambia]
+      funcion: [Función, Recibe un elemento y devuelve otro valor]
+    returns: [Arreglo, "Un arreglo nuevo, con un resultado por elemento"]
+    cost: Θ(n · f), si la función recibida cuesta f
+    example: |-
+      incluir "clrs.lib.std"
+
+      Cuadrado(n)
+          retornar n ^ 2
+
+      escribir Mapear([1, 2, 3], Cuadrado)
+    output: "[1, 4, 9]"
+    notes:
+      - La función se escribe sin paréntesis.
+      - "También sirve una de la biblioteca: `Mapear(A, Absoluto)`. Un método no, porque necesita su estructura."
+    errors:
+      - El primer argumento no es un arreglo.
+      - La función no recibe exactamente un argumento.
+    see: [Filtrar, Reducir, Alguno, Todos]
+  Filtrar:
+    text: Reúne en otro arreglo los elementos que cumplen una condición.
+    parameters:
+      arreglo: [Arreglo, El que se recorre. No cambia]
+      funcion: [Función, Recibe un elemento y devuelve `VERDAD` o `FALSO`]
+    returns: [Arreglo, "Un arreglo nuevo con los que dan `VERDAD`, en el mismo orden"]
+    cost: Θ(n · f), si la función recibida cuesta f
+    example: |-
+      incluir "clrs.lib.std"
+
+      EsPar(n)
+          retornar n % 2 == 0
+
+      escribir Filtrar([5, 2, 8, 3], EsPar)
+    output: "[2, 8]"
+    notes:
+      - La función tiene que devolver un lógico. Si te olvidas del `retornar`, el error lo dice.
+    errors:
+      - El primer argumento no es un arreglo.
+      - La función devuelve algo que no es `VERDAD` ni `FALSO`.
+    see: [Mapear, Alguno, Todos, IndiceSi]
+  Reducir:
+    text: Combina todos los elementos de un arreglo en un solo valor.
+    parameters:
+      arreglo: [Arreglo, El que se recorre. No cambia]
+      funcion: [Función, "Recibe lo acumulado y un elemento, y devuelve lo nuevo acumulado"]
+      inicial: [Valor, Con qué se empieza]
+    returns: [Valor, "Lo acumulado al terminar. Con un arreglo vacío, el valor inicial"]
+    cost: Θ(n · f), si la función recibida cuesta f
+    example: |-
+      incluir "clrs.lib.std"
+
+      Sumar(a, b)
+          retornar a + b
+
+      escribir Reducir([3, 5, 2], Sumar, 0)
+      escribir Reducir([], Sumar, 0)
+    output: |-
+      10
+      0
+    errors:
+      - El primer argumento no es un arreglo.
+      - La función no recibe exactamente dos argumentos.
+    see: [Mapear, Filtrar]
+  Alguno:
+    text: Dice si al menos un elemento cumple una condición.
+    parameters:
+      arreglo: [Arreglo, El que se recorre]
+      funcion: [Función, Recibe un elemento y devuelve `VERDAD` o `FALSO`]
+    returns: [Lógico, "`VERDAD` si la cumple alguno. Con un arreglo vacío, `FALSO`"]
+    cost: De Θ(f) a Θ(n · f), si la función recibida cuesta f
+    example: |-
+      incluir "clrs.lib.std"
+
+      EsNegativo(n)
+          retornar n < 0
+
+      escribir Alguno([4, -2, 7], EsNegativo)
+    output: VERDAD
+    notes:
+      - Se detiene en el primero que la cumple.
+    errors:
+      - El primer argumento no es un arreglo.
+      - La función devuelve algo que no es `VERDAD` ni `FALSO`.
+    see: [Todos, IndiceSi, Filtrar]
+  Todos:
+    text: Dice si todos los elementos cumplen una condición.
+    parameters:
+      arreglo: [Arreglo, El que se recorre]
+      funcion: [Función, Recibe un elemento y devuelve `VERDAD` o `FALSO`]
+    returns: [Lógico, "`VERDAD` si la cumplen todos. Con un arreglo vacío, `VERDAD`"]
+    cost: De Θ(f) a Θ(n · f), si la función recibida cuesta f
+    example: |-
+      incluir "clrs.lib.std"
+
+      EsPositivo(n)
+          retornar n > 0
+
+      escribir Todos([4, 2, 7], EsPositivo)
+      escribir Todos([4, -2, 7], EsPositivo)
+    output: |-
+      VERDAD
+      FALSO
+    notes:
+      - Se detiene en el primero que no la cumple.
+    errors:
+      - El primer argumento no es un arreglo.
+      - La función devuelve algo que no es `VERDAD` ni `FALSO`.
+    see: [Alguno, IndiceSi, Filtrar]
+  IndiceSi:
+    text: Dice en qué posición está el primer elemento que cumple una condición.
+    parameters:
+      arreglo: [Arreglo, El que se recorre]
+      funcion: [Función, Recibe un elemento y devuelve `VERDAD` o `FALSO`]
+    returns: [Número, "La posición, o `-1` si no la cumple ninguno"]
+    cost: De Θ(f) a Θ(n · f), si la función recibida cuesta f
+    example: |-
+      incluir "clrs.lib.std"
+
+      EsAprobado(nota)
+          retornar nota >= 6
+
+      escribir IndiceSi([4, 5, 8, 9], EsAprobado)
+    output: "2"
+    errors:
+      - El primer argumento no es un arreglo.
+      - La función devuelve algo que no es `VERDAD` ni `FALSO`.
+    see: [IndiceDe, Alguno, Filtrar]

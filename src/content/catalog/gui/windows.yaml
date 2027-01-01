@@ -1,0 +1,135 @@
+order: 3
+name: Ventanas y diálogos
+text: "Lo que se abre: ventanas, avisos y selectores de archivos."
+components:
+  Ventana:
+    text: "Una ventana. Empieza oculta: se ve con `Mostrar`, y mostrar una que ya se veía la pone delante de las demás."
+    parameters:
+      id: &a1 [Identificador, Su nombre dentro del programa. No lo usa otro componente]
+      titulo: &a2 [Cadena, Lo que dice su título]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Establecer("principal", "ancho", 480)
+      Establecer("principal", "alto", 320)
+      Mostrar("principal")
+    properties:
+      - [titulo, Lo que dice su barra, Cadena, Su argumento]
+      - [ancho, "El ancho que se pide. Con `-1`, el que necesite su contenido", Entero desde -1, "`-1`"]
+      - [alto, "El alto que se pide, igual", Entero desde -1, "`-1`"]
+      - [redimensionable, Si la persona puede cambiar su tamaño, Lógico, "`VERDAD`"]
+      - [modal, Si bloquea las demás ventanas mientras se ve, Lógico, "`FALSO`"]
+      - [decorada, Si tiene barra de título, Lógico, "`VERDAD`"]
+      - [cerrable, Si la barra tiene el botón de cerrar, Lógico, "`VERDAD`"]
+      - [ocultar_al_cerrar, Si cerrarla sólo la oculta, Lógico, "`FALSO`"]
+      - [maximizada, Si ocupa toda la pantalla menos la barra del sistema, Lógico. Sólo se lee, "`FALSO`"]
+      - [pantalla_completa, Si ocupa toda la pantalla, Lógico. Sólo se lee, "`FALSO`"]
+      - [activa, Si es la que recibe el teclado, Lógico. Sólo se lee, "`FALSO`"]
+    events:
+      - [cerrar, id, "Se va a cerrar. Si la función devuelve `VERDAD`, no se cierra"]
+    actions: [Contener, Quitar, Cerrar, Maximizar, Minimizar, PantallaCompleta, Restaurar]
+    notes:
+      - Admite un solo componente dentro.
+      - "`ancho` y `alto` son los que se piden al abrirla: no siguen a la persona cuando cambia su tamaño."
+      - "`Cerrar` hace lo mismo aunque no se haya mostrado: avisa con `cerrar` y, si nadie lo impide, la cierra."
+    see: [VentanaAplicacion, Dialogo, Mostrar, Contener]
+  VentanaAplicacion:
+    text: La ventana principal de un programa. Admite lo mismo que `Ventana`.
+    parameters:
+      id: *a1
+      titulo: *a2
+    example: |-
+      incluir "clrs.lib.gui"
+
+      VentanaAplicacion("principal", "Mi programa")
+      Etiqueta("saludo", "Hola")
+      Contener("principal", "saludo")
+      Mostrar("principal")
+    see: [Ventana, Dialogo]
+  Dialogo:
+    text: Una ventana que depende de otra. `padre` es una `Ventana`, una `VentanaAplicacion`, otro `Dialogo` o `NULO`, y no cambia después de crearlo.
+    parameters:
+      id: *a1
+      titulo: *a2
+      padre: [Identificador o NULO, La ventana de la que depende]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Dialogo("ajustes", "Ajustes", "principal")
+      Etiqueta("texto", "Aquí van los ajustes")
+      Contener("ajustes", "texto")
+      Mostrar("principal")
+      Mostrar("ajustes")
+    properties:
+      - [titulo, Lo que dice su barra, Cadena, Su argumento]
+      - [ancho, "El ancho que se pide. Con `-1`, el que necesite su contenido", Entero desde -1, "`-1`"]
+      - [alto, "El alto que se pide, igual", Entero desde -1, "`-1`"]
+      - [redimensionable, Si la persona puede cambiar su tamaño, Lógico, "`VERDAD`"]
+      - [modal, Si bloquea las demás ventanas mientras se ve, Lógico, "`VERDAD`"]
+      - [padre, De quién depende, Identificador o `NULO`. Sólo se lee, Su argumento]
+    events:
+      - [cerrar, id, "Se va a cerrar. Si la función devuelve `VERDAD`, sigue abierto"]
+    actions: [Contener, Quitar, Cerrar]
+    notes:
+      - Admite un solo componente dentro.
+      - Empieza oculto, y `Mostrar` no espera una respuesta.
+      - "`Cerrar`, el botón de la barra y `Escape` avisan con `cerrar` y después lo ocultan: conserva lo que contiene, sus propiedades y sus conexiones, y se puede volver a mostrar. `Ocultar` lo oculta sin avisar."
+      - Termina cuando se cierra su padre, y su identificador deja de existir. Sin padre, dura lo que el programa.
+    see: [Ventana, DialogoAlerta, Cerrar]
+  DialogoAlerta:
+    text: "Un mensaje con botones. No es parte de una ventana: no se muestra con `Mostrar`, sino con sus dos funciones."
+    parameters:
+      id: *a1
+      mensaje: [Cadena, Lo que pregunta o avisa]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoAlerta("borrar", "¿Borrar la lista?")
+      Establecer("borrar", "botones", ["Cancelar", "Borrar"])
+      Establecer("borrar", "boton_cancelar", 0)
+
+      si ElegirAlerta("borrar", NULO) == 1
+          escribir "Borrada"
+    properties:
+      - [mensaje, "Lo que dice, en grande", Cadena, Su argumento]
+      - [detalle, "Algo más que decir, debajo", Cadena o `NULO`, "`NULO`"]
+      - [botones, "Los textos de sus botones. Sin ninguno, tiene uno para cerrarlo", Arreglo de cadenas, "`[]`"]
+      - [boton_cancelar, El que vale por cerrarlo. `-1` es ninguno, Entero desde -1, "`-1`"]
+      - [boton_predeterminado, El que se pulsa con `Entrar`. `-1` es ninguno, Entero desde -1, "`-1`"]
+      - [modal, Si bloquea la ventana mientras se ve, Lógico, "`VERDAD`"]
+    actions: [MostrarAlerta, ElegirAlerta]
+    notes:
+      - Los botones se cuentan desde 0. Si se cancela y no hay `boton_cancelar`, `ElegirAlerta` da `-1`.
+      - "`ventana` es la ventana sobre la que sale, o `NULO`."
+    see: [ElegirAlerta, MostrarAlerta, Dialogo]
+  DialogoArchivo:
+    text: "El diálogo del sistema para elegir archivos y carpetas. Sólo elige: ninguna de sus funciones lee, crea ni escribe nada."
+    parameters:
+      id: *a1
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoArchivo("selector")
+      Establecer("selector", "titulo", "Elegir una imagen")
+      Establecer("selector", "filtros", [["Imágenes", ["*.png", "*.jpg"]]])
+      ruta = ElegirArchivo("selector", NULO)
+
+      si ruta != NULO
+          escribir ruta
+    properties:
+      - [titulo, Lo que dice su barra, Cadena o `NULO`, "`NULO`"]
+      - [etiqueta_aceptar, El texto del botón que acepta, Cadena o `NULO`, "`NULO`"]
+      - [modal, Si bloquea la ventana mientras se ve, Lógico, "`VERDAD`"]
+      - [archivo_inicial, El archivo que sale elegido, Cadena o `NULO`, "`NULO`"]
+      - [carpeta_inicial, La carpeta donde empieza, Cadena o `NULO`, "`NULO`"]
+      - [nombre_inicial, El nombre que propone al guardar, Cadena o `NULO`, "`NULO`"]
+      - [filtros, "Qué archivos enseña: cada filtro es `[nombre, patrones]`", Arreglo de filtros, "`[]`"]
+      - [filtro_predeterminado, "El filtro que sale elegido, desde 0. `-1` es ninguno", Entero desde -1, "`-1`"]
+    actions: [ElegirArchivo, ElegirArchivos, GuardarArchivo, ElegirCarpeta, ElegirCarpetas]
+    notes:
+      - El programa espera en la llamada, y sus ventanas siguen respondiendo.
+      - "Los filtros sólo valen para archivos: Windows no los admite al elegir carpetas."
+      - Un lugar que no es una carpeta del equipo, como una cámara, es el error `CLRS_GUI_FILE_NOT_LOCAL`.
+    see: [ElegirArchivo, GuardarArchivo, ElegirCarpeta]

@@ -4,18 +4,170 @@
     outline-offset: 2px;
 }
 
-/* En la documentación. */
-.sidebar-content a {
-    border-radius: 0.375rem;
+/* El código se ve como se escribe: «>=» son dos signos. */
+:is(code, kbd, pre, samp) {
+    font-variant-ligatures: none;
 }
 
-.sidebar-content a:hover {
+/* En la documentación. El título y el texto van seguidos, sin una línea en medio. */
+.content-panel + .content-panel {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.content-panel:first-child {
+    padding-bottom: 1rem;
+}
+
+.right-sidebar {
+    border: 0;
+}
+
+.sl-menu-button {
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--sl-color-white) !important;
+}
+
+.sl-markdown-content > p:first-child {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.sl-markdown-content :is(img, .drawing, .diagram) {
+    border-radius: 0.625rem;
+}
+
+.sl-markdown-content img {
+    border: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content :is(.drawing, .diagram, .data, .cards) + :not(h2, h3),
+.sl-markdown-content * + :is(.drawing, .diagram) {
+    margin-top: 1.25rem;
+}
+
+/* Lo que escribe un programa va pegado a su código. */
+.expressive-code:has(+ .expressive-code [data-language="salida"]) pre {
+    border-end-start-radius: 0 !important;
+    border-end-end-radius: 0 !important;
+}
+
+.sl-markdown-content .expressive-code:has([data-language="salida"]),
+.wrap .expressive-code:has([data-language="salida"]) {
+    margin-top: -1px;
+}
+
+.expressive-code:has([data-language="salida"]) pre {
+    flex-direction: column;
+    border-start-start-radius: 0 !important;
+    border-start-end-radius: 0 !important;
+    background: #0e1122 !important;
+}
+
+.expressive-code:has([data-language="salida"]) pre::before {
+    content: "Escribe";
+    display: block;
+    padding: 0.5rem var(--ec-codePadInl) 0;
+    color: #a7aecb;
+    font-family: var(--__sl-font);
+    font-size: var(--sl-text-xs);
+}
+
+/* De una conversación con la terminal no se copia todo. */
+.expressive-code:has([data-language="sesion"]) .copy,
+.expressive-code:has([data-language="salida"]) .copy,
+.signature .copy {
+    display: none;
+}
+
+/* Las tablas, con su borde. Si no caben, se desplazan dentro de él. */
+.sl-markdown-content :not(.data) > table,
+.data {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.875rem;
+}
+
+.data {
+    position: relative;
+    overflow-x: auto;
+}
+
+.data > table {
+    display: table;
+    width: 100%;
+}
+
+.sl-markdown-content table {
+    font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th, td) {
+    padding: 0.625rem 1rem;
+    vertical-align: top;
+}
+
+.sl-markdown-content :is(th, td):first-child {
+    padding-inline-start: 1rem;
+}
+
+.sl-markdown-content :is(th, td):last-child {
+    padding-inline-end: 1rem;
+}
+
+.sl-markdown-content th {
+    border-bottom: 0;
     background: var(--clrs-surface);
 }
 
-.sidebar-content a[aria-current="page"] {
-    background: var(--clrs-active);
-    color: var(--sl-color-text-accent);
+.sl-markdown-content td {
+    border-bottom: 0;
+    border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content td:first-child code {
+    white-space: nowrap;
+}
+
+/* En una pantalla estrecha, cada fila es una ficha. */
+@media (max-width: 45rem) {
+    .data thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .data tr:not([hidden]),
+    .data td {
+        display: block;
+    }
+
+    .data tr {
+        padding-block: 0.625rem;
+    }
+
+    .data tbody tr + tr {
+        border-top: 1px solid var(--sl-color-hairline-light);
+    }
+
+    .sl-markdown-content .data td {
+        padding-block: 0.125rem;
+        border: 0;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.cards > * {
+    margin: 0 !important;
 }
 
 .starlight-aside {
@@ -47,6 +199,11 @@
     --sl-card-bg: var(--clrs-active) !important;
 }
 
+.pagination-links .link-title {
+    font-size: var(--sl-text-base);
+    font-weight: 500;
+}
+
 .sl-link-card:hover,
 .pagination-links a:hover {
     border-color: var(--sl-color-text-accent);
@@ -56,6 +213,18 @@
 /* Lo que comparten las páginas de todo el ancho: inicio, descarga y la de error. */
 :root:not([data-has-sidebar]) {
     --sl-main-pad: 0;
+}
+
+/* Las páginas con un índice y las que no lo tienen empiezan en el mismo sitio. */
+@media (min-width: 72rem) {
+    [data-has-sidebar]:not([data-has-toc]) .main-pane {
+        --sl-content-margin-inline: auto 0;
+
+        width: min(
+            calc(100% - var(--sl-sidebar-width)),
+            calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2)
+        );
+    }
 }
 
 .wrap {
@@ -73,7 +242,7 @@
     font-weight: 600;
 }
 
-.wrap a:not(.button) {
+.wrap a:not(.button, .card-link) {
     color: var(--sl-color-text-accent);
     text-underline-offset: 0.2em;
 }
@@ -100,7 +269,7 @@
     text-wrap: pretty;
 }
 
-.button {
+:is(.button, .sl-markdown-content .button) {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -126,6 +295,17 @@
 
 .button.main:hover {
     filter: brightness(1.05);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 2rem 3rem;
+    align-items: center;
+}
+
+.split > * {
+    min-width: 0;
 }
 
 .columns {

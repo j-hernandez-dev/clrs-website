@@ -1,0 +1,17 @@
+---
+title: Los diagramas
+description: "El diagrama sale del árbol del programa, el mismo que usa el compilador."
+---
+
+import Flow from "../../../components/Flow.astro";
+
+El diagrama sale del árbol del programa, el mismo que usa el compilador.
+
+<Flow steps={[
+    ["Árbol", "del SDK"],
+    ["Modelo", "qué figuras hay y qué las une"],
+    ["Distribución", "dónde va cada una"],
+    ["Dibujo", "SVG"]
+]} />
+
+El motor es propio. Dibuja un programa de 500 figuras en unos 20 milisegundos y sólo monta las que están a la vista.

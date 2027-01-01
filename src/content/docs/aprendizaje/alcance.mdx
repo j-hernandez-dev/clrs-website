@@ -1,0 +1,27 @@
+---
+title: Dónde vale cada variable
+description: "Lo que una función crea es suyo, y desaparece cuando termina."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Lo que una función crea es suyo, y desaparece cuando termina.
+
+```clrs
+total = 100
+
+Sumar(a, b)
+    total = a + b
+    retornar total
+
+escribir Sumar(2, 3)
+escribir total
+```
+```salida
+5
+100
+```
+
+<Figure name="scope" />
+
+Hay dos variables `total`: la del programa y la de `Sumar`. Una función puede **leer** las de fuera, pero al asignar un nombre crea el suyo. Para que un cambio llegue fuera, devuélvelo.

@@ -1,0 +1,346 @@
+order: 3
+name: Cadenas
+text: Cortar, unir, buscar y dar forma a un texto.
+functions:
+  CaracterEn:
+    text: Da la letra que hay en una posición de una cadena.
+    parameters:
+      cadena: [Cadena, De dónde se lee]
+      posicion: [Número, "La posición, desde cero"]
+    returns: [Cadena, 'La letra, o `""` si no hay ninguna ahí']
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir CaracterEn("grafo", 0)
+      escribir CaracterEn("grafo", 20) == ""
+    output: |-
+      g
+      VERDAD
+    notes:
+      - Se parece a `cadena[i]`, que da `NULO` donde no hay nada.
+    errors:
+      - El primer argumento no es una cadena.
+    see: [Subcadena, Longitud]
+  Subcadena:
+    text: Da un trozo de una cadena, o de un arreglo.
+    parameters:
+      cadena: [Cadena o Arreglo, De dónde se toma. No cambia]
+      inicio: [Número, La primera posición]
+      fin: [Número, "La posición donde termina, que no entra"]
+    returns: [Cadena, El trozo]
+    cost: Crece con lo que mide el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Subcadena("algoritmo", 0, 4)
+      escribir Subcadena("algoritmo", -5, 9)
+      escribir Subcadena([10, 20, 30, 40], 1, 3)
+    output: |-
+      algo
+      ritmo
+      [20, 30]
+    notes:
+      - Una posición negativa cuenta desde el final, y una que se pasa se queda en el borde.
+    errors:
+      - El primer argumento no es una cadena ni un arreglo.
+    see: [CaracterEn, Dividir, Reemplazar]
+  AMayusculas:
+    text: Escribe un texto en mayúsculas.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+    returns: [Cadena, "Otro texto, en mayúsculas"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir AMayusculas("año nuevo")
+    output: AÑO NUEVO
+    errors:
+      - El argumento no es una cadena.
+    see: [AMinusculas]
+  AMinusculas:
+    text: Escribe un texto en minúsculas.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+    returns: [Cadena, "Otro texto, en minúsculas"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir AMinusculas("ÁRBOL")
+      escribir AMinusculas("Sí") == AMinusculas("SÍ")
+    output: |-
+      árbol
+      VERDAD
+    notes:
+      - Sirve para comparar dos textos sin que importen las mayúsculas.
+    errors:
+      - El argumento no es una cadena.
+    see: [AMayusculas, Comparar]
+  Recortar:
+    text: Quita los espacios y los saltos de línea de los dos extremos de un texto.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+    returns: [Cadena, "Otro texto, sin ellos"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir "[" + Recortar("  hola  ") + "]"
+    output: "[hola]"
+    notes:
+      - Los espacios de dentro se quedan.
+    errors:
+      - El argumento no es una cadena.
+    see: [RecortarInicio, RecortarFin]
+  RecortarInicio:
+    text: Quita los espacios y los saltos de línea del principio de un texto.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+    returns: [Cadena, "Otro texto, sin ellos"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir "[" + RecortarInicio("  hola  ") + "]"
+    output: "[hola  ]"
+    errors:
+      - El argumento no es una cadena.
+    see: [Recortar, RecortarFin]
+  RecortarFin:
+    text: Quita los espacios y los saltos de línea del final de un texto.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+    returns: [Cadena, "Otro texto, sin ellos"]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir "[" + RecortarFin("  hola  ") + "]"
+    output: "[  hola]"
+    errors:
+      - El argumento no es una cadena.
+    see: [Recortar, RecortarInicio]
+  Reemplazar:
+    text: Cambia un texto por otro en todos los sitios donde aparece.
+    parameters:
+      cadena: [Cadena, Dónde se busca. No cambia]
+      viejo: [Cadena, Lo que se quita]
+      nuevo: [Cadena, Lo que se pone en su lugar]
+    returns: [Cadena, "Otro texto, con los cambios"]
+    cost: Crece con lo que mide el texto y el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Reemplazar("1,250,000", ",", "")
+    output: "1250000"
+    notes:
+      - Distingue las mayúsculas.
+    errors:
+      - El primer argumento no es una cadena.
+    see: [ReemplazarPrimero, Dividir]
+  ReemplazarPrimero:
+    text: Cambia un texto por otro sólo la primera vez que aparece.
+    parameters:
+      cadena: [Cadena, Dónde se busca. No cambia]
+      viejo: [Cadena, Lo que se quita]
+      nuevo: [Cadena, Lo que se pone en su lugar]
+    returns: [Cadena, "Otro texto, con el cambio. Si no aparece, el mismo"]
+    cost: Crece con lo que mide el texto y el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir ReemplazarPrimero("uno, dos, tres", ", ", " y ")
+    output: uno y dos, tres
+    errors:
+      - El primer argumento no es una cadena.
+    see: [Reemplazar]
+  Dividir:
+    text: Parte un texto en trozos, donde está un separador.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+      separador: [Cadena, Dónde se parte. No queda en los trozos]
+    returns: [Arreglo, Un arreglo con los trozos]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Dividir("2027-01-15", "-")
+      escribir Dividir("hola", "")
+    output: |-
+      ["2027", "01", "15"]
+      ["h", "o", "l", "a"]
+    notes:
+      - Con `""` como separador da las letras, una a una.
+      - Los trozos son textos. Para calcular con ellos, conviértelos con `ANumero`.
+    errors:
+      - El primer argumento no es una cadena.
+    see: [Unir, Lineas, ANumero]
+  Lineas:
+    text: Parte un texto en sus líneas.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+    returns: [Arreglo, Un arreglo con una cadena por línea]
+    cost: Θ(n)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Lineas("pan\nleche\nfruta\n")
+    output: '["pan", "leche", "fruta"]'
+    notes:
+      - Entiende los finales de línea de Windows y los de Linux. El último salto no añade una línea vacía.
+    errors:
+      - El argumento no es una cadena.
+    see: [Dividir, LeerArchivo]
+  EsVacia:
+    text: Dice si una cadena no tiene letras, o un arreglo, elementos.
+    parameters:
+      cadena: [Cadena o Arreglo, Lo que se mira]
+    returns: [Lógico, "`VERDAD` si está vacío"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EsVacia(""), EsVacia(" "), EsVacia([])
+    output: VERDAD FALSO VERDAD
+    errors:
+      - El argumento no es una cadena ni un arreglo.
+    see: [Longitud]
+  EmpiezaCon:
+    text: Dice si un texto empieza con otro.
+    parameters:
+      cadena: [Cadena, El texto entero]
+      texto: [Cadena, El principio que se busca]
+    returns: [Lógico, "`VERDAD` si empieza así"]
+    cost: Θ(1) en el mejor caso. En el peor, crece con el texto que se busca
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir EmpiezaCon("clrs exportar", "clrs")
+    output: VERDAD
+    notes:
+      - Distingue las mayúsculas.
+    errors:
+      - El primer argumento no es una cadena.
+    see: [TerminaCon, Contiene]
+  TerminaCon:
+    text: Dice si un texto termina con otro.
+    parameters:
+      cadena: [Cadena, El texto entero]
+      texto: [Cadena, El final que se busca]
+    returns: [Lógico, "`VERDAD` si termina así"]
+    cost: Θ(1) en el mejor caso. En el peor, crece con el texto que se busca
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir TerminaCon("orden.prueba.clrs", ".clrs")
+    output: VERDAD
+    notes:
+      - Distingue las mayúsculas.
+    errors:
+      - El primer argumento no es una cadena.
+    see: [EmpiezaCon, Contiene]
+  Comparar:
+    text: Dice cuál de dos textos va antes por orden alfabético.
+    parameters:
+      a: [Cadena, Un texto]
+      b: [Cadena, El otro]
+    returns: [Número, "`-1` si `a` va antes, `1` si va después y `0` si van juntos"]
+    cost: Crece con lo que miden las dos
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Comparar("árbol", "zorro")
+      escribir "árbol" < "zorro"
+    output: |-
+      -1
+      FALSO
+    notes:
+      - Usa el orden del español, el mismo que `Ordenar`. Los operadores `<` y `>` comparan el código de cada letra, y por eso no sirven con acentos.
+      - Dos números se comparan con `<`.
+    errors:
+      - Alguno de los dos no es una cadena.
+    see: [Ordenar, AMinusculas]
+  Repetir:
+    text: Escribe un texto varias veces seguidas.
+    parameters:
+      cadena: [Cadena, Lo que se repite]
+      veces: [Número, Cuántas veces]
+    returns: [Cadena, 'El texto repetido. Con `0`, `""`']
+    cost: Crece con lo que mide el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Repetir("=", 12)
+    output: ============
+    errors:
+      - El primer argumento no es una cadena.
+      - La cantidad no es un entero desde cero.
+    see: [RellenarInicio, RellenarFin]
+  RellenarInicio:
+    text: Añade un relleno delante de un texto hasta que mide un ancho.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+      ancho: [Número, Cuántas letras tendrá]
+      relleno: [Cadena, Con qué se completa]
+    returns: [Cadena, "Otro texto, con ese ancho"]
+    cost: Crece con lo que mide el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir RellenarInicio("7", 3, "0")
+      escribir RellenarInicio(ACadena(1250), 8, " ")
+    output: |-
+      007
+          1250
+    notes:
+      - "Si el texto ya mide eso o más, no cambia: nunca se corta."
+      - Un número se convierte antes, con `ACadena`.
+    errors:
+      - El primer argumento no es una cadena.
+      - El ancho no es un entero desde cero, o el relleno es `""`.
+    see: [RellenarFin, Formatear]
+  RellenarFin:
+    text: Añade un relleno detrás de un texto hasta que mide un ancho.
+    parameters:
+      cadena: [Cadena, El texto. No cambia]
+      ancho: [Número, Cuántas letras tendrá]
+      relleno: [Cadena, Con qué se completa]
+    returns: [Cadena, "Otro texto, con ese ancho"]
+    cost: Crece con lo que mide el resultado
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir RellenarFin("Pan", 8, ".") + "12"
+      escribir RellenarFin("Leche", 8, ".") + "20"
+    output: |-
+      Pan.....12
+      Leche...20
+    notes:
+      - "Si el texto ya mide eso o más, no cambia: nunca se corta."
+    errors:
+      - El primer argumento no es una cadena.
+      - El ancho no es un entero desde cero, o el relleno es `""`.
+    see: [RellenarInicio]
+  Formatear:
+    text: Escribe un número con una cantidad fija de decimales.
+    parameters:
+      numero: [Número, El número]
+      decimales: [Número, "Cuántos, de `0` a `100`"]
+    returns: [Cadena, "Una cadena, para mostrarla"]
+    cost: Θ(1)
+    example: |-
+      incluir "clrs.lib.std"
+
+      escribir Formatear(2.5, 2)
+      escribir "Total: " + Formatear(1234.567, 1)
+    output: |-
+      2.50
+      Total: 1234.6
+    notes:
+      - Redondea como `Redondear` y completa con ceros.
+    errors:
+      - El primer argumento no es un número.
+      - Los decimales no son un entero de `0` a `100`.
+    see: [Redondear, RellenarInicio]

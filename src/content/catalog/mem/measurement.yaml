@@ -1,0 +1,35 @@
+order: 3
+name: Medición
+text: Cuánta memoria usa el programa.
+functions:
+  MemoriaEnUso:
+    text: Dice cuántos bytes hay reservados y sin liberar.
+    returns: [Número, Los bytes en ese momento]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      datos = Reservar(Entero32, 100)
+      escribir MemoriaEnUso()
+      Liberar(datos)
+      escribir MemoriaEnUso()
+    output: |-
+      400
+      0
+    notes:
+      - En una prueba, `AfirmarIgual(0, MemoriaEnUso())` comprueba que no queda nada sin liberar.
+    see: [PicoMemoria, Liberar]
+  PicoMemoria:
+    text: Dice cuánta memoria llegó a usar el programa a la vez.
+    returns: [Número, "El máximo de bytes, desde que empezó"]
+    example: |-
+      incluir "clrs.lib.mem"
+
+      para i = 1 hasta 3
+          datos = Reservar(Entero32, 100)
+          Liberar(datos)
+
+      escribir PicoMemoria()
+    output: "400"
+    notes:
+      - Sirve para comparar dos formas de hacer lo mismo.
+    see: [MemoriaEnUso]

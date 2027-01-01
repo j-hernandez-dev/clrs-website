@@ -1,0 +1,310 @@
+order: 11
+name: Acciones
+text: Lo que se le pide a un componente concreto.
+functions:
+  Cerrar:
+    text: Cierra una ventana.
+    parameters:
+      componente: [Identificador, La ventana]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Salir(id)
+          Cerrar("principal")
+
+      Ventana("principal", "Mi programa")
+      Boton("salir", "Salir")
+      Contener("principal", "salir")
+      Conectar("salir", "clic", Salir)
+      Mostrar("principal")
+    notes:
+      - "Hace lo mismo que su botón de cerrar: avisa con el evento `cerrar`, que puede impedirlo."
+      - Al cerrarse la última ventana termina el programa.
+    see: [Ocultar, Mostrar]
+  Maximizar:
+    text: Agranda una ventana hasta ocupar la pantalla.
+    parameters:
+      componente: [Identificador, La ventana]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Maximizar("principal")
+      Mostrar("principal")
+    see: [Restaurar, PantallaCompleta, Minimizar]
+  Minimizar:
+    text: Recoge una ventana en la barra de tareas.
+    parameters:
+      componente: [Identificador, La ventana]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Mostrar("principal")
+      Minimizar("principal")
+    see: [Restaurar, Maximizar]
+  PantallaCompleta:
+    text: Hace que una ventana ocupe toda la pantalla, sin barra de título.
+    parameters:
+      componente: [Identificador, La ventana]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("juego", "Mi juego")
+      PantallaCompleta("juego")
+      Mostrar("juego")
+    notes:
+      - Ofrece una forma de salir, por ejemplo un botón que llame a `Restaurar`.
+    see: [Restaurar, Maximizar]
+  Restaurar:
+    text: Devuelve a una ventana su tamaño normal.
+    parameters:
+      componente: [Identificador, La ventana]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Maximizar("principal")
+      Mostrar("principal")
+      Restaurar("principal")
+    see: [Maximizar, Minimizar, PantallaCompleta]
+  PulsarProgreso:
+    text: Mueve una barra de progreso sin decir cuánto falta.
+    parameters:
+      componente: [Identificador, La `BarraProgreso`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      BarraProgreso("espera")
+      PulsarProgreso("espera")
+    notes:
+      - Cada llamada avanza un poco. Cuánto lo decide su propiedad `paso_pulso`.
+    see: [BarraProgreso, IndicadorCarga]
+  Iniciar:
+    text: Pone a girar un indicador de carga.
+    parameters:
+      componente: [Identificador, El `IndicadorCarga`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      IndicadorCarga("espera")
+      Iniciar("espera")
+    see: [Parar, IndicadorCarga]
+  Parar:
+    text: Detiene un indicador de carga.
+    parameters:
+      componente: [Identificador, El `IndicadorCarga`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      IndicadorCarga("espera")
+      Iniciar("espera")
+      Parar("espera")
+    see: [Iniciar, IndicadorCarga]
+  MarcarDia:
+    text: Señala un día en un calendario.
+    parameters:
+      componente: [Identificador, El `SelectorFecha`]
+      dia: [Número, De `1` a `31`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      SelectorFecha("agenda")
+      MarcarDia("agenda", 15)
+    notes:
+      - La señal sale en todos los meses.
+    see: [DesmarcarDia, LimpiarMarcas, SelectorFecha]
+  DesmarcarDia:
+    text: Quita la señal de un día de un calendario.
+    parameters:
+      componente: [Identificador, El `SelectorFecha`]
+      dia: [Número, De `1` a `31`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      SelectorFecha("agenda")
+      MarcarDia("agenda", 15)
+      DesmarcarDia("agenda", 15)
+    see: [MarcarDia, LimpiarMarcas]
+  LimpiarMarcas:
+    text: Quita todas las señales de un calendario.
+    parameters:
+      componente: [Identificador, El `SelectorFecha`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      SelectorFecha("agenda")
+      MarcarDia("agenda", 1)
+      MarcarDia("agenda", 15)
+      LimpiarMarcas("agenda")
+    see: [MarcarDia, DesmarcarDia]
+  LimpiarImagen:
+    text: Deja una imagen vacía.
+    parameters:
+      componente: [Identificador, La `Imagen`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Imagen("foto", "foto.png")
+      LimpiarImagen("foto")
+    notes:
+      - Para cambiarla por otra basta con su propiedad `archivo`.
+    see: [Imagen]
+  AnexarFila:
+    text: Añade una fila al final de una tabla.
+    parameters:
+      componente: [Identificador, La `Tabla`]
+      fila: [Arreglo, Un valor por columna]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Tabla("alumnos", ["Nombre", "Edad"])
+      AnexarFila("alumnos", ["Ana", 24])
+      AnexarFila("alumnos", ["Luis", 31])
+    errors:
+      - La fila no tiene un valor por columna.
+    see: [QuitarFila, LimpiarFilas, Tabla]
+  QuitarFila:
+    text: Quita una fila de una tabla.
+    parameters:
+      componente: [Identificador, La `Tabla`]
+      indice: [Número, "Cuál, desde cero"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Tabla("alumnos", ["Nombre", "Edad"])
+      AnexarFila("alumnos", ["Ana", 24])
+      QuitarFila("alumnos", 0)
+    errors:
+      - No hay ninguna fila en esa posición.
+    see: [AnexarFila, LimpiarFilas]
+  LimpiarFilas:
+    text: Quita todas las filas de una tabla.
+    parameters:
+      componente: [Identificador, La `Tabla`]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Tabla("alumnos", ["Nombre", "Edad"])
+      AnexarFila("alumnos", ["Ana", 24])
+      LimpiarFilas("alumnos")
+    notes:
+      - Las columnas se quedan.
+    see: [AnexarFila, QuitarFila]
+  MostrarAlerta:
+    text: Enseña un mensaje y sigue, sin esperar una respuesta.
+    parameters:
+      componente: [Identificador, El `DialogoAlerta`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoAlerta("listo", "Se guardó la lista")
+      MostrarAlerta("listo", NULO)
+    notes:
+      - Para saber qué botón se pulsa está `ElegirAlerta`.
+    see: [ElegirAlerta, DialogoAlerta]
+  ElegirAlerta:
+    text: Enseña una pregunta y espera a que se pulse un botón.
+    parameters:
+      componente: [Identificador, El `DialogoAlerta`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    returns: [Número, "El número del botón, desde cero. Si se cancela, `-1`"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoAlerta("borrar", "¿Borrar la lista?")
+      Establecer("borrar", "botones", ["Cancelar", "Borrar"])
+
+      si ElegirAlerta("borrar", NULO) == 1
+          escribir "Borrada"
+    notes:
+      - El programa espera, y sus ventanas siguen respondiendo.
+      - Si el diálogo tiene un `boton_cancelar`, cancelar da su número.
+    see: [MostrarAlerta, DialogoAlerta]
+  ElegirArchivo:
+    text: Abre el diálogo del sistema para elegir un archivo.
+    parameters:
+      componente: [Identificador, El `DialogoArchivo`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    returns: [Cadena o NULO, "Su ruta, o `NULO` si se cancela"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoArchivo("abrir")
+      ruta = ElegirArchivo("abrir", NULO)
+
+      si ruta != NULO
+          escribir ruta
+    notes:
+      - "Sólo elige: no abre ni lee el archivo. Eso lo hace `LeerArchivo`."
+    errors:
+      - Lo elegido no está en una carpeta del equipo.
+    see: [ElegirArchivos, GuardarArchivo, DialogoArchivo]
+  ElegirArchivos:
+    text: Abre el diálogo del sistema para elegir varios archivos.
+    parameters:
+      componente: [Identificador, El `DialogoArchivo`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    returns: [Arreglo, "Un arreglo con sus rutas, vacío si se cancela"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoArchivo("abrir")
+      rutas = ElegirArchivos("abrir", NULO)
+      escribir rutas
+    notes:
+      - "Sólo elige: no abre ni lee los archivos."
+    errors:
+      - Alguno no está en una carpeta del equipo.
+    see: [ElegirArchivo, DialogoArchivo]
+  GuardarArchivo:
+    text: Abre el diálogo del sistema para elegir dónde guardar.
+    parameters:
+      componente: [Identificador, El `DialogoArchivo`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    returns: [Cadena o NULO, "La ruta elegida, o `NULO` si se cancela"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoArchivo("guardar")
+      Establecer("guardar", "nombre_inicial", "notas.txt")
+      ruta = GuardarArchivo("guardar", NULO)
+
+      si ruta != NULO
+          escribir "Se guardará en", ruta
+    notes:
+      - No escribe nada. El archivo lo crea después `SobrescribirArchivo`.
+    errors:
+      - El sitio elegido no es una carpeta del equipo.
+    see: [ElegirArchivo, DialogoArchivo]
+  ElegirCarpeta:
+    text: Abre el diálogo del sistema para elegir una carpeta.
+    parameters:
+      componente: [Identificador, El `DialogoArchivo`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    returns: [Cadena o NULO, "Su ruta, o `NULO` si se cancela"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoArchivo("carpeta")
+      ruta = ElegirCarpeta("carpeta", NULO)
+      escribir ruta
+    errors:
+      - Lo elegido no es una carpeta del equipo.
+    see: [ElegirCarpetas, ElegirArchivo]
+  ElegirCarpetas:
+    text: Abre el diálogo del sistema para elegir varias carpetas.
+    parameters:
+      componente: [Identificador, El `DialogoArchivo`]
+      ventana: [Identificador o NULO, Sobre qué ventana sale]
+    returns: [Arreglo, "Un arreglo con sus rutas, vacío si se cancela"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      DialogoArchivo("carpetas")
+      rutas = ElegirCarpetas("carpetas", NULO)
+      escribir rutas
+    errors:
+      - Alguna no es una carpeta del equipo.
+    see: [ElegirCarpeta, ElegirArchivos]

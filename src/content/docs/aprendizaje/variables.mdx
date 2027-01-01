@@ -1,0 +1,41 @@
+---
+title: Variables
+description: "Una variable es un nombre que guarda un valor. Se crea al darle el primero, con =."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Una variable es un nombre que guarda un valor. Se crea al darle el primero, con `=`.
+
+```clrs
+puntos = 10
+puntos = puntos + 5
+escribir puntos
+
+puntos = "ninguno"
+escribir puntos
+```
+```salida
+15
+ninguno
+```
+
+<Figure name="variable" />
+
+No se declara su tipo, y puede cambiar. Lo que no se puede es leer una variable que todavía no tiene valor: el editor lo marca antes de ejecutar.
+
+## Dónde vale
+
+Una variable creada dentro de un bloque sólo existe ahí. Si la necesitas después, créala antes:
+
+```clrs
+mensaje = ""
+
+si 5 > 3
+    mensaje = "Sí"
+
+escribir mensaje
+```
+```salida
+Sí
+```

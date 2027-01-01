@@ -1,0 +1,94 @@
+order: 1
+name: Propiedades y eventos
+text: Cambiar un componente, consultarlo y atender lo que hace la persona.
+functions:
+  Establecer:
+    text: Cambia una propiedad de un componente.
+    parameters:
+      componente: [Identificador, El componente]
+      propiedad: [Cadena, 'Su nombre, como `"texto"`']
+      dato: [Valor, Lo que tendrá. Depende de la propiedad]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Boton("guardar", "Guardar")
+      Establecer("guardar", "habilitado", FALSO)
+    notes:
+      - Las propiedades de cada componente están en su página.
+    errors:
+      - El componente no existe o no tiene esa propiedad.
+      - La propiedad no admite ese valor, o sólo se puede consultar.
+    see: [Obtener, Conectar]
+  Obtener:
+    text: Consulta una propiedad de un componente.
+    parameters:
+      componente: [Identificador, El componente]
+      propiedad: [Cadena, 'Su nombre, como `"texto"`']
+    returns: [Valor, Lo que tiene en ese momento]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      CampoEntrada("nombre")
+      Establecer("nombre", "texto", "Ana")
+      escribir Obtener("nombre", "texto")
+    errors:
+      - El componente no existe o no tiene esa propiedad.
+    see: [Establecer, Conectar]
+  Conectar:
+    text: Elige qué función se llama cuando ocurre algo en un componente.
+    parameters:
+      componente: [Identificador, El componente]
+      evento: [Cadena, 'Lo que se espera, como `"clic"`']
+      funcion: [Función, "La que responde, sin paréntesis"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Saludar(id)
+          escribir "Se pulsó", id
+
+      Boton("aceptar", "Aceptar")
+      Conectar("aceptar", "clic", Saludar)
+    notes:
+      - La función recibe primero el identificador del componente y después lo que dé el evento. Puede declarar menos parámetros, pero no más.
+      - Si conectas varias al mismo evento, se llama a todas en orden.
+    errors:
+      - El componente no tiene ese evento.
+      - La función declara más parámetros de los que da el evento.
+    see: [Establecer, Mostrar]
+  Mostrar:
+    text: Enseña un componente o abre una ventana.
+    parameters:
+      componente: [Identificador, El componente]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Ventana("principal", "Mi programa")
+      Mostrar("principal")
+    notes:
+      - "Una ventana empieza oculta: no se ve hasta llamar a esta función. Lo demás se ve con ella."
+    see: [Ocultar, Cerrar]
+  Ocultar:
+    text: Esconde un componente o una ventana, sin borrarlo.
+    parameters:
+      componente: [Identificador, El componente]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      Etiqueta("aviso", "Falta el nombre")
+      Ocultar("aviso")
+    notes:
+      - Los demás ocupan su lugar. Vuelve a verse con `Mostrar`.
+      - Un programa con una ventana oculta no termina. Para eso hay que cerrarla.
+    see: [Mostrar, Cerrar]
+  Enfocar:
+    text: Lleva el teclado a un componente.
+    parameters:
+      componente: [Identificador, El componente]
+    returns: [Lógico, "`VERDAD` si puede recibirlo"]
+    example: |-
+      incluir "clrs.lib.gui"
+
+      CampoEntrada("nombre")
+      si no Enfocar("nombre")
+          escribir "Todavía no se ve"
+    see: [Mostrar]

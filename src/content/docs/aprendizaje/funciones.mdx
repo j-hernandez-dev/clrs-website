@@ -1,0 +1,41 @@
+---
+title: Funciones
+description: "Una función reúne instrucciones con un nombre, recibe datos y devuelve un resultado con retornar."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Una función reúne instrucciones con un nombre, recibe datos y devuelve un resultado con `retornar`.
+
+```clrs
+Promedio(a, b)
+    retornar (a + b) / 2
+
+escribir Promedio(7, 10)
+```
+```salida
+8.5
+```
+
+<Figure name="function" />
+
+- **Se puede llamar antes de declararla,** en cualquier lugar del archivo.
+- **Una llamada da un argumento por parámetro.** Si falta o sobra alguno, es un error.
+- **`retornar` termina la función** en ese momento.
+
+## Una función como dato
+
+Su nombre, sin paréntesis, es un valor. Así otra función puede usarla:
+
+```clrs
+Cuadrado(n)
+    retornar n ^ 2
+
+Aplicar(f, valor)
+    retornar f(valor)
+
+escribir Aplicar(Cuadrado, 6)
+```
+```salida
+36
+```

@@ -1,0 +1,31 @@
+---
+title: Gestión de la memoria
+description: "Los números, textos y arreglos no necesitan que hagas nada: CLRS reserva su sitio y lo libera cuando ya no se usan."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Los números, textos y arreglos no necesitan que hagas nada: CLRS reserva su sitio y lo libera cuando ya no se usan.
+
+Con `clrs.lib.mem` puedes encargarte tú, para aprender cómo funciona por debajo. Hay dos formas:
+
+| Forma | Se reserva con | Se libera |
+| --- | --- | --- |
+| **Con propiedad** | `ReservarConPropiedad` | Sola, al terminar su dueño |
+| **Manual** | `Reservar` | Cuando llamas a `Liberar` |
+
+```clrs
+incluir "clrs.lib.mem"
+
+datos = Reservar(Entero32, 3)
+datos[0] = 7
+escribir datos[0]
+Liberar(datos)
+```
+```salida
+7
+```
+
+<Figure name="memory" />
+
+Si usas un bloque ya liberado o te olvidas de liberar uno, CLRS dice cuál y en qué línea se reservó.

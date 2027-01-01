@@ -18,7 +18,7 @@ Los valores están en el código, y son estos mismos: [`theme.css`](../src/style
 | 8 | [Estados e interacciones](#8-estados-e-interacciones) |
 | 9 | [Estructura y navegación](#9-estructura-y-navegación) |
 | 10 | [El catálogo de las bibliotecas](#10-el-catálogo-de-las-bibliotecas) |
-| 11 | [Imágenes y capturas](#11-imágenes-y-capturas) |
+| 11 | [Figuras, diagramas y capturas](#11-figuras-diagramas-y-capturas) |
 | 12 | [Accesibilidad](#12-accesibilidad) |
 | 13 | [Referencias](#13-referencias) |
 | 14 | [Cómo se aplica](#14-cómo-se-aplica) |
@@ -203,8 +203,9 @@ El código es **oscuro en los dos temas**, como en el editor en el que se escrib
 | [**Inter**](https://rsms.me/inter/) | Todo el texto. Es también la de las ventanas que se hacen con CLRS | 400, 500, 600 y 700 |
 | [**JetBrains Mono**](https://www.jetbrains.com/lp/mono/) | El código, las órdenes y los nombres de archivo | 400 y 600 |
 
-Las dos tienen licencia OFL. Se sirven desde el propio sitio, nunca desde otro: una página de CLRS no avisa a nadie de quién la visita. Mientras
-llegan, o si fallan, se ve la letra del sistema (`-apple-system`, `Segoe UI`, `Roboto`… y `ui-monospace`, `Consolas`…).
+Las dos tienen licencia OFL. Se sirven desde el propio sitio, nunca desde otro: una página de CLRS no avisa a nadie de quién la visita. Mientras llega
+Inter se ve Arial, ajustada para que ocupe lo mismo y el texto no salte; el código usa entretanto la letra del sistema. La cursiva de Inter es la suya, no
+una inclinada a la fuerza.
 
 ### La escala
 
@@ -232,6 +233,7 @@ llegan, o si fallan, se ve la letra del sistema (`-apple-system`, `Segoe UI`, `R
 - **A la izquierda.** Ni texto justificado ni párrafos centrados.
 - **Negrita** para lo que se busca con la vista; *cursiva* para el título de un libro. Ni subrayado que no sea un enlace, ni frases en mayúsculas.
 - **Con letra de código**, lo que se escribe tal cual: `Longitud(A)`, `clrs exportar`, `programa.clrs`.
+- **El código, sin ligaduras.** `>=` se ve como los dos signos que hay que escribir, y no como uno solo.
 - **Nada por debajo de 13 px.** Los tamaños van en `rem`, para que crezcan con lo que pida cada persona en su navegador.
 
 ## 5. Espacio, medidas y formas
@@ -250,7 +252,7 @@ llegan, o si fallan, se ve la letra del sistema (`-apple-system`, `Segoe UI`, `R
 | --- | --- |
 | Páginas anchas | 72 rem (1152 px), con sus márgenes |
 | Texto de la documentación | 45 rem (720 px) |
-| Menú lateral | 18.75 rem (300 px) |
+| Panel izquierdo | 18.75 rem (300 px) |
 | Alto de la cabecera | 64 px; 56 en un móvil |
 
 | Esquinas | En |
@@ -262,7 +264,7 @@ llegan, o si fallan, se ve la letra del sistema (`-apple-system`, `Segoe UI`, `R
 | 14 px | Paneles, tablas y capturas grandes |
 
 - **Líneas, no sombras.** Una caja se distingue por un borde de 1 px. Sólo tiene sombra lo que flota sobre la página: un menú abierto o el buscador.
-- **Cuándo cambia la página:** a 30 rem se recoge la cabecera; a 45, las tablas anchas pasan a ser fichas; a 50 aparece el menú lateral, y a 72, el
+- **Cuándo cambia la página:** a 45 rem, las tablas del catálogo pasan a ser fichas; a 50 aparecen los apartados en la cabecera y el panel izquierdo, y a 72, el
   índice de la página. Entre medias, las columnas se reparten solas según lo que quepa.
 
 ## 6. Iconos de la interfaz
@@ -292,28 +294,32 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 
 | Componente | Para qué | Cómo es |
 | --- | --- | --- |
-| **Cabecera** (`Header`) | Ir a cada apartado desde cualquier página | Logo de 40 px (32 en un móvil), «CLRS», hasta cinco enlaces y el selector de tema. Se queda arriba al bajar |
-| **Pie** (`Footer`) | Lo que se busca al terminar | Una línea sobre la licencia y los enlaces a la descarga, al código y a los problemas |
+| **Cabecera** (`Header`) | Ir a cada apartado desde cualquier página | Logo de 40 px (32 en un móvil), «CLRS», los cuatro apartados, el buscador y el selector de tema. Se queda arriba al bajar |
+| **Pie** (`Footer`) | Lo que se busca al terminar | En las páginas anchas: una línea sobre la licencia y los enlaces a los apartados |
 | **Botón principal** (`.button.main`) | La acción de la página | Degradado, texto blanco, 46 px de alto. Uno por pantalla |
 | **Botón** (`.button`) | Las demás acciones | Fondo de la página y borde de 1 px. Mide lo mismo |
 | **Enlace** | Ir a otro sitio | Azul y subrayado dentro de un texto. En un menú, sin subrayar |
 | **Panel** (`.panel`) | Reunir lo que va junto, como los pasos para un sistema | Borde, 24 px por dentro. No se mete uno en otro |
-| **Tarjeta** (`Card`, `LinkCard`) | Elegir entre varios destinos | Título, una frase y, si lleva a algún sitio, una flecha. Toda ella se puede pulsar |
+| **Tarjeta** (`CardLink`) | Elegir entre varios destinos | Título, una frase y, si lleva a algún sitio, una flecha. Toda ella se puede pulsar |
 | **Tarjeta de descarga** (`.pieces`) | Una pieza que se descarga | [Abajo](#la-tarjeta-de-descarga) |
 | **Aviso** (`Aside`) | Sacar algo del texto | Cuatro clases, con [sus colores](#los-avisos). Como mucho, dos seguidos |
 | **Nota** (`.note`) | El estado de algo en una página ancha | Fondo y borde azules, sin icono |
-| **Código** (`Code`) | Un programa o un fragmento | Oscuro, con un botón para copiar. Con más de una parte, un título con el nombre del archivo |
-| **Terminal** (`Code`, `frame="terminal"`) | Órdenes y lo que contestan | Las órdenes, en azul; lo que sale bien, en verde |
+| **Código** (`clrs`) | Un programa o un fragmento | Oscuro, con un botón para copiar. Es texto de la página, y no una imagen |
+| **Resultado** (`salida`) | Lo que escribe un programa | Pegado debajo de su código, con la palabra «Escribe» |
+| **Órdenes** (`terminal`) | Lo que se escribe en la terminal | En azul, sin nada delante, para copiarlo entero |
+| **Sesión** (`sesion`) | Una orden y lo que contesta | La orden, detrás de `$`. Lo que sale bien, en verde, y lo que falla, en rojo claro |
+| **Código y diagrama** (`Beside`) | Un programa corto y su diagrama de flujo | Uno al lado del otro; en un móvil, uno debajo |
+| **Recorrido** (`Flow`) | Por dónde pasa algo | De tres a cinco cajas azules unidas por flechas |
 | **Pasos** (`Steps`) | Hacer algo en orden | Numerados. Cada uno, una sola acción |
 | **Pestañas** (`Tabs`) | Lo mismo para varios sistemas | Windows primero. Lo que se elige vale para todas las de la página |
 | **Tabla** | Comparar o consultar | Cabecera sobre superficie, líneas entre filas. En un móvil, cada fila es una ficha o la tabla se desplaza dentro de su caja |
 | **Insignia** (`Badge`) | El estado de una versión | Una palabra: «Estable», «Beta», «Recomendada» |
-| **Tarjeta con lista** | Llevar a varias páginas de un tema | Un título y hasta seis enlaces, uno por línea |
+| **Tarjeta con lista** (`TopicList`) | Llevar a las páginas de un grupo | Un título y sus enlaces, uno por línea |
 | **Ficha** | Los datos de una función o de un componente | Nombre y dato en dos columnas, sin bordes, en letra pequeña |
 | **Firma** | Cómo se llama a una función | Un bloque de código de una línea, con los colores de la ayuda del editor |
-| **Filtro** | Encontrar algo en una lista larga | Un campo sobre la lista, que la acorta al escribir y dice cuántas quedan |
+| **Filtro** | Encontrar algo en una lista larga | Un campo sobre la lista, que la acorta al escribir y dice cuántas quedan. No distingue mayúsculas ni acentos |
 | **Etiqueta** | De qué clase es una página o una función | Una palabra pequeña en texto suave, encima o a la derecha del título |
-| **Menú lateral**, **índice** y **paginación** | Moverse por la documentación | [En la estructura](#las-páginas-de-documentación) |
+| **Panel izquierdo**, **índice** y **paginación** | Moverse por la documentación | [En la estructura](#las-páginas-con-panel) |
 
 ### La tarjeta de descarga
 
@@ -334,7 +340,7 @@ Si todavía no hay nada que descargar, en lugar del botón va una nota que lo di
 | **Normal** | Lo que se puede pulsar se distingue sin pasar el puntero: es azul, tiene borde o es un menú |
 | **Señalado** | Un botón marca su borde o se aclara un poco; una opción de menú se apoya en la superficie; una tarjeta pone su borde azul. Nada se mueve ni crece |
 | **Con foco** | Línea de 2 px alrededor, a 2 px de distancia, con `--clrs-focus`. Igual en todo, y sólo al usar el teclado |
-| **Activo**: donde se está | Fondo `--clrs-active` y texto azul, en la cabecera y en el menú lateral. Lleva `aria-current` |
+| **Activo**: donde se está | Fondo `--clrs-active` y texto azul, en la cabecera y en el panel izquierdo. Lleva `aria-current` |
 | **Visitado** | Como los demás |
 | **Cargando** | Las páginas llegan hechas, así que no hay. Las imágenes guardan su sitio, y nada salta al llegar |
 | **Vacío** | Se dice qué falta y qué se puede hacer: «Nada coincide con “ordnar”. Prueba con otra palabra» |
@@ -360,39 +366,43 @@ Si todavía no hay nada que descargar, en lugar del botón va una nota que lo di
 
 ### El mapa
 
-| Dirección | Apartado | Estado |
-| --- | --- | --- |
-| `/` | **Inicio.** Qué es CLRS, en una pantalla, y a partir de ahí lo que enseña | Hecho |
-| `/descargar/` | **Descargar.** CLRS SDK y CLRS Kit: bajarlos, instalarlos, comprobarlos y quitarlos | Hecho |
-| `/documentacion/` | **Documentación.** [La portada](#la-portada-de-la-documentación) que lleva a todo lo que sigue | Por hacer |
-| `/guia/` | **Guía.** El lenguaje, desde la primera línea | Por hacer |
-| `/lenguaje/` | **Referencia del lenguaje.** Instrucciones, operadores, valores y errores | Por hacer |
-| `/bibliotecas/` | **Bibliotecas.** [El catálogo](#10-el-catálogo-de-las-bibliotecas), función por función | Por hacer |
-| `/herramientas/` | **Herramientas.** El comando `clrs`, los diagramas, la complejidad, el depurador, las pruebas y los requisitos | Por hacer |
-| `/arquitectura/` | **Arquitectura.** Cómo están hechos el SDK y la extensión | Por hacer |
+| Dirección | Apartado |
+| --- | --- |
+| `/` | **Inicio.** Qué es CLRS, qué son el SDK y la extensión, y por qué elegirlo |
+| `/descargar/` | **Descargar.** Los dos botones, cómo se instala, también desde la terminal, cómo se quita, el editor que recomendamos, GitHub y la licencia |
+| `/aprendizaje/` | **Aprendizaje.** El lenguaje en lecciones cortas, los comandos del SDK y las herramientas de CLRS Kit |
+| `/documentacion/` | **Documentación.** Cómo funciona por dentro y [el catálogo de las bibliotecas](#10-el-catálogo-de-las-bibliotecas) |
 
+- **El sitio no depende de otros.** Lo que explica está escrito en él. No enlaza a los documentos de los repositorios, que pueden cambiar de sitio: sólo a
+  la portada de `clrs-sdk` y a la de `clrs-kit-esp`, en Descargar.
 - **Las direcciones** son palabras en español, en minúsculas, sin acentos y separadas por guiones. Una publicada no cambia; si tiene que cambiar, la
   antigua lleva a la nueva.
 - **No más de tres niveles:** apartado, tema y página.
 - **Dos idiomas:** primero el español y después el inglés, que irá en `/en/` con la misma estructura. El código no se traduce: CLRS se escribe en español.
 
-### Las clases de página
-
-Cada página de la documentación es de una sola clase, y lo dice su etiqueta. Mezclarlas es lo que hace que una página no sirva ni para aprender ni
-para consultar.
-
-| Clase | A qué responde | Ejemplo |
-| --- | --- | --- |
-| **Introducción** | ¿Qué es y por dónde empiezo? | Un paseo por CLRS |
-| **Guía** | ¿Cómo se hace esto? | Ordenar un arreglo |
-| **Concepto** | ¿Por qué funciona así? | Cuándo se copia un arreglo |
-| **Referencia** | ¿Qué recibe y qué devuelve exactamente? | `IndiceDe` |
-
 ### La cabecera
 
-Los enlaces van en este orden: Documentación, Bibliotecas, Descargar y GitHub. Bibliotecas está también en la portada de la documentación, pero es lo que
-más se consulta. Un apartado sale cuando tiene algo que leer, y el de la página en la que se está se marca como activo. En un móvil quedan el logo, el
-botón del menú y el tema, y los enlaces pasan al menú.
+Los cuatro apartados, en el orden del mapa, con el de la página en la que se está marcado como activo. En un móvil quedan el logo, el buscador, el tema y el
+botón del menú. El menú tiene los apartados y, debajo, el panel de aquél en el que se está.
+
+### Aprendizaje
+
+- **Va de menos a más.** Empezar, datos, estructuras de control, subprogramas, arreglos, bibliotecas y archivos, estructuras y memoria. Las bibliotecas van
+  antes que las estructuras porque éstas necesitan una.
+- **Después, lo que se usa con el lenguaje:** los comandos de CLRS SDK, uno por página y con su utilidad, y las herramientas de CLRS Kit, cada una con su
+  nombre: Diagrama de flujo, Especificador de requisitos, Panel de pruebas, Depurador y Analizador de complejidad algorítmica.
+- **Una lección explica una cosa** en una pantalla o dos: qué es, un ejemplo que se ejecuta y lo que sorprende. Los detalles de una función están en el
+  catálogo.
+- **No repite el catálogo ni la teoría del libro.** Lleva a ellos.
+
+### Documentación
+
+El panel izquierdo tiene dos partes:
+
+| Parte | Qué tiene |
+| --- | --- |
+| **Cómo funciona** | El proyecto, el SDK y la extensión por dentro: qué piezas hay y qué hace cada una |
+| **Bibliotecas** | Un filtro, la lista con todas las funciones y las cuatro bibliotecas, plegadas: biblioteca, grupo y función |
 
 ### Las páginas anchas
 
@@ -403,25 +413,15 @@ Son las que convencen o resuelven algo de una vez: inicio, descarga y la de erro
 3. **Lo que se ve va con lo que se explica:** dos columnas en una pantalla ancha y una en un móvil, con el texto delante.
 4. **Se termina con el siguiente paso**, no con un resumen.
 
-### La portada de la documentación
+### Las páginas con panel
 
-Ocupa todo el ancho, sin menú lateral. Es para quien no sabe todavía qué página busca:
-
-| Bloque | Qué lleva |
-| --- | --- |
-| **Encabezado** | «Documentación de CLRS», una frase y el buscador, sobre el velo de las páginas anchas |
-| **Accesos directos** | Hasta seis, en dos filas, cada uno con su etiqueta encima: *Introducción* · Un paseo por CLRS; *Referencia* · `clrs.lib.std`; *Novedades* · Qué cambió |
-| **Aprender** | Tarjetas con lista: primeros pasos, el lenguaje, algoritmos, programas con ventanas |
-| **Consultar** | Tarjetas con lista: el lenguaje, las cuatro bibliotecas, el comando `clrs`, CLRS Kit |
-| **Por dentro** | Tarjetas con lista: el SDK, la extensión |
-
-### Las páginas de documentación
+Son las de Aprendizaje y las de Documentación.
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│ Logo  CLRS    Documentación  Bibliotecas  Descargar      Tema│
+│ Logo  CLRS   Inicio Descargar Aprendizaje Doc.  Buscar   Tema│
 ├──────────────┬───────────────────────────────┬───────────────┤
-│ Menú lateral │ Migas                         │ En esta página│
+│ Panel        │ Migas                         │ En esta página│
 │              │ Título                        │               │
 │  Apartado    │ Una frase que dice para qué   │  Sección      │
 │   · Tema     │                               │  Sección      │
@@ -431,10 +431,11 @@ Ocupa todo el ancho, sin menú lateral. Es para quien no sabe todavía qué pág
 └──────────────┴───────────────────────────────┴───────────────┘
 ```
 
-- **Menú lateral:** sólo el del apartado en el que se está, en el orden en que se lee. Dos niveles como mucho, y el que se lee, abierto y a la vista.
+- **Panel izquierdo:** el del apartado en el que se está, en el orden en que se lee. Sus grupos están plegados, y de cada nivel sólo hay uno abierto: el
+  de la página que se lee, o el último que se abrió.
 - **Migas:** dónde se está, desde el apartado. Cada paso es un enlace, menos el último.
-- **Índice:** los títulos de la página, con el que se está leyendo marcado. En un móvil va plegado, bajo la cabecera.
-- **Paginación:** la página anterior y la siguiente, con su nombre.
+- **Índice:** los apartados de la página, con el que se está leyendo marcado. En un móvil va plegado, bajo la cabecera.
+- **Paginación:** la página anterior y la siguiente, con su nombre. En el catálogo, las de su grupo.
 - **Una página explica una cosa.** Empieza con una frase que dice para qué sirve, sigue con un ejemplo que se puede copiar y ejecutar, y deja los detalles
   para después.
 - **El buscador** está en la cabecera, y se abre también con `Ctrl` + `K`.
@@ -446,11 +447,11 @@ función. Todas las páginas de una clase tienen los mismos apartados en el mism
 
 | Nivel | Qué es | Dirección |
 | --- | --- | --- |
-| **El explorador** | Todas las funciones de las cuatro bibliotecas | `/bibliotecas/` |
-| **Una biblioteca** | `clrs.lib.std` | `/bibliotecas/std/` |
-| **Un grupo** | Arreglos | `/bibliotecas/std/arreglos/` |
-| **Una función** | `IndiceDe` | `/bibliotecas/std/indice-de/` |
-| **Un componente** | `Boton` | `/bibliotecas/gui/boton/` |
+| **El explorador** | Todas las funciones de las cuatro bibliotecas | `/documentacion/funciones/` |
+| **Una biblioteca** | `clrs.lib.std` | `/documentacion/std/` |
+| **Un grupo** | Arreglos | `/documentacion/std/arreglos/` |
+| **Una función** | `IndiceDe` | `/documentacion/std/indice-de/` |
+| **Un componente** | `Boton` | `/documentacion/gui/boton/` |
 
 La dirección de una función no lleva su grupo: puede cambiar de grupo sin que se rompa ningún enlace.
 
@@ -458,16 +459,15 @@ La dirección de una función no lleva su grupo: puede cambiar de grupo sin que 
 
 | Biblioteca | Grupos |
 | --- | --- |
-| `clrs.lib.std` | Arreglos, matemáticas, archivos, cadenas, tipos y errores |
-| `clrs.lib.gui` | Funciones generales, ventanas y diálogos, botones, escribir, elegir, menús y navegación, organizar, mostrar datos e informar |
+| `clrs.lib.std` | Arreglos, matemáticas, cadenas, tipos, archivos y errores |
+| `clrs.lib.gui` | Propiedades y eventos, contenedores, ocho de componentes, acciones, y tema y logo |
 | `clrs.lib.tst` | Afirmaciones, control, y entrada y salida |
-| `clrs.lib.mem` | Memoria manual, propiedad y préstamos, y medición. Lo que añade al lenguaje, como sus tipos y los métodos, va en la página de la biblioteca |
+| `clrs.lib.mem` | Memoria manual, propiedad y préstamos, y medición |
 
 ### El explorador
 
-- **Un filtro**, que busca en el nombre y en lo que hace, sin distinguir mayúsculas ni acentos, y dice cuántas quedan.
-- **Un selector** de biblioteca. Al entrar están todas.
-- **Una tabla:** función, biblioteca, grupo y qué hace, en una línea. Por orden alfabético.
+- **Un filtro**, que busca en el nombre, en lo que hace y en dónde está.
+- **Una tabla:** función, qué hace y dónde está, por orden alfabético.
 - Sin JavaScript se ve la tabla entera.
 
 ### La página de una biblioteca
@@ -486,81 +486,87 @@ La dirección de una función no lleva su grupo: puede cambiar de grupo sin que 
 ### La página de una función
 
 ```text
-Bibliotecas  ›  clrs.lib.std  ›  Arreglos
+Documentación  ›  clrs.lib.std  ›  Arreglos
 
-IndiceDe                                                        Función
-Obtiene el índice donde un elemento está por primera vez, o un texto
-dentro de otro. Si no está, devuelve -1.
-
-Biblioteca    clrs.lib.std
-Grupo         Arreglos
-Costo         Θ(1) en el mejor caso, Θ(n) en el peor
+Función
+IndiceDe
+Dice en qué posición está un elemento por primera vez, o un texto
+dentro de otro.
 
 ┌──────────────────────────────────────────────────────────────────┐
-│ Función IndiceDe(arreglo, valor) → Número                 Copiar │
+│ Función IndiceDe(arreglo, valor) → Número                        │
 └──────────────────────────────────────────────────────────────────┘
+Biblioteca    incluir "clrs.lib.std"
+Costo         Θ(1) en el mejor caso y Θ(n) en el peor
 
 Parámetros         arreglo   Arreglo o Cadena   Dónde se busca
                    valor     Valor              Lo que se busca
-Devuelve           Número    La posición, desde 0, o -1 si no está
+Devuelve           Número.   La posición, desde cero. Si no está, -1
 Ejemplo            Un programa completo y lo que escribe
-Comentarios        Compara como ==: dos arreglos son iguales si son el mismo
-Errores            Si lo primero no es un arreglo ni una cadena
+Comentarios        Compara como ==: dos arreglos son iguales sólo si son el mismo
+Cuándo falla       El primer argumento no es un arreglo ni una cadena
 Consulta también   UltimoIndiceDe, Contiene, IndiceSi, BuscarBinario
 ```
 
 | Apartado | Qué lleva | Cuándo |
 | --- | --- | --- |
-| **Definición** | Una frase, la ficha y la firma, que es la misma que enseña el editor | Siempre |
+| **Definición** | Una frase, la firma, que es la misma que enseña el editor, y la ficha | Siempre |
 | **Parámetros** | Nombre, clase y qué es cada uno | Si recibe alguno |
 | **Devuelve** | La clase y qué significa, con sus valores especiales | Si devuelve algo |
 | **Ejemplo** | Un programa completo, que se puede copiar y ejecutar, y debajo lo que escribe | Siempre |
 | **Comentarios** | Los casos que sorprenden | Si los hay |
-| **Errores** | Cuándo falla y qué dice | Si puede fallar |
+| **Cuándo falla** | Qué lo provoca | Si puede fallar |
 | **Consulta también** | Las parecidas y las que se usan con ella | Siempre |
 
-- **El título** es el nombre tal como se escribe, sin paréntesis. A su derecha, qué es: función, procedimiento, componente o tipo.
-- **El costo** va siempre, en el mejor y en el peor caso. Es lo que distingue a esta referencia de otras.
+- **El título** es el nombre tal como se escribe, sin paréntesis. Encima, qué es: función, procedimiento o componente.
+- **El costo** va en todas las de la biblioteca estándar, en el mejor y en el peor caso. Es lo que distingue a esta referencia de otras.
+- **Las palabras** son las de quien aprende: «dice», «da», «cambia». Los parámetros dicen si lo que reciben cambia.
 - **Desde qué versión** se dice sólo si la función llegó después de la 4.0.0.
 
 ### La página de un componente
 
 Un componente de ventanas es como una clase: lo que tiene va en su página, y no en una por cada cosa.
 
-1. **Definición:** una frase, la ficha y la firma de la función que lo crea.
-2. **Ejemplo**, con una captura en claro y otra en oscuro.
-3. **Propiedades:** nombre, qué es, qué admite y cuánto vale al crearlo. Cada una tiene su enlace, como `/bibliotecas/gui/boton/#icono`.
-4. **Eventos:** cuándo ocurren y qué recibe la función.
-5. **Acciones.**
-6. **Comentarios** y **Consulta también**.
+1. **Definición**, **parámetros** y **ejemplo**, como los de una función.
+2. **Propiedades:** nombre, qué es, qué admite y cuánto vale al crearlo.
+3. **Eventos:** cuándo ocurren y qué recibe la función.
+4. **Acciones:** las funciones de la biblioteca que se le pueden pedir, cada una con su enlace.
+5. **Comentarios** y **Consulta también**.
 
-### El menú del catálogo
-
-Encima están el selector de biblioteca y el filtro. Debajo, los grupos, plegados menos el que se lee, con sus funciones por orden alfabético. Si algún día
-se documenta más de una versión del lenguaje, su selector va aquí, el primero.
+Lo que tienen todos está en una página aparte, y cada componente lleva a ella.
 
 ### De dónde sale
 
-**Las páginas del catálogo no se escriben a mano.** Se generan al construir el sitio con lo que ya sabe CLRS SDK:
+Las páginas se generan con los archivos de [`src/content/catalog/`](../src/content/catalog/), uno por grupo. Cada función tiene ahí sus textos y su ejemplo.
+`npm run check` pregunta a CLRS SDK qué funciones hay, qué reciben y qué devuelven, ejecuta cada ejemplo y avisa de lo que no coincida. Así el sitio no
+depende de otro repositorio y, aun así, no se queda atrás.
 
-| Dato | De dónde |
+## 11. Figuras, diagramas y capturas
+
+**Se dibuja todo lo que se pueda dibujar.** Una captura sólo va donde hay que ver una ventana: la portada, los requisitos, las pruebas, el depurador y el
+informe de complejidad.
+
+| Qué | Cómo |
 | --- | --- |
-| Nombre, parámetros, qué devuelve y qué hace | El [catálogo](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/tools/editors.md#lo-que-no-está-en-lsp) que da `clrs lsp` |
-| Grupo, costo, ejemplos, comentarios y errores | Los [documentos de las bibliotecas](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/README.md) |
+| **Código y terminal** | Texto de la página. Se ve nítido, se puede copiar y lo lee un lector de pantalla |
+| **Figuras** (`Figure`) | SVG, para lo que cuesta explicar con palabras: un arreglo, una llamada, la memoria. Toman los colores del tema, y lo que se mira va en azul |
+| **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit, sin retocar el dibujo. En oscuro, como el código |
+| **Capturas** | De la versión que se describe |
 
-Así una función nueva aparece sola y ninguna explicación se queda atrás. Lo que falte o esté mal se corrige en el SDK, no en el sitio.
+Para las figuras:
 
-El SDK todavía no tiene todo lo que pide una página. Le faltan, función por función, un ejemplo con su resultado, qué es cada parámetro y de qué clase, y
-cuándo falla. Los componentes de ventanas están más cerca: ya tienen sus propiedades, sus eventos y sus acciones.
+- **Una idea por figura**, y no más de diez piezas.
+- **Su texto alternativo cuenta lo que enseña,** con los valores.
+- **Miden menos de 480 px de ancho**, para que se lean en un móvil.
 
-## 11. Imágenes y capturas
+Para las capturas:
 
-- **Capturas de verdad**, de la versión que se describe, con un programa corto que se entienda. No se retocan ni se inventan.
+- **De verdad**, con un programa corto que se entienda. No se retocan ni se inventan.
 - **En oscuro**, con un tema corriente de VS Code y sin nada personal a la vista: ni nombres, ni carpetas, ni otras extensiones.
 - **Recortadas a lo que se explica.** Se guardan más grandes de lo que se ven, y Astro crea las demás.
 - **Con borde** de 1 px y sus esquinas. Sin sombras, sin marcos de portátil y sin inclinarlas.
 - **Con un texto alternativo** que diga lo que enseñan, no «captura de pantalla», y un pie si hace falta.
-- **Nada de fotos de archivo ni dibujos de relleno.** Lo que ilustra a CLRS es su código, sus diagramas y su informe.
+- **Nada de fotos de archivo ni dibujos de relleno.** Lo que ilustra a CLRS es su código, sus figuras y sus herramientas.
 - **La imagen para compartir** una página mide 1200 × 630: el nombre, el título y el fondo oscuro.
 
 ## 12. Accesibilidad
@@ -594,10 +600,11 @@ extensión y su referencia. De ellos se toma la organización, no el aspecto.
 
 | Se toma | Cómo queda aquí |
 | --- | --- |
-| Una portada con accesos directos y tarjetas de enlaces | [La portada de la documentación](#la-portada-de-la-documentación) |
-| Cada página dice de qué clase es | [Las clases de página](#las-clases-de-página) |
+| Las portadas reúnen los temas en tarjetas con sus enlaces | Las de Aprendizaje y Documentación |
+| Aprender y consultar van por separado | Aprendizaje y Documentación |
+| Cada página dice de qué clase es | «Función», «Biblioteca» o «Componente», encima del título |
 | Espacio de nombres, clase y método | Biblioteca, grupo y función |
-| La definición primero: datos, una frase y la firma | La ficha y la firma, antes que nada |
+| La definición primero: una frase, la firma y los datos | Igual |
 | Los mismos apartados, en el mismo orden, en todas | [La página de una función](#la-página-de-una-función) |
 | Menú con filtro a un lado, índice de la página al otro | Igual |
 | «Se aplica a», con las versiones | Sólo si la función llegó después de la 4.0.0 |
@@ -620,8 +627,13 @@ en lugar de vender.
 | --- | --- |
 | Los colores, los avisos y los tamaños de los títulos | [`src/styles/theme.css`](../src/styles/theme.css) |
 | El foco, los botones, los paneles y los retoques a Starlight | [`src/styles/site.css`](../src/styles/site.css) |
+| Las letras | [`astro.config.mjs`](../astro.config.mjs) |
 | Los colores del código | [`src/syntax/CodeTheme.mjs`](../src/syntax/CodeTheme.mjs) |
 | La cabecera, el pie y las demás piezas propias | [`src/components/`](../src/components/) |
+| Las figuras y los diagramas | [`src/figures/`](../src/figures/) |
+| El orden de los paneles | [`src/data/navigation.ts`](../src/data/navigation.ts) |
+| Las lecciones y «Cómo funciona» | [`src/content/docs/`](../src/content/docs/) |
+| El catálogo | [`src/content/catalog/`](../src/content/catalog/) |
 | Los originales de la marca | [`docs/brand/`](brand/) |
 
 La extensión y los programas con ventanas comparten el logo, pero no este aspecto: la extensión sigue el tema de VS Code, y las ventanas tienen
@@ -629,12 +641,9 @@ La extensión y los programas con ventanas comparten el logo, pero no este aspec
 
 ### Lo que falta por llevar al sitio
 
-- [ ] Inter y JetBrains Mono. Hoy se ve la letra del sistema.
-- [ ] La portada y las páginas de documentación, con las etiquetas, las migas y el buscador.
-- [ ] El catálogo de las bibliotecas: [lo que falta en el SDK](#de-dónde-sale), el generador, el explorador, el menú con filtro, la ficha y la firma.
-- [ ] Los enlaces de la cabecera que faltan y, con ellos, el menú en un móvil.
-- [ ] Las insignias y los enlaces a las demás versiones en la descarga, cuando se publique la primera.
 - [ ] La imagen para compartir.
+- [ ] Una dirección propia para las descargas desde la terminal, más corta que la de GitHub, cuando se publique la primera versión.
+- [ ] La versión en inglés.
 
 ### Antes de publicar una página
 
@@ -643,5 +652,5 @@ La extensión y los programas con ventanas comparten el logo, pero no este aspec
 - [ ] Tiene un solo título de primer nivel, y los demás en orden.
 - [ ] Usa los colores y las medidas de este documento, sin valores sueltos.
 - [ ] Sus textos siguen [la voz](#la-voz), y lo que afirma es cierto hoy.
-- [ ] Sus ejemplos se ejecutan y dan lo que dicen.
+- [ ] `npm run check` termina bien: sus ejemplos dan lo que dicen y sus enlaces llevan a algún sitio.
 - [ ] Sus imágenes tienen texto alternativo y ninguna enseña datos personales.

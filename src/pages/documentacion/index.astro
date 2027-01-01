@@ -1,0 +1,22 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import CardLink from "../../components/CardLink.astro";
+import TopicList from "../../components/TopicList.astro";
+import { getLibraries } from "../../data/catalog";
+import { getArchitecture } from "../../data/navigation";
+
+const libraries = await getLibraries(), count = libraries.reduce((sum, { groups }) => sum + groups.reduce((all, { functions }) => all + functions.length, 0), 0);
+---
+
+<StarlightPage
+    frontmatter={{ title: "Documentación", description: "Cómo funcionan el SDK y la extensión de CLRS, y todas las funciones de sus cuatro bibliotecas." }}
+    headings={[{ depth: 2, slug: "funcionamiento", text: "Cómo funciona" }, { depth: 2, slug: "bibliotecas", text: "Bibliotecas" }]}
+>
+    <p>Cómo está hecho CLRS y qué hace cada función de sus bibliotecas.</p>
+    <h2 id="funcionamiento">Cómo funciona</h2>
+    <TopicList groups={await getArchitecture()} />
+    <h2 id="bibliotecas">Bibliotecas</h2>
+    <p>Vienen con el lenguaje. Son {count} funciones, y puedes <a href="/documentacion/funciones/">verlas todas juntas</a>.</p>
+    <div class="cards">{libraries.map(({ name, href, text }) => <CardLink title={name} href={href}>{text}</CardLink>)}</div>
+</StarlightPage>

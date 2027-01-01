@@ -1,0 +1,12 @@
+order: 3
+name: clrs.lib.tst
+text: Comprobar que tu código hace lo que debe.
+example: |-
+  incluir "clrs.lib.tst"
+  incluir "./orden.clrs"
+
+  ProbarConRepetidos()
+      AfirmarIgual([1, 3, 3], OrdenarPorInsercion([3, 1, 3]))
+rules:
+  - "**Las pruebas van** en un archivo `nombre.prueba.clrs`, y cada una es una función `Probar…`."
+  - "**Lo esperado va primero**, y después lo obtenido."

@@ -1,20 +1,19 @@
 ---
+import Search from "virtual:starlight/components/Search";
 import SiteTitle from "virtual:starlight/components/SiteTitle";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 
-import { SDK_REPOSITORY } from "../data/releases";
-import { isWide } from "./isWide";
+import { SECTIONS } from "../data/navigation";
 
-const LINKS = [{ href: "/descargar/", label: "Descargar" }];
 const current = Astro.url.pathname.replace(/\/?$/u, "/");
 ---
 
-<div class:list={["bar", { wide: isWide(Astro.locals.starlightRoute) }]}>
+<div class="bar">
     <SiteTitle />
-    <nav aria-label="Principal">
-        {LINKS.map(({ href, label }) => <a href={href} aria-current={href === current ? "page" : undefined}>{label}</a>)}
-        <a href={SDK_REPOSITORY}>GitHub</a>
+    <nav class="sl-hidden md:sl-flex" aria-label="Principal">
+        {SECTIONS.map(({ href, label }) => <a href={href} aria-current={(href === "/" ? current === href : current.startsWith(href)) ? "page" : undefined}>{label}</a>)}
     </nav>
+    <Search />
     <ThemeSelect />
 </div>
 
@@ -22,22 +21,18 @@ const current = Astro.url.pathname.replace(/\/?$/u, "/");
     .bar {
         display: flex;
         align-items: center;
-        gap: 0.5rem 1.5rem;
+        gap: 0.75rem;
         height: 100%;
     }
 
-    /* Empieza y termina donde el contenido. */
-    .wide {
-        max-width: 69rem;
-        margin-inline: auto;
-    }
-
-    .bar :global(starlight-theme-select select) {
-        width: 9.5rem;
+    /* El nombre se ve entero. */
+    .bar :global(.site-title) {
+        flex-shrink: 0;
+        gap: 0.75rem;
+        margin-inline-end: 1rem;
     }
 
     nav {
-        display: flex;
         gap: 0.125rem;
         margin-inline-end: auto;
     }
@@ -64,19 +59,34 @@ const current = Astro.url.pathname.replace(/\/?$/u, "/");
         color: var(--sl-color-text-accent);
     }
 
-    @media (max-width: 30rem) {
-        .bar {
-            gap: 0.5rem;
-        }
+    .bar :global(site-search) {
+        width: 13rem;
+    }
 
-        nav a {
-            padding-inline: 0.5rem;
-        }
+    .bar :global(starlight-theme-select select) {
+        width: 9.5rem;
+    }
 
+    @media (max-width: 62rem) {
         /* Sólo queda el dibujo. Su nombre se lee igual. */
         .bar :global(starlight-theme-select select) {
             width: 2.25rem;
             color: transparent;
+        }
+
+        .bar :global(site-search) {
+            width: 9rem;
+        }
+    }
+
+    @media (max-width: 50rem) {
+        .bar :global(.site-title) {
+            gap: 0.5rem;
+            margin-inline-end: auto;
+        }
+
+        .bar :global(site-search) {
+            width: auto;
         }
     }
 </style>

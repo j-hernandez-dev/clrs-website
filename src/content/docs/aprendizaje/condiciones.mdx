@@ -1,0 +1,58 @@
+---
+title: Decidir con si
+description: "si ejecuta un bloque sólo cuando se cumple una condición. sino es lo que se hace en otro caso."
+---
+
+import Beside from "../../../components/Beside.astro";
+import Diagram from "../../../components/Diagram.astro";
+
+`si` ejecuta un bloque sólo cuando se cumple una condición. `sino` es lo que se hace en otro caso.
+
+<Beside>
+
+```clrs
+nota = 7
+
+si nota >= 6
+    escribir "Aprobado"
+sino
+    escribir "Repasa"
+```
+```salida
+Aprobado
+```
+<Diagram name="decision" />
+
+</Beside>
+
+## Más de dos caminos
+
+Con `sino si` se añaden los que hagan falta. Se miran de arriba abajo y sólo se ejecuta el primero que se cumple.
+
+```clrs
+nota = 7
+
+si nota >= 9
+    escribir "Excelente"
+sino si nota >= 6
+    escribir "Aprobado"
+sino
+    escribir "Hay que repasar"
+```
+```salida
+Aprobado
+```
+
+## Condiciones combinadas
+
+```clrs
+hora = 15
+
+si hora >= 9 y hora < 18
+    escribir "Abierto"
+```
+```salida
+Abierto
+```
+
+Un intervalo se escribe con dos comparaciones unidas por `y`. `9 <= hora < 18` no es válido.

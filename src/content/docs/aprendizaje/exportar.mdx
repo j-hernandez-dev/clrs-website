@@ -1,0 +1,28 @@
+---
+title: Crear un ejecutable
+description: "clrs exportar convierte un programa en un ejecutable, que funciona en un equipo sin CLRS instalado."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+`clrs exportar` convierte un programa en un ejecutable, que funciona en un equipo sin CLRS instalado.
+
+```sesion
+$ clrs exportar programa.clrs
+✓ Se creó programa.exe (1.8 MB).
+  Funciona en Windows de 64 bits sin instalar nada.
+```
+
+<Figure name="executable" />
+
+**Para qué sirve:** entregar una tarea o compartir un programa. Quien lo recibe lo abre como cualquier otro y no ve el código.
+
+- **Es para el sistema donde lo creas:** en Windows, para Windows; en Linux, para Linux.
+- **Uno con ventanas ocupa más,** unos 17 MB.
+- **Los archivos que use,** como los de datos, se entregan con él.
+
+Con `--salida` eliges su nombre y su carpeta:
+
+```terminal
+clrs exportar programa.clrs --salida entrega/ordenar
+```
