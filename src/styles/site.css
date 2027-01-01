@@ -1,3 +1,58 @@
+/* En todo el sitio. */
+:focus-visible {
+    outline: 2px solid var(--clrs-focus);
+    outline-offset: 2px;
+}
+
+/* En la documentación. */
+.sidebar-content a {
+    border-radius: 0.375rem;
+}
+
+.sidebar-content a:hover {
+    background: var(--clrs-surface);
+}
+
+.sidebar-content a[aria-current="page"] {
+    background: var(--clrs-active);
+    color: var(--sl-color-text-accent);
+}
+
+.starlight-aside {
+    border-radius: 0 0.625rem 0.625rem 0;
+}
+
+.starlight-aside--tip {
+    --sl-color-asides-text-accent: var(--sl-color-green-high);
+    --sl-color-asides-border: var(--sl-color-green);
+
+    background-color: var(--sl-color-green-low);
+}
+
+.sl-markdown-content :not(pre) > code {
+    border-radius: 0.25rem;
+}
+
+.card,
+.sl-link-card,
+.pagination-links a {
+    border-color: var(--sl-color-hairline-light);
+    border-radius: 0.625rem;
+    box-shadow: none;
+}
+
+/* Starlight da a cada tarjeta un color distinto. */
+.card {
+    --sl-card-border: var(--clrs-note-border) !important;
+    --sl-card-bg: var(--clrs-active) !important;
+}
+
+.sl-link-card:hover,
+.pagination-links a:hover {
+    border-color: var(--sl-color-text-accent);
+    background: none;
+}
+
 /* Lo que comparten las páginas de todo el ancho: inicio, descarga y la de error. */
 :root:not([data-has-sidebar]) {
     --sl-main-pad: 0;
@@ -12,6 +67,10 @@
 .wrap :is(h1, h2, h3) {
     color: var(--sl-color-white);
     line-height: var(--sl-line-height-headings);
+}
+
+.wrap :is(h2, h3) {
+    font-weight: 600;
 }
 
 .wrap a:not(.button) {
@@ -66,7 +125,7 @@
 }
 
 .button.main:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.05);
 }
 
 .columns {

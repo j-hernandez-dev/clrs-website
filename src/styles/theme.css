@@ -1,10 +1,11 @@
-/* Los colores del logo, sobre los de Starlight. */
+/* Los valores de docs/design-system.md, sobre los de Starlight. */
 :root {
-    --clrs-gradient: linear-gradient(120deg, #1a7fd6 0%, #2f55e4 45%, #7a35e8 100%);
+    --clrs-gradient: linear-gradient(120deg, #1672c2 0%, #2f55e4 45%, #7a35e8 100%);
     --clrs-surface: #161a2e;
     --clrs-active: #1c2550;
     --clrs-note: #14224a;
     --clrs-note-border: #2b4380;
+    --clrs-focus: var(--sl-color-accent-high);
 
     --sl-color-white: #ffffff;
     --sl-color-gray-1: #e6e9f5;
@@ -18,7 +19,30 @@
     --sl-color-accent: #2f55e4;
     --sl-color-accent-high: #8ab8ff;
     --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
     --sl-color-hairline-shade: var(--sl-color-gray-5);
+
+    /* Los avisos: nota, consejo, cuidado y peligro. */
+    --sl-color-blue-low: #14224a;
+    --sl-color-blue: #4f86f7;
+    --sl-color-blue-high: #8ab8ff;
+    --sl-color-green-low: #10291d;
+    --sl-color-green: #3fa56b;
+    --sl-color-green-high: #7fd6a4;
+    --sl-color-orange-low: #2e210b;
+    --sl-color-orange: #e0a23a;
+    --sl-color-orange-high: #f0c277;
+    --sl-color-red-low: #391715;
+    --sl-color-red: #e2665c;
+    --sl-color-red-high: #f6b3ad;
+
+    /* Los títulos de la documentación. */
+    --sl-text-h1: 2.25rem;
+    --sl-text-h2: 1.75rem;
+    --sl-text-h3: 1.375rem;
+    --sl-text-h4: 1.125rem;
+    --sl-text-h5: 1rem;
+    --sl-text-code-sm: 0.875em;
 }
 
 :root[data-theme="light"] {
@@ -26,6 +50,7 @@
     --clrs-active: #eaf2ff;
     --clrs-note: #eaf2ff;
     --clrs-note-border: #bcd4fb;
+    --clrs-focus: var(--sl-color-accent);
 
     --sl-color-white: #0f1222;
     --sl-color-gray-1: #1b2036;
@@ -41,4 +66,17 @@
     --sl-color-accent-high: #1b3f96;
     --sl-color-bg-nav: var(--sl-color-black);
     --sl-color-hairline-shade: var(--sl-color-gray-6);
+
+    --sl-color-blue-low: #eaf2ff;
+    --sl-color-blue: #1f5fd6;
+    --sl-color-blue-high: #1b3f96;
+    --sl-color-green-low: #e8f6ee;
+    --sl-color-green: #1f8a52;
+    --sl-color-green-high: #13693d;
+    --sl-color-orange-low: #fdf3e0;
+    --sl-color-orange: #b06a00;
+    --sl-color-orange-high: #7a4a00;
+    --sl-color-red-low: #fdecea;
+    --sl-color-red: #b3261e;
+    --sl-color-red-high: #8f1d17;
 }
