@@ -1,5 +1,6 @@
 order: 4
 name: clrs.lib.mem
+icon: memory-chip
 text: Estructuras, punteros y el manejo de la memoria, a mano o con propiedad.
 example: |-
   incluir "clrs.lib.mem"

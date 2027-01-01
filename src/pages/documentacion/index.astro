@@ -18,5 +18,5 @@ const libraries = await getLibraries(), count = libraries.reduce((sum, { groups 
     <TopicList groups={await getArchitecture()} />
     <h2 id="bibliotecas">Bibliotecas</h2>
     <p>Vienen con el lenguaje. Son {count} funciones, y puedes <a href="/documentacion/funciones/">verlas todas juntas</a>.</p>
-    <div class="cards">{libraries.map(({ name, href, text }) => <CardLink title={name} href={href}>{text}</CardLink>)}</div>
+    <div class="cards">{libraries.map(({ name, icon, href, text }) => <CardLink title={name} href={href} topic={icon}>{text}</CardLink>)}</div>
 </StarlightPage>

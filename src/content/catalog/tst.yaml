@@ -1,5 +1,6 @@
 order: 3
 name: clrs.lib.tst
+icon: flask
 text: Comprobar que tu código hace lo que debe.
 example: |-
   incluir "clrs.lib.tst"

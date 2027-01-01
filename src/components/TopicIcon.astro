@@ -1,0 +1,50 @@
+---
+/** Los iconos del sitio. Cada archivo de `src/icons` es uno, y se llama como él. */
+const ICONS = import.meta.glob<string>("../icons/*.svg", { query: "?raw", import: "default", eager: true });
+/** La cuadrícula, el trazo y el color son los mismos en todos. */
+const ROOT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
+
+/** Su color. Los que no están aquí son azules. */
+const TONES: Record<string, "cyan" | "violet"> = {
+    array: "cyan", package: "cyan", terminal: "cyan", values: "cyan", window: "cyan",
+    books: "violet", branch: "violet", extension: "violet", flask: "violet", toolbox: "violet"
+};
+
+interface Props { name: string }
+
+const { name } = Astro.props;
+const icon = ICONS[`../icons/${name}.svg`];
+
+if (icon === undefined) { throw new Error(`No hay un icono «${name}» en src/icons.`); }
+if (!icon.startsWith(ROOT)) { throw new Error(`El icono «${name}» no empieza como los demás de src/icons.`); }
+---
+
+<span class={TONES[name]} aria-hidden="true" set:html={icon} />
+
+<style>
+    span {
+        display: inline-grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.5rem;
+        background: var(--clrs-blue-tile);
+        color: var(--clrs-blue-icon);
+    }
+
+    .cyan {
+        background: var(--clrs-cyan-tile);
+        color: var(--clrs-cyan-icon);
+    }
+
+    .violet {
+        background: var(--clrs-violet-tile);
+        color: var(--clrs-violet-icon);
+    }
+
+    span > :global(svg) {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+</style>

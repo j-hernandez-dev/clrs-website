@@ -120,8 +120,8 @@ Los originales están en [`brand/`](brand/), en SVG. De ellos sale cualquier otr
 
 ## 3. Sistema de colores
 
-Una base neutra, casi sin color, y un solo acento: el **azul**. El violeta sólo aparece en el degradado. Así, lo que tiene color es lo que se
-puede pulsar o lo que pide atención.
+Una base neutra, casi sin color, y un solo acento: el **azul**. El violeta y el cian sólo aparecen en el degradado y en
+[los iconos de los temas](#los-de-los-temas). Así, lo que tiene color es lo que se puede pulsar o lo que pide atención.
 
 ### Los de la marca
 
@@ -269,6 +269,10 @@ una inclinada a la fuerza.
 
 ## 6. Iconos de la interfaz
 
+Hay dos juegos, y cada uno tiene su sitio.
+
+### Los de los controles
+
 - **Son los de Starlight** (`<Icon name="…" />`): un solo juego, sencillo y de un color. No se mezclan con otros ni se dibujan a mano en una página.
 - **Miden** 16 px junto a un texto pequeño, 20 junto a uno normal y 24 solos.
 - **Toman el color del texto** que acompañan (`currentColor`). Ninguno lleva un color propio, salvo los de los avisos.
@@ -284,6 +288,23 @@ una inclinada a la fuerza.
 | Buscar | `magnifier` |
 | Correcto | `approve-check` |
 | Un repositorio | `github` |
+
+### Los de los temas
+
+Representan un grupo de Aprendizaje, una parte de Documentación o una biblioteca, en las tarjetas que llevan a ellos.
+
+- **Están en un banco**, [`src/icons/`](../src/icons/): un SVG por icono, que se llama en inglés por lo que dibuja. Nunca se dibujan dentro de una página.
+- **Un mismo trazo:** cuadrícula de 24 × 24, líneas de 1.5 px con los extremos redondos y sin relleno, salvo algún punto. Sin color en el archivo:
+  `currentColor`.
+- **Dibujan lo que enseña el tema:** un rombo con dos caminos para las estructuras de control, tres casillas para los arreglos.
+- **Van en un cuadro** de 36 px con las esquinas de 8, delante del título. Un lector de pantalla no los lee, porque el título ya lo dice.
+- **Tienen tres tonos, los del logo**, repartidos para que dos tarjetas seguidas no repitan:
+
+| Tono | Claro: icono y fondo | Oscuro: icono y fondo | Temas |
+| --- | --- | --- | --- |
+| **Azul** | `#1F5FD6`, `#EAF2FF` | `#8AB8FF`, `#1C2550` | Empezar, Subprogramas, Estructuras y memoria, General, `clrs.lib.std`, `clrs.lib.mem` |
+| **Cian** | `#0B7399`, `#E0F4FD` | `#5CC8FB`, `#0F2F45` | Datos, Arreglos, Comandos de CLRS SDK, CLRS SDK, `clrs.lib.gui` |
+| **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit, CLRS Kit, `clrs.lib.tst` |
 
 Los iconos de la extensión y los de los programas con ventanas son [otro](https://github.com/j-hernandez-dev/clrs-kit-esp/blob/main/docs/development/guide.md#añadir-o-usar-un-icono)
 y [otro](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/libraries/gui-appearance.md#6-iconos) banco: cada uno sigue el aspecto del sitio donde se ve.
@@ -314,7 +335,7 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 | **Pestañas** (`Tabs`) | Lo mismo para varios sistemas | Windows primero. Lo que se elige vale para todas las de la página |
 | **Tabla** | Comparar o consultar | Cabecera sobre superficie, líneas entre filas. En un móvil, cada fila es una ficha o la tabla se desplaza dentro de su caja |
 | **Insignia** (`Badge`) | El estado de una versión | Una palabra: «Estable», «Beta», «Recomendada» |
-| **Tarjeta con lista** (`TopicList`) | Llevar a las páginas de un grupo | Un título y sus enlaces, uno por línea |
+| **Tarjeta con lista** (`TopicList`) | Llevar a las páginas de un grupo | El icono del tema, un título y sus enlaces, uno por línea |
 | **Ficha** | Los datos de una función o de un componente | Nombre y dato en dos columnas, sin bordes, en letra pequeña |
 | **Firma** | Cómo se llama a una función | Un bloque de código de una línea, con los colores de la ayuda del editor |
 | **Filtro** | Encontrar algo en una lista larga | Un campo sobre la lista, que la acorta al escribir y dice cuántas quedan. No distingue mayúsculas ni acentos |
@@ -631,6 +652,7 @@ en lugar de vender.
 | Las letras | [`astro.config.mjs`](../astro.config.mjs) |
 | Los colores del código | [`src/syntax/CodeTheme.mjs`](../src/syntax/CodeTheme.mjs) |
 | La cabecera, el pie y las demás piezas propias | [`src/components/`](../src/components/) |
+| Los iconos de los temas | [`src/icons/`](../src/icons/), y sus tonos en [`TopicIcon.astro`](../src/components/TopicIcon.astro) |
 | Las figuras y los diagramas | [`src/figures/`](../src/figures/) |
 | El orden de los paneles | [`src/data/navigation.ts`](../src/data/navigation.ts) |
 | Las lecciones y «Cómo funciona» | [`src/content/docs/`](../src/content/docs/) |

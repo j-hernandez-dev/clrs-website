@@ -150,6 +150,17 @@ Inter y JetBrains Mono vienen de los paquetes [`@fontsource-variable/inter`](htt
   y ≤, en «extra». Los elige [`InstalledFonts.mjs`](../src/fonts/InstalledFonts.mjs).
 - **Se adelanta uno**, el del texto normal, de 49 KB. Lo hace [`Head.astro`](../src/components/Head.astro).
 
+## Los iconos de los temas
+
+Están en [`src/icons/`](../src/icons/), uno por archivo, y los enseña [`TopicIcon.astro`](../src/components/TopicIcon.astro). Para añadir uno:
+
+1. Dibújalo en una cuadrícula de 24 × 24 y copia la etiqueta `<svg>` de otro: tienen que empezar todos igual, o el sitio no se construye.
+2. Pon su nombre, sin extensión, en `icon`: en [`navigation.ts`](../src/data/navigation.ts) para un grupo de páginas, o en el archivo de la biblioteca, en
+   [`src/content/catalog/`](../src/content/catalog/).
+3. Si no va en azul, añádelo a los tonos de `TopicIcon.astro`.
+
+Cómo tienen que ser lo dice el [estándar](design-system.md#los-de-los-temas).
+
 ## Las ventanas de CLRS Kit
 
 La de los requisitos y el informe de complejidad son SVG, en claro y en oscuro. Salen de la ventana de verdad: [`draw-windows.mjs`](../scripts/draw-windows.mjs) la abre

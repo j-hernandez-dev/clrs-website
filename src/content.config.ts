@@ -39,7 +39,10 @@ export const collections = {
     libraries: defineCollection({
         loader: glob({ base: CATALOG, pattern: "*.yaml" }),
         schema: z.strictObject({
-            order: z.number(), name: z.string(), text: z.string(), example: z.string(), output: z.string().optional(), rules: z.array(z.string())
+            order: z.number(), name: z.string(),
+            /** Uno de los de `src/icons`. */
+            icon: z.string(),
+            text: z.string(), example: z.string(), output: z.string().optional(), rules: z.array(z.string())
         })
     }),
     groups: defineCollection({

@@ -1,5 +1,6 @@
 order: 1
 name: clrs.lib.std
+icon: braces
 text: "Lo que casi todo programa necesita: arreglos, matemáticas, cadenas, tipos, archivos y errores."
 example: |-
   incluir "clrs.lib.std"

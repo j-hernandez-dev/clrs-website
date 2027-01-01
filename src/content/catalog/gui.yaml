@@ -1,5 +1,6 @@
 order: 2
 name: clrs.lib.gui
+icon: window
 text: "Programas con ventanas: 48 componentes, sus eventos y sus diálogos."
 example: |-
   incluir "clrs.lib.gui"

@@ -7,6 +7,14 @@
     --clrs-note-border: #2b4380;
     --clrs-focus: var(--sl-color-accent-high);
 
+    /* Los iconos de los temas, y su fondo. */
+    --clrs-blue-icon: #8ab8ff;
+    --clrs-blue-tile: #1c2550;
+    --clrs-cyan-icon: #5cc8fb;
+    --clrs-cyan-tile: #0f2f45;
+    --clrs-violet-icon: #c4a1ff;
+    --clrs-violet-tile: #2b1f55;
+
     --sl-color-white: #ffffff;
     --sl-color-gray-1: #e6e9f5;
     --sl-color-gray-2: #d0d5e8;
@@ -51,6 +59,13 @@
     --clrs-note: #eaf2ff;
     --clrs-note-border: #bcd4fb;
     --clrs-focus: var(--sl-color-accent);
+
+    --clrs-blue-icon: #1f5fd6;
+    --clrs-blue-tile: #eaf2ff;
+    --clrs-cyan-icon: #0b7399;
+    --clrs-cyan-tile: #e0f4fd;
+    --clrs-violet-icon: #6a2fd0;
+    --clrs-violet-tile: #f1eaff;
 
     --sl-color-white: #0f1222;
     --sl-color-gray-1: #1b2036;

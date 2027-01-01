@@ -7,6 +7,9 @@ type SidebarEntry = StarlightRouteData["sidebar"][number];
 export type SidebarGroup = Extract<SidebarEntry, { type: "group" }>;
 export type SidebarLink = Extract<SidebarEntry, { type: "link" }>;
 
+/** Un grupo de páginas, con el icono que lo representa: uno de `src/icons`. */
+export type TopicGroup = SidebarGroup & { icon: string };
+
 /** Los apartados del sitio, en el orden de la cabecera. */
 export const SECTIONS = [
     { href: "/", label: "Inicio" },
@@ -17,22 +20,22 @@ export const SECTIONS = [
 
 /** Las lecciones, en el orden en que se leen. */
 const LESSONS = [
-    { label: "Empezar", pages: ["que-es", "primer-programa", "forma"] },
-    { label: "Datos", pages: ["variables", "tipos", "operaciones", "entrada-salida"] },
-    { label: "Estructuras de control", pages: ["condiciones", "mientras", "para"] },
-    { label: "Subprogramas", pages: ["funciones", "procedimientos", "alcance", "recursion"] },
-    { label: "Arreglos", pages: ["arreglos", "recorrer", "matrices"] },
-    { label: "Bibliotecas y archivos", pages: ["bibliotecas", "archivos", "errores"] },
-    { label: "Estructuras y memoria", pages: ["estructuras", "metodos", "memoria"] },
-    { label: "Comandos de CLRS SDK", pages: ["comando", "ejecutar", "probar", "exportar", "compilar", "ver-bytecode", "servidores"] },
-    { label: "Herramientas de CLRS Kit", pages: ["diagrama-de-flujo", "requisitos", "panel-de-pruebas", "depurador", "complejidad"] }
+    { label: "Empezar", icon: "flag", pages: ["que-es", "primer-programa", "forma"] },
+    { label: "Datos", icon: "values", pages: ["variables", "tipos", "operaciones", "entrada-salida"] },
+    { label: "Estructuras de control", icon: "branch", pages: ["condiciones", "mientras", "para"] },
+    { label: "Subprogramas", icon: "function", pages: ["funciones", "procedimientos", "alcance", "recursion"] },
+    { label: "Arreglos", icon: "array", pages: ["arreglos", "recorrer", "matrices"] },
+    { label: "Bibliotecas y archivos", icon: "books", pages: ["bibliotecas", "archivos", "errores"] },
+    { label: "Estructuras y memoria", icon: "records", pages: ["estructuras", "metodos", "memoria"] },
+    { label: "Comandos de CLRS SDK", icon: "terminal", pages: ["comando", "ejecutar", "probar", "exportar", "compilar", "ver-bytecode", "servidores"] },
+    { label: "Herramientas de CLRS Kit", icon: "toolbox", pages: ["diagrama-de-flujo", "requisitos", "panel-de-pruebas", "depurador", "complejidad"] }
 ];
 
 /** Cómo está hecho CLRS. */
 const ARCHITECTURE = [
-    { label: "General", pages: ["proyecto", "camino"] },
-    { label: "CLRS SDK", pages: ["sdk", "compilador", "bytecode", "maquina", "ventanas", "editores"] },
-    { label: "CLRS Kit", pages: ["kit", "kit-sdk", "kit-diagramas", "kit-complejidad"] }
+    { label: "General", icon: "layers", pages: ["proyecto", "camino"] },
+    { label: "CLRS SDK", icon: "package", pages: ["sdk", "compilador", "bytecode", "maquina", "ventanas", "editores"] },
+    { label: "CLRS Kit", icon: "extension", pages: ["kit", "kit-sdk", "kit-diagramas", "kit-complejidad"] }
 ];
 
 const link = (label: string, href: string, attrs: SidebarLink["attrs"] = {}): SidebarLink => ({ type: "link", label, href, isCurrent: false, badge: undefined, attrs });
@@ -42,13 +45,13 @@ const group = (label: string, entries: SidebarEntry[]): SidebarGroup => ({ type:
 async function written(section: string, groups: typeof LESSONS) {
     const inSection = (id: string) => id.startsWith(`${section}/`) && id.split("/").length === 2;
     const titles = new Map((await getCollection("docs", ({ id }) => inSection(id))).map(({ id, data }) => [id.slice(section.length + 1), data.title]));
-    const entries = groups.map(({ label, pages }) => group(label, pages.map(page => {
+    const entries = groups.map(({ label, icon, pages }): TopicGroup => ({ icon, ...group(label, pages.map(page => {
         const title = titles.get(page);
 
         if (title === undefined) { throw new Error(`Falta la página ${section}/${page}.`); }
         titles.delete(page);
         return link(title, `/${section}/${page}/`);
-    })));
+    })) }));
 
     if (titles.size > 0) { throw new Error(`No están en ningún grupo de ${section}: ${[...titles.keys()].join(", ")}.`); }
     return entries;

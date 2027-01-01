@@ -1,13 +1,22 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
 
-/** Una tarjeta que lleva a otro sitio. Toda ella se puede pulsar. */
-interface Props { title: string; href: string; icon?: "right-arrow" | "github" }
+import TopicIcon from "./TopicIcon.astro";
 
-const { title, href, icon = "right-arrow" } = Astro.props;
+/** Una tarjeta que lleva a otro sitio. Toda ella se puede pulsar. */
+interface Props {
+    title: string;
+    href: string;
+    /** El icono del final, que dice adónde lleva. */
+    icon?: "right-arrow" | "github";
+    /** El que representa el tema, delante del título. */
+    topic?: string;
+}
+
+const { title, href, icon = "right-arrow", topic } = Astro.props;
 ---
 
-<a class="card-link" href={href}><strong>{title}<Icon name={icon} size="1.25rem" /></strong><span><slot /></span></a>
+<a class="card-link" href={href}><strong>{topic && <TopicIcon name={topic} />}{title}<Icon name={icon} size="1.25rem" class="arrow" /></strong><span class="text"><slot /></span></a>
 
 <style>
     a {
@@ -28,18 +37,19 @@ const { title, href, icon = "right-arrow" } = Astro.props;
     strong {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
+        gap: 0.75rem;
         color: var(--sl-color-white);
         font-size: var(--sl-text-base);
         font-weight: 600;
     }
 
-    svg {
+    .arrow {
+        flex-shrink: 0;
+        margin-inline-start: auto;
         color: var(--sl-color-text-accent);
     }
 
-    span {
+    .text {
         color: var(--sl-color-gray-3);
         font-size: var(--sl-text-sm);
     }

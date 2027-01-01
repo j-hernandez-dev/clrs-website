@@ -40,7 +40,8 @@ Está hecho con [Astro](https://astro.build) y [Starlight](https://starlight.ast
 | `src/content/docs` | Las lecciones y «Cómo funciona» |
 | `src/content/catalog` | Las funciones de las bibliotecas |
 | `src/components` | La cabecera, el panel, las piezas del texto y lo que cambia de Starlight |
-| `src/figures` | Las figuras y los diagramas de las lecciones |
+| `src/figures` | Las figuras, los diagramas y las ventanas de las lecciones |
+| `src/icons` | El banco de iconos de los temas |
 | `src/data` | El orden de las páginas, el catálogo y la versión del SDK que se descarga |
 | `src/styles`, `src/syntax` | Los colores del sitio y los del código CLRS |
 | `src/fonts` | Cómo se eligen los archivos de las letras |
