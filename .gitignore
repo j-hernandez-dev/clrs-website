@@ -1,0 +1,26 @@
+# Dependencias y lo que se genera
+/node_modules/
+/dist/
+/.astro/
+
+# Bocetos de las páginas
+/maquetas/
+
+# Variables locales, credenciales y certificados
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Registros y archivos temporales
+*.log
+*.tmp
+*.bak
+*~
+
+# Metadatos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
