@@ -1,0 +1,47 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+
+import { EXTENSION_REPOSITORY, SDK_REPOSITORY } from "../data/releases";
+import { isWide } from "./isWide";
+
+const LINKS = [
+    { href: "/descargar/", label: "Descargar" },
+    { href: SDK_REPOSITORY, label: "Código del SDK" },
+    { href: EXTENSION_REPOSITORY, label: "Código de la extensión" },
+    { href: `${EXTENSION_REPOSITORY}/issues`, label: "Avisar de un problema" }
+];
+---
+
+{isWide(Astro.locals.starlightRoute) ? (
+    <footer>
+        <div class="wrap">
+            <p>CLRS es gratuito y de código abierto, con licencia MIT.</p>
+            <nav aria-label="Pie de página">{LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>
+        </div>
+    </footer>
+) : <Default />}
+
+<style>
+    footer {
+        padding-block: 2rem 2.5rem;
+        border-top: 1px solid var(--sl-color-hairline-light);
+        font-size: var(--sl-text-sm);
+    }
+
+    .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem 2rem;
+    }
+
+    p {
+        color: var(--sl-color-gray-3);
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+    }
+</style>

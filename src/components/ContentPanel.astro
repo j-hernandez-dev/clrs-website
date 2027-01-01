@@ -1,0 +1,7 @@
+---
+import Default from "@astrojs/starlight/components/ContentPanel.astro";
+
+import { isWide } from "./isWide";
+---
+
+{isWide(Astro.locals.starlightRoute) ? <slot /> : <Default><slot /></Default>}

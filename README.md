@@ -12,7 +12,7 @@
 El sitio de **CLRS**, un lenguaje en español para aprender algoritmos inspirado en el pseudocódigo de *Introducción a los algoritmos*, de
 Cormen, Leiserson, Rivest y Stein. Estará en `clrs-lang.org`.
 
-Está empezando: todavía no hay nada publicado.
+Está empezando: ya tiene las páginas de inicio y de descarga, y todavía no está publicado.
 
 ## Qué tendrá
 
@@ -22,6 +22,22 @@ Está empezando: todavía no hay nada publicado.
 | Guía del lenguaje | Cómo se escribe un programa en CLRS, desde la primera línea |
 | Bibliotecas | Cada función de `clrs.lib.std`, `clrs.lib.gui`, `clrs.lib.tst` y `clrs.lib.mem` |
 | Arquitectura | Cómo están hechos el compilador, la máquina virtual y la extensión |
+
+## Cómo está hecho
+
+Con [Astro](https://astro.build) y [Starlight](https://starlight.astro.build). Necesita Node.js 24 o posterior.
+
+| Orden | Qué hace |
+| --- | --- |
+| `npm install` | Descarga lo que necesita |
+| `npm run dev` | Abre el sitio en `http://localhost:4321` y lo actualiza al guardar |
+| `npm run build` | Lo construye en `dist/` |
+| `npm run preview` | Enseña lo construido |
+
+Los datos de la versión que se descarga están en [`src/data/releases.json`](src/data/releases.json). Sin fecha, la página dice que todavía
+no está publicada. CLRS se colorea con la gramática de la extensión, copiada en [`src/syntax`](src/syntax/).
+
+Más adelante tendrá un servidor en Go, con PostgreSQL, que contará las visitas, los clics y las descargas.
 
 ## Los tres repositorios
 

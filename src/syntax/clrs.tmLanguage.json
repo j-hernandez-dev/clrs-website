@@ -1,0 +1,374 @@
+{
+  "name": "CLRS Español",
+  "scopeName": "source.clrs-es",
+  "patterns": [
+    {
+      "include": "#signature"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#fields"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#booleans"
+    },
+    {
+      "include": "#null"
+    },
+    {
+      "include": "#stdlib"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "signature": {
+      "comment": "La firma que enseña el editor: «Función Nombre(a, b) → Número». Puede ocupar varias líneas. Ningún programa se puede escribir así.",
+      "patterns": [
+        {
+          "begin": "^(Función|Procedimiento|Método)\\s+(?:([A-Za-z_][A-Za-z0-9_]*)(\\.))?([A-Za-z_][A-Za-z0-9_]*)(?=\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.function.clrs"
+            },
+            "2": {
+              "name": "entity.name.type.struct.clrs"
+            },
+            "3": {
+              "name": "punctuation.accessor.clrs"
+            },
+            "4": {
+              "name": "entity.name.function.clrs"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "begin": "\\(",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.parens.begin.clrs"
+                }
+              },
+              "end": "\\)|^(?!\\s+[A-Za-z_][A-Za-z0-9_]*(?:\\[\\])*,?$|\\))",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.parens.end.clrs"
+                }
+              },
+              "patterns": [
+                {
+                  "name": "variable.parameter.clrs",
+                  "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            },
+            {
+              "include": "#returned"
+            }
+          ]
+        },
+        {
+          "include": "#returned"
+        }
+      ]
+    },
+    "returned": {
+      "patterns": [
+        {
+          "begin": "→",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.operator.arrow.clrs"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "name": "support.type.clrs",
+              "match": "(?<=→ |, | o )(Número|Cadena|Lógico|Arreglo|Función|Puntero|Valor)(?=,| o |$)"
+            },
+            {
+              "name": "constant.language.null.clrs",
+              "match": "(?<=→ |, | o )NULO(?=$)"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.clrs",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.clrs",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.clrs"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.clrs"
+            }
+          }
+        },
+        {
+          "name": "invalid.illegal.comment-end.clrs",
+          "match": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.clrs",
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.clrs"
+            }
+          },
+          "end": "\"|$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.clrs"
+            }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.clrs",
+              "match": "(?<!\\\\)\\\\[nt\"rb]"
+            },
+            {
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "fields": {
+      "patterns": [
+        {
+          "match": "^\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)\\s*([A-Za-z_][A-Za-z0-9_]*)?",
+          "captures": {
+            "1": {
+              "name": "variable.other.property.clrs"
+            },
+            "2": {
+              "name": "punctuation.separator.type.clrs"
+            },
+            "3": {
+              "name": "support.type.clrs"
+            }
+          }
+        },
+        {
+          "name": "variable.language.clrs",
+          "match": "\\beste\\b(?=\\s*\\.)"
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.clrs"
+            },
+            "2": {
+              "name": "entity.name.function.member.clrs"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.clrs"
+            },
+            "2": {
+              "name": "variable.other.property.clrs"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.clrs",
+          "match": "\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.clrs",
+          "match": "\\b(VERDAD|FALSO)\\b"
+        }
+      ]
+    },
+    "null": {
+      "patterns": [
+        {
+          "name": "constant.language.null.clrs",
+          "match": "\\bNULO\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.elseif.clrs",
+          "match": "\\bsino\\s+si\\b"
+        },
+        {
+          "name": "keyword.control.conditional.clrs",
+          "match": "\\b(si|sino)\\b"
+        },
+        {
+          "name": "keyword.control.loop.clrs",
+          "match": "\\b(para|mientras)\\b"
+        },
+        {
+          "name": "keyword.control.loop.direction.clrs",
+          "match": "\\b(hasta|bajahasta|paso)\\b"
+        },
+        {
+          "name": "keyword.control.io.clrs",
+          "match": "\\b(escribir|leer|retornar)\\b"
+        },
+        {
+          "name": "keyword.control.import.clrs",
+          "match": "\\bincluir\\b"
+        },
+        {
+          "name": "keyword.operator.logical.clrs",
+          "match": "\\b(y|o|no)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.clrs",
+          "match": "(?<![<>=!])=(?!=)"
+        },
+        {
+          "name": "keyword.operator.comparison.clrs",
+          "match": "(==|<=|>=|!=|<|>)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.clrs",
+          "match": "(\\+|-|\\*|/|\\^|%)"
+        }
+      ]
+    },
+    "stdlib": {
+      "patterns": [
+        {
+          "name": "support.function.clrs",
+          "match": "\\b(Ventana|VentanaAplicacion|Etiqueta|CampoEntrada|CampoContrasena|AreaTexto|Boton|Casilla|BotonAlternable|Enlace|CampoNumerico|Deslizador|BarraProgreso|IndicadorCarga|ListaDesplegable|SelectorFecha|Imagen|Caja|Cuadricula|ContenedorDesplazable|CuadroLista|Tabla|DialogoAlerta|DialogoArchivo|BotonRadio|Interruptor|Grupo|Expandible|Separador|Encabezado|AyudaEmergente|Insignia|SelectorHora|CuadroCombinado|Pestanas|Acordeon|Dialogo|Menu|BarraMenu|MenuContextual|MigasPan|BarraHerramientas|BarraDesplazamiento|ListaJerarquica|Establecer|Obtener|Conectar|Mostrar|Ocultar|Enfocar|Contener|Quitar|Anexar|Preponer|Colocar|AgregarSeccion|Cerrar|Maximizar|Minimizar|PantallaCompleta|Restaurar|PulsarProgreso|Iniciar|Parar|MarcarDia|DesmarcarDia|LimpiarMarcas|LimpiarImagen|AnexarFila|QuitarFila|LimpiarFilas|MostrarAlerta|ElegirAlerta|ElegirArchivo|ElegirArchivos|GuardarArchivo|ElegirCarpeta|ElegirCarpetas|EstablecerTema|ObtenerTema|EstablecerIconoAplicacion|ObtenerIconoAplicacion|SelectorColor|BotonMenu|BarraEstado|Medidor)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.clrs",
+          "match": "\\b(Agregar|Eliminar|Insertar|IndiceDe|Contiene|Ordenar|Invertir|Copiar|Unir|UltimoIndiceDe|Ultimo|ExtraerUltimo|Rellenar|BuscarBinario|Mapear|Filtrar|Reducir|Alguno|Todos|IndiceSi|LanzarError|Asegurar|Intentar|ObtenerError|TerminarPrograma|EscribirError|LeerArchivo|ExisteArchivo|PesoArchivo|CrearArchivo|AnexarTexto|EliminarArchivo|SobrescribirArchivo|UltimaModificacion|MoverArchivo|CopiarArchivo|LeerBytes|EscribirBytes|Absoluto|Minimo|Maximo|Redondear|Piso|Techo|Truncar|RaizCuadrada|RaizCubica|Exponencial|LogaritmoN|Logaritmo10|Logaritmo2|Seno|Coseno|Tangente|Arcoseno|Arcocoseno|Arcotangente|Arcotangente2|SenoHiperbolico|CosenoHiperbolico|TangenteHiperbolica|ArcosenoHiperbolico|ArcocosenoHiperbolico|ArcotangenteHiperbolica|ARadianes|AGrados|PI|E|Aleatorio|Longitud|CaracterEn|Subcadena|AMayusculas|AMinusculas|Recortar|RecortarInicio|RecortarFin|Reemplazar|ReemplazarPrimero|Dividir|Lineas|Comparar|Repetir|RellenarInicio|RellenarFin|Formatear|EsCadenaNumerica|EsVacia|EmpiezaCon|TerminaCon|TipoDe|EsNumero|EsCadena|EsLogico|EsArreglo|EsEntero|EsFinito|ACadena|ANumero|ALogico|CodigoDeCaracter|CaracterDeCodigo|ACadenaEnBase|LeerEnteroEnBase|CodificarUTF8|DecodificarUTF8)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.clrs",
+          "match": "\\b(AfirmarIgual|AfirmarDistinto|AfirmarVerdadero|AfirmarFalso|AfirmarAproximado|AfirmarContiene|AfirmarError|FallarPrueba|OmitirPrueba|PrepararEntrada|ObtenerSalida)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.clrs",
+          "match": "\\b(Reservar|ReservarEnCero|ReservarAlineado|Redimensionar|Liberar|Direccion|Tamano|Alineacion|Desplazamiento|CopiarMemoria|MoverMemoria|RellenarMemoria|CompararMemoria|BuscarEnMemoria|ReservarConPropiedad|Transferir|Clonar|Prestar|PrestarMutable|FinalizarPrestamo|ReservarCompartido|Compartir|ContarReferencias|ReferenciaDebil|EstaVigente|MemoriaEnUso|PicoMemoria)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.type.clrs",
+          "match": "\\b(Entero8|Entero16|Entero32|Natural8|Natural16|Natural32|Real32|Real64|Logico|Caracter|Puntero)\\b(?=\\s*[,)])"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.main.clrs",
+          "match": "\\bPrincipal\\b(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.function.clrs",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.assignment.clrs",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*=(?!=))"
+        },
+        {
+          "name": "variable.other.array.clrs",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\[)"
+        },
+        {
+          "name": "variable.other.clrs",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.parens.begin.clrs",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.clrs",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.section.brackets.begin.clrs",
+          "match": "\\["
+        },
+        {
+          "name": "punctuation.section.brackets.end.clrs",
+          "match": "\\]"
+        },
+        {
+          "name": "punctuation.separator.comma.clrs",
+          "match": ","
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,329 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import { MARKETPLACE, sdk, SDK_REPOSITORY } from "../data/releases";
+
+const { windows, linux, version, isPublished } = sdk;
+const DOWNLOADS = [
+    { system: "windows", label: "Para Windows", needs: "10 u 11, 64 bits", file: windows },
+    { system: "linux", label: "Para Linux", needs: "64 bits (x86-64)", file: linux }
+];
+---
+
+<StarlightPage
+    frontmatter={{
+        title: "Descargar", template: "splash",
+        description: "CLRS SDK para Windows y Linux, y la extensión para Visual Studio Code: cómo se instalan, cómo se comprueban y cómo se quitan."
+    }}
+>
+    <div class="hero">
+        <div class="wrap">
+            <h1 id="_top">Descargar CLRS</h1>
+            <p class="intro">
+                Son dos piezas. <strong>CLRS SDK</strong> lee y ejecuta tus programas, y se puede usar por sí mismo desde la terminal. <strong>CLRS Kit</strong>, la
+                extensión para Visual Studio Code, añade los diagramas, la complejidad, el depurador y las pruebas, y necesita el SDK.
+            </p>
+            <ol class="pieces">
+                <li>
+                    <h2>1. CLRS SDK</h2>
+                    <p>El compilador, la máquina virtual y las cuatro bibliotecas. No necesita nada más.</p>
+                    {isPublished ? (
+                        <div class="downloads">
+                            {DOWNLOADS.map(({ system, label, needs, file }, index) => (
+                                <a class:list={["button", { main: index === 0 }]} data-system={system} href={file.link}>
+                                    <span>{label}<small>{needs} · {file.size}</small></span>
+                                </a>
+                            ))}
+                        </div>
+                        <p class="small">
+                            Versión {version}, del {sdk.date}. <a href="#comprobar">Comprobar la descarga</a> ·{" "}
+                            <a href={`${SDK_REPOSITORY}/releases`}>Otras versiones</a>
+                        </p>
+                    ) : (
+                        <p class="note">
+                            La primera versión, {version}, todavía no está publicada. La descarga para Windows y Linux estará aquí. Mientras tanto, puedes
+                            seguirla <a href={SDK_REPOSITORY}>en GitHub</a>.
+                        </p>
+                    )}
+                </li>
+                <li>
+                    <h2>2. CLRS Kit</h2>
+                    <p>La extensión para Visual Studio Code. Encuentra el SDK sola al terminar de instalarlo.</p>
+                    {isPublished ? (
+                        <div class="downloads"><a class="button" href={MARKETPLACE}>Abrir en el Marketplace</a></div>
+                        <p class="small">También la encuentras dentro de VS Code: en Extensiones, busca «CLRS Kit Español».</p>
+                    ) : (
+                        <p class="note">La versión que usa el SDK, la 4.0, saldrá después que él.</p>
+                    )}
+                </li>
+            </ol>
+            <p class="small">Son gratuitos, con licencia MIT. No hay versión para macOS.</p>
+        </div>
+    </div>
+
+    <section class="section" id="instalar">
+        <div class="wrap">
+            <h2>Instalar el SDK</h2>
+            <p class="lead">Se instala sólo para tu usuario y no pide permisos de administrador. Una versión nueva sustituye a la anterior.</p>
+            <div class="columns">
+                <div class="panel">
+                    <h3>En Windows</h3>
+                    <ol>
+                        <li>Abre el archivo descargado, <code>{windows.name}</code>.</li>
+                        <li>
+                            El instalador todavía no lleva firma digital, así que puede aparecer «Windows protegió su PC». Si la{" "}
+                            <a href="#comprobar">suma del archivo</a> es la de esta página, pulsa <strong>Más información</strong> y
+                            después <strong>Ejecutar de todas formas</strong>.
+                        </li>
+                        <li>Lee lo que va a cambiar y pulsa <strong>Instalar</strong>.</li>
+                        <li>Abre una terminal nueva y comprueba que responde:</li>
+                    </ol>
+                    <Code code="clrs --version" lang="powershell" frame="none" />
+                </div>
+                <div class="panel">
+                    <h3>En Linux</h3>
+                    <ol>
+                        <li>Abre una terminal en la carpeta de la descarga y ejecuta:</li>
+                    </ol>
+                    <Code code={`tar xf ${linux.name}\nsh ${linux.folder}/instalar.sh`} lang="sh" frame="none" />
+                    <ol start="2">
+                        <li>El instalador dice si la orden ya se puede usar, o qué falta. Compruébalo con:</li>
+                    </ol>
+                    <Code code="clrs --version" lang="sh" frame="none" />
+                    <p>Necesita la biblioteca de C 2.35 o posterior: Ubuntu 22.04, Debian 12, Fedora 36 y los que vinieron después.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="usar">
+        <div class="wrap">
+            <h2>Ejecutar el primer programa</h2>
+            <div class="columns first">
+                <div class="panel">
+                    <h3>En Visual Studio Code</h3>
+                    <ol>
+                        <li>Instala la extensión <strong>CLRS Kit Español</strong>.</li>
+                        <li>Abre la paleta de comandos y ejecuta <strong>Crear programa CLRS</strong>.</li>
+                        <li>Pulsa <strong>Ejecutar</strong>, arriba a la derecha.</li>
+                    </ol>
+                    <p>Si ya tenías VS Code abierto al instalar el SDK, no hace falta reiniciarlo.</p>
+                </div>
+                <div class="panel">
+                    <h3>En la terminal</h3>
+                    <p>Guarda el programa en un archivo que termine en <code>.clrs</code> y ejecútalo:</p>
+                    <Code code="clrs programa.clrs" lang="sh" frame="none" />
+                    <p>Para crear un ejecutable, que funciona en un equipo sin nada instalado:</p>
+                    <Code code="clrs exportar programa.clrs" lang="sh" frame="none" />
+                    <p><code>clrs --ayuda</code> explica las demás órdenes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="comprobar">
+        <div class="wrap">
+            <h2>Comprobar la descarga</h2>
+            <p class="lead">
+                Si la suma SHA-256 de tu archivo es la misma, llegó entero y es el que se publicó. Da igual que salga en mayúsculas. Los paquetes los crea
+                GitHub a partir del código, y ahí se instalan y se prueban antes de publicarse.
+            </p>
+            {isPublished ? (
+                <div class="table">
+                    <table>
+                        <thead><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr></thead>
+                        <tbody>
+                            {[windows, linux].map(({ name, link, size, sum }) => (
+                                <tr><td><a href={link}>{name}</a></td><td>{size}</td><td><code>{sum}</code></td></tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : <p class="note">Las sumas estarán aquí cuando se publique la primera versión.</p>}
+            <div class="columns sums">
+                <div class="panel">
+                    <h3>En Windows, con PowerShell</h3>
+                    <Code code={`Get-FileHash ${windows.name}`} lang="powershell" frame="none" />
+                </div>
+                <div class="panel">
+                    <h3>En Linux</h3>
+                    <Code code={`sha256sum ${linux.name}`} lang="sh" frame="none" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="quitar">
+        <div class="wrap">
+            <h2>Qué cambia en tu equipo, y cómo quitarlo</h2>
+            <p class="lead">Sólo esto, y se deshace al quitarlo. Tus programas y los ejecutables que hayas exportado no se tocan.</p>
+            <div class="columns">
+                <div class="panel">
+                    <h3>En Windows</h3>
+                    <ul>
+                        <li>Los programas van a <code>%LOCALAPPDATA%\Programs\CLRS SDK</code>.</li>
+                        <li>La orden <code>clrs</code> se añade a tu <code>PATH</code>. Se puede desmarcar.</li>
+                        <li>Aparece en las aplicaciones instaladas.</li>
+                    </ul>
+                    <p>Para quitarlo: Configuración → Aplicaciones → Aplicaciones instaladas → <strong>CLRS SDK</strong> → Desinstalar.</p>
+                </div>
+                <div class="panel">
+                    <h3>En Linux</h3>
+                    <ul>
+                        <li>Los programas van a <code>~/.local/share/clrs-sdk</code>.</li>
+                        <li>La orden <code>clrs</code> es un enlace en <code>~/.local/bin</code>.</li>
+                        <li>No se toca ningún archivo de configuración.</li>
+                    </ul>
+                    <p>Para quitarlo:</p>
+                    <Code code="sh ~/.local/share/clrs-sdk/desinstalar.sh" lang="sh" frame="none" />
+                </div>
+            </div>
+        </div>
+    </section>
+</StarlightPage>
+
+<script>
+    // La descarga del sistema de quien visita la página va primero.
+    const linux = document.querySelector<HTMLElement>('[data-system="linux"]');
+
+    if (linux !== null && /linux/iu.test(navigator.userAgent) && !/android/iu.test(navigator.userAgent)) {
+        linux.parentElement?.prepend(linux);
+        linux.classList.add("main");
+        document.querySelector('[data-system="windows"]')?.classList.remove("main");
+    }
+</script>
+
+<style>
+    .hero {
+        padding-block: clamp(2.5rem, 6vw, 4rem) 4rem;
+        background: linear-gradient(to bottom, var(--clrs-active), transparent 28rem);
+    }
+
+    h1 {
+        font-size: clamp(2.125rem, 4.6vw, 3rem);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .intro {
+        max-width: 46rem;
+        margin-block: 1rem 2.25rem;
+        font-size: var(--sl-text-lg);
+        text-wrap: pretty;
+    }
+
+    .pieces {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: 1.5rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pieces li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+        padding: 1.75rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.875rem;
+        background: var(--sl-color-bg);
+    }
+
+    .pieces h2 {
+        font-size: var(--sl-text-2xl);
+    }
+
+    .downloads {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .downloads small {
+        display: block;
+        font-size: var(--sl-text-xs);
+        font-weight: 500;
+    }
+
+    .small {
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-sm);
+    }
+
+    .hero .wrap > .small {
+        margin-top: 1.25rem;
+    }
+
+    .first {
+        margin-top: 1.5rem;
+    }
+
+    .sums {
+        margin-top: 1.5rem;
+    }
+
+    .table {
+        overflow-x: auto;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.875rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--sl-text-sm);
+    }
+
+    th,
+    td {
+        padding: 0.75rem 1.25rem;
+        border-top: 1px solid var(--sl-color-hairline-light);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    tr:first-child > * {
+        border-top: 0;
+    }
+
+    tbody tr:first-child > * {
+        border-top: 1px solid var(--sl-color-hairline-light);
+    }
+
+    th {
+        background: var(--clrs-surface);
+        color: var(--sl-color-gray-3);
+        font-weight: 500;
+    }
+
+    td code {
+        padding: 0;
+        background: none;
+        font-size: var(--sl-text-xs);
+    }
+
+    /* En una pantalla estrecha, cada archivo ocupa todo el ancho. */
+    @media (max-width: 45rem) {
+        thead {
+            display: none;
+        }
+
+        tbody tr {
+            display: block;
+            padding: 0.75rem 1.25rem;
+        }
+
+        tbody tr + tr {
+            border-top: 1px solid var(--sl-color-hairline-light);
+        }
+
+        tbody tr > td,
+        tbody tr:first-child > td {
+            display: block;
+            padding: 0.125rem 0;
+            border: 0;
+        }
+    }
+</style>

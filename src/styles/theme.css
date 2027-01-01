@@ -1,0 +1,44 @@
+/* Los colores del logo, sobre los de Starlight. */
+:root {
+    --clrs-gradient: linear-gradient(120deg, #1a7fd6 0%, #2f55e4 45%, #7a35e8 100%);
+    --clrs-surface: #161a2e;
+    --clrs-active: #1c2550;
+    --clrs-note: #14224a;
+    --clrs-note-border: #2b4380;
+
+    --sl-color-white: #ffffff;
+    --sl-color-gray-1: #e6e9f5;
+    --sl-color-gray-2: #d0d5e8;
+    --sl-color-gray-3: #a7aecb;
+    --sl-color-gray-4: #6b7397;
+    --sl-color-gray-5: #2a3050;
+    --sl-color-gray-6: #161a2e;
+    --sl-color-black: #0d1020;
+    --sl-color-accent-low: #1c2550;
+    --sl-color-accent: #2f55e4;
+    --sl-color-accent-high: #8ab8ff;
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-hairline-shade: var(--sl-color-gray-5);
+}
+
+:root[data-theme="light"] {
+    --clrs-surface: #f6f7fb;
+    --clrs-active: #eaf2ff;
+    --clrs-note: #eaf2ff;
+    --clrs-note-border: #bcd4fb;
+
+    --sl-color-white: #0f1222;
+    --sl-color-gray-1: #1b2036;
+    --sl-color-gray-2: #2b3149;
+    --sl-color-gray-3: #4a5168;
+    --sl-color-gray-4: #7a819b;
+    --sl-color-gray-5: #c9cede;
+    --sl-color-gray-6: #e3e6ef;
+    --sl-color-gray-7: #f6f7fb;
+    --sl-color-black: #ffffff;
+    --sl-color-accent-low: #dbe7ff;
+    --sl-color-accent: #1f5fd6;
+    --sl-color-accent-high: #1b3f96;
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-hairline-shade: var(--sl-color-gray-6);
+}

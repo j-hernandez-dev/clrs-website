@@ -1,0 +1,7 @@
+---
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+
+import { isWide } from "./isWide";
+---
+
+{!isWide(Astro.locals.starlightRoute) && <Default />}

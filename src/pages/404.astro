@@ -1,0 +1,17 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+---
+
+<StarlightPage frontmatter={{ title: "Esta página no existe", template: "splash" }}>
+    <div class="wrap">
+        <h1 id="_top">Esta página no existe</h1>
+        <p class="lead">Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.</p>
+        <a class="button main" href="/">Ir al inicio</a>
+    </div>
+</StarlightPage>
+
+<style>
+    .wrap {
+        padding-block: 6rem;
+    }
+</style>
