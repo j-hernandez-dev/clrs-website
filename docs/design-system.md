@@ -87,8 +87,8 @@ Los originales están en [`brand/`](brand/), en SVG. De ellos sale cualquier otr
 
 | Archivo | Qué es | Dónde va |
 | --- | --- | --- |
-| [`logo.svg`](brand/logo.svg) | **El logo.** El símbolo entero | La cabecera del sitio, la pestaña del navegador, la extensión y el instalador |
-| [`wordmark-light.svg`](brand/wordmark-light.svg) | **El nombre**, para fondos claros. El símbolo hace de C | El pie del sitio, presentaciones y documentos. Las portadas de los repositorios empiezan por su título, sin imagen |
+| [`logo.svg`](brand/logo.svg) | **El logo.** El símbolo entero | La pestaña del navegador, la tarjeta de la extensión en Descargar, la extensión y el instalador |
+| [`wordmark-light.svg`](brand/wordmark-light.svg) | **El nombre**, para fondos claros. El símbolo hace de C | La cabecera y el pie del sitio, presentaciones y documentos. Las portadas de los repositorios empiezan por su título, sin imagen |
 | [`wordmark-dark.svg`](brand/wordmark-dark.svg) | El nombre, para fondos oscuros | Lo mismo |
 | [`hexagon.svg`](brand/hexagon.svg) | **El hexágono**, sin letra | Los programas que alguien hace con CLRS. Son suyos, y no se confunden con CLRS |
 | [`logo-line.svg`](brand/logo-line.svg) | **La línea**, de un solo color | Donde no caben los degradados: una tinta, un sello, una marca de agua o un icono junto a otros de línea |
@@ -114,11 +114,10 @@ Los originales están en [`brand/`](brand/), en SVG. De ellos sale cualquier otr
 ### Lo que no se hace
 
 - Cambiar sus colores, girarlo, estirarlo o ponerle sombra, borde o resplandor.
-- Escribir el nombre con otra letra al lado del símbolo para imitar `wordmark`. En la cabecera del sitio, «CLRS» es el título de la página y va en
-  la letra del sitio.
+- Escribir el nombre con otra letra al lado del símbolo para imitar `wordmark`.
 - Usar el hexágono solo para hablar de CLRS, o el logo entero para un programa de otra persona.
 - Meterlo en una frase como si fuera una letra.
-- Ponerlo en un botón o en cada tarjeta. En una página sale en la cabecera, y el nombre, en el pie.
+- Ponerlo en un botón o en cada tarjeta. El nombre sale en la cabecera y, más pequeño, en el pie.
 
 ## 3. Sistema de colores
 
@@ -335,7 +334,7 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 
 | Componente | Para qué | Cómo es |
 | --- | --- | --- |
-| **Cabecera** (`Header`) | Ir a cada apartado desde cualquier página | Logo de 40 px (32 en un móvil), «CLRS», los cuatro apartados, el buscador y el selector de tema. Se queda arriba al bajar |
+| **Cabecera** (`Header`) | Ir a cada apartado desde cualquier página | El nombre, de 40 px de alto (32 en un móvil) y según el tema, los cuatro apartados, el buscador y el selector de tema. Se queda arriba al bajar |
 | **Pie** (`Footer`) | Lo que se busca al terminar | [En la estructura](#el-pie) |
 | **Selector de sistema** | Elegir Windows o Linux en Descargar | Dos opciones en una caja, con la elegida en blanco. Hay uno, en la banda |
 | **Paso** (`.steps`) | Instalar, de un vistazo | Una tarjeta por paso, con su icono y su número grande en la esquina |
@@ -437,7 +436,7 @@ Si todavía no hay nada que descargar, en lugar del botón va una nota que lo di
 
 ### La cabecera
 
-Los cuatro apartados, en el orden del mapa, con el de la página en la que se está marcado como activo. En un móvil quedan el logo, el buscador, el tema y el
+Los cuatro apartados, en el orden del mapa, con el de la página en la que se está marcado como activo. En un móvil quedan el nombre, el buscador, el tema y el
 botón del menú. El menú tiene los apartados y, debajo, el panel de aquél en el que se está.
 
 ### Aprendizaje
@@ -466,7 +465,7 @@ español y agrupados por lo que cambia, y lleva a la página de cada función. D
 
 ### El pie
 
-- **En las páginas anchas**, el nombre, de 48 px de alto y según el tema, y cuatro listas: el sitio, la instalación, el proyecto en GitHub y la información. No repite lo que ya dice la página.
+- **En las páginas anchas**, el nombre, de 32 px de alto y según el tema, y cuatro listas: el sitio, la instalación, el proyecto en GitHub y la información. No repite lo que ya dice la página.
 - **En la documentación**, sólo las dos páginas de información, después de la paginación.
 
 Las de información siempre están en él:
@@ -493,7 +492,7 @@ Son las de Aprendizaje y las de Documentación.
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│ Logo  CLRS   Inicio Descargar Aprendizaje Doc.  Buscar   Tema│
+│ CLRS         Inicio Descargar Aprendizaje Doc.  Buscar   Tema│
 ├──────────────┬───────────────────────────────┬───────────────┤
 │ Panel        │ Migas                         │ En esta página│
 │              │ Título                        │               │

@@ -28,7 +28,7 @@ export default defineConfig({
     integrations: [
         starlight({
             title: "CLRS",
-            logo: { src: "./src/assets/logo.png", alt: "" },
+            logo: { light: "./docs/brand/wordmark-light.svg", dark: "./docs/brand/wordmark-dark.svg", alt: "", replacesTitle: true },
             favicon: "/favicon.png",
             locales: { root: { label: "Español", lang: "es" } },
             customCss: ["./src/styles/theme.css", "./src/styles/site.css"],
