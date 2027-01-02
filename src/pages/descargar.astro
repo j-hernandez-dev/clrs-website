@@ -1,9 +1,8 @@
 ---
 import { Code, Icon } from "@astrojs/starlight/components";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { Image } from "astro:assets";
 
-import logo from "../assets/logo.png";
+import logo from "../../docs/brand/logo.svg";
 import editor from "../assets/marks/visual-studio-code.svg";
 import CardLink from "../components/CardLink.astro";
 import Motion from "../components/Motion.astro";
@@ -205,7 +204,7 @@ const SECTIONS = [
                     <p class="go"><a href="https://code.visualstudio.com/">Descargar Visual Studio Code <Icon name="right-arrow" size="1.125rem" /></a></p>
                 </article>
                 <article class="mark" data-reveal style="--step: 1">
-                    <Image src={logo} width={88} height={88} alt="" />
+                    <img src={logo.src} width="88" height="88" alt="" />
                     <h3>CLRS Kit Español, la extensión</h3>
                     <p>Añade los diagramas de flujo, el analizador de complejidad, el depurador, las pruebas y los requisitos, junto a tu código.</p>
                     {isPublished
