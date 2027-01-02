@@ -365,6 +365,7 @@ td:first-child code { white-space: nowrap; }
 .footer { padding-block: 3rem; border-top: 1px solid var(--sl-color-hairline-light); background: var(--clrs-surface); font-size: var(--sl-text-sm); }
 .footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 2rem; }
 .footer .brand { align-self: start; margin: 0; }
+.footer .logo { width: 7.8125rem; }
 .footer :is(h2, h3) { margin-bottom: 0.625rem; font-size: var(--sl-text-sm); }
 .footer ul { padding: 0; list-style: none; }
 .footer li a { display: inline-block; padding-block: 0.25rem; color: var(--sl-color-gray-3); text-decoration: none; }
@@ -568,7 +569,7 @@ td:first-child code { white-space: nowrap; }
 
     <section id="marca">
         <h2>Marca</h2>
-        <p>El logo sale una vez por página, en la cabecera. No cambia de color, de proporción ni de ángulo.</p>
+        <p>El logo sale en la cabecera, y el nombre, en el pie. No cambia de color, de proporción ni de ángulo.</p>
         <div class="sample">
             <header><h3>Logotipos</h3><p>De izquierda a derecha: el logo, el nombre, el hexágono de los programas que hace cada persona y la línea de un solo color. El nombre cambia con el tema.</p></header>
             <div class="sample-canvas"><div class="sample-row">
@@ -1017,7 +1018,7 @@ td:first-child code { white-space: nowrap; }
         <div class="sample" data-source>
             <header><h3>Pie</h3></header>
             <div class="sample-canvas full"><div class="footer"><div class="wrap">
-                <a class="brand" href="#navegacion"><span class="logo"></span>CLRS</a>
+                <a class="brand" href="#navegacion"><span class="logo wordmark" role="img" aria-label="CLRS"></span></a>
                 <nav aria-label="Ejemplo: el sitio"><h4>El sitio</h4><ul><li><a href="#navegacion">Inicio</a></li><li><a href="#navegacion">Descargar</a></li></ul></nav>
                 <nav aria-label="Ejemplo: proyecto"><h4>Proyecto</h4><ul><li><a href="#navegacion">CLRS SDK en GitHub</a></li><li><a href="#navegacion">Avisar de un problema</a></li></ul></nav>
                 <nav aria-label="Ejemplo: información"><h4>Información</h4><ul><li><a href="#navegacion">Aviso de privacidad</a></li><li><a href="#navegacion">Licencia</a></li></ul></nav>

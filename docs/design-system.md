@@ -88,7 +88,7 @@ Los originales están en [`brand/`](brand/), en SVG. De ellos sale cualquier otr
 | Archivo | Qué es | Dónde va |
 | --- | --- | --- |
 | [`logo.svg`](brand/logo.svg) | **El logo.** El símbolo entero | La cabecera del sitio, la pestaña del navegador, la extensión y el instalador |
-| [`wordmark-light.svg`](brand/wordmark-light.svg) | **El nombre**, para fondos claros. El símbolo hace de C | Presentaciones y documentos. Las portadas de los repositorios empiezan por su título, sin imagen |
+| [`wordmark-light.svg`](brand/wordmark-light.svg) | **El nombre**, para fondos claros. El símbolo hace de C | El pie del sitio, presentaciones y documentos. Las portadas de los repositorios empiezan por su título, sin imagen |
 | [`wordmark-dark.svg`](brand/wordmark-dark.svg) | El nombre, para fondos oscuros | Lo mismo |
 | [`hexagon.svg`](brand/hexagon.svg) | **El hexágono**, sin letra | Los programas que alguien hace con CLRS. Son suyos, y no se confunden con CLRS |
 | [`logo-line.svg`](brand/logo-line.svg) | **La línea**, de un solo color | Donde no caben los degradados: una tinta, un sello, una marca de agua o un icono junto a otros de línea |
@@ -118,7 +118,7 @@ Los originales están en [`brand/`](brand/), en SVG. De ellos sale cualquier otr
   la letra del sitio.
 - Usar el hexágono solo para hablar de CLRS, o el logo entero para un programa de otra persona.
 - Meterlo en una frase como si fuera una letra.
-- Ponerlo en un botón o en cada tarjeta. En una página sale una vez, en la cabecera.
+- Ponerlo en un botón o en cada tarjeta. En una página sale en la cabecera, y el nombre, en el pie.
 
 ## 3. Sistema de colores
 
@@ -466,7 +466,7 @@ español y agrupados por lo que cambia, y lleva a la página de cada función. D
 
 ### El pie
 
-- **En las páginas anchas**, el logo y cuatro listas: el sitio, la instalación, el proyecto en GitHub y la información. No repite lo que ya dice la página.
+- **En las páginas anchas**, el nombre, de 48 px de alto y según el tema, y cuatro listas: el sitio, la instalación, el proyecto en GitHub y la información. No repite lo que ya dice la página.
 - **En la documentación**, sólo las dos páginas de información, después de la paginación.
 
 Las de información siempre están en él:
