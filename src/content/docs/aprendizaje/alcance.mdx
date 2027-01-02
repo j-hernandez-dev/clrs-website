@@ -1,11 +1,11 @@
 ---
-title: Dónde vale cada variable
-description: "Lo que una función crea es suyo, y desaparece cuando termina."
+title: Ámbito de variables
+description: "El ámbito de una variable es la parte del programa donde se puede usar. Lo que una función crea es suyo, y desaparece cuando termina."
 ---
 
 import Figure from "../../../components/Figure.astro";
 
-Lo que una función crea es suyo, y desaparece cuando termina.
+El ámbito de una variable es la parte del programa donde se puede usar. Lo que una función crea es suyo, y desaparece cuando termina.
 
 ```clrs
 total = 100
@@ -24,4 +24,51 @@ escribir total
 
 <Figure name="scope" />
 
-Hay dos variables `total`: la del programa y la de `Sumar`. Una función puede **leer** las de fuera, pero al asignar un nombre crea el suyo. Para que un cambio llegue fuera, devuélvelo.
+Hay dos variables `total`: la del programa y la de `Sumar`. Al asignar un nombre, una función crea el suyo. Para que un cambio llegue fuera, devuélvelo.
+
+## Leer las de fuera
+
+Una función puede leer las variables del programa, aunque no cambiarlas:
+
+```clrs
+descuento = 0.25
+
+Rebajar(precio)
+    retornar precio * (1 - descuento)
+
+escribir Rebajar(200)
+```
+```salida
+150
+```
+
+Sirve para un dato que vale en todo el programa. Si cambia de una llamada a otra, es mejor que sea un parámetro: así se ve de qué depende el resultado.
+
+## Dentro de un bloque
+
+Lo que se crea dentro de un `si`, un `mientras` o un `para` termina con él:
+
+```clrs
+si 5 > 3
+    mensaje = "Sí"
+
+escribir mensaje
+```
+```sesion
+✕ Error semántico
+
+  La variable «mensaje» sólo existe dentro del bloque donde
+  se asignó. Para usarla aquí, asígnale un valor antes de ese
+  bloque.
+  Línea 4, columna 10
+```
+
+## En resumen
+
+| Se crea | Se puede usar |
+| --- | --- |
+| En el programa, fuera de un bloque | Desde ahí hasta el final. Las funciones la leen |
+| En una función | En esa función |
+| Como parámetro | En su función |
+| En un bloque | En ese bloque y en los que tenga dentro |
+| En un `para`, como su contador | En ese ciclo |

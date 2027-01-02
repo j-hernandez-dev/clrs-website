@@ -92,6 +92,10 @@ export const FIGURES = {
         label(46, 51, "7, 10", "mono"), arrow([78, 46], [128, 46]),
         node(134, 20, 150, 52, "Promedio", "node hot", "mono strong"), arrow([290, 46], [340, 46]), label(372, 51, "8.5", "mono")),
 
+    higherOrder: figure(470, 126, "Aplicar recibe la función Cuadrado y el número 6, y devuelve 36",
+        node(14, 14, 124, 38, "Cuadrado", "node", "mono small"), node(14, 74, 124, 38, "6"), arrow([144, 33], [194, 54]), arrow([144, 93], [194, 74]),
+        node(202, 38, 140, 52, "Aplicar", "node hot", "mono strong"), arrow([348, 64], [398, 64]), label(430, 69, "36", "mono")),
+
     scope: figure(440, 150, "El programa tiene su variable total, que vale 100, y Sumar tiene la suya, que vale 5",
         box(10, 10, 420, 130, "frame", 10), label(26, 34, "Programa", "small strong", "start"), node(28, 50, 150, 40, "total = 100"),
         box(226, 30, 188, 94, "frame inner", 10), label(242, 54, "Sumar(2, 3)", "mono small strong", "start"), node(242, 68, 156, 40, "total = 5", "node hot")),

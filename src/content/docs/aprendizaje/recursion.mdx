@@ -21,4 +21,32 @@ escribir Factorial(5)
 
 <Figure name="recursion" />
 
-El caso de `n <= 1` es el que la detiene. Sin él, las llamadas se acumulan hasta un límite de 100 000 y el programa termina con un error que lo explica.
+## Sus dos partes
+
+- **El caso base** se resuelve sin otra llamada. Aquí, `n <= 1`.
+- **El caso recursivo** se llama con algo más pequeño, que acerca al caso base. Aquí, `n - 1`.
+
+El caso base es el que la detiene. Sin él, las llamadas se acumulan hasta un límite de 100 000 y el programa termina con un error que lo explica.
+
+## La misma idea de otra forma
+
+El [algoritmo de Euclides](/aprendizaje/mientras/#un-algoritmo-del-libro) también se puede escribir así, como en el libro:
+
+```clrs
+MCD(a, b)
+    si b == 0
+        retornar a
+    retornar MCD(b, a % b)
+
+escribir MCD(48, 36)
+```
+```salida
+12
+```
+
+## Recursión o ciclo
+
+- **Recursión,** si el problema se divide en otros iguales: ordenar por mezcla, recorrer un árbol.
+- **Un ciclo,** si sólo se repite un paso. Cada llamada guarda sus propias variables hasta que termina, y un ciclo no necesita ese sitio.
+
+Para verlas entrar y salir, recorre el programa en el [diagrama de flujo](/aprendizaje/diagrama-de-flujo/).

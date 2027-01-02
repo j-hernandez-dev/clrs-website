@@ -9,6 +9,17 @@ CLRS SDK se usa desde la terminal con un solo comando, `clrs`. Lo que escribes d
 clrs orden archivo
 ```
 
+Para saber si está instalado, pregunta su versión:
+
+```sesion
+$ clrs --version
+clrs 4.0.0 (bytecode 1)
+```
+
+Si la terminal no conoce `clrs`, ciérrala y abre otra: sólo busca los programas nuevos al empezar.
+
+## Las órdenes
+
 | Orden | Para qué sirve |
 | --- | --- |
 | [`ejecutar`](/aprendizaje/ejecutar/) | Poner en marcha un programa |
@@ -40,3 +51,5 @@ Al acabar, `clrs` deja un número que pueden leer otros programas:
 | `0` | Todo fue bien |
 | `1` | El programa tenía un error, se detuvo o falló alguna prueba |
 | `2` | La orden no se entiende |
+
+Un programa también puede elegir el suyo, de 0 a 255, con [`TerminarPrograma`](/documentacion/std/terminar-programa/).

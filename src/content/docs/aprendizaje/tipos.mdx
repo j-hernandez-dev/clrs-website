@@ -14,7 +14,7 @@ Cada valor es de un tipo. CLRS los reconoce por cómo se escriben.
 | **Lógico** | `VERDAD`, `FALSO` | Lo que se cumple y lo que no |
 | **Arreglo** | `[4, 8, 15]` | [Varios valores](/aprendizaje/arreglos/) en orden |
 | **Nulo** | `NULO` | Que no hay ningún valor |
-| **Función** | `Duplicar` | Una función también se puede [pasar a otra](/aprendizaje/funciones/) |
+| **Función** | `Duplicar` | Una función también se puede [pasar a otra](/aprendizaje/orden-superior/) |
 
 `TipoDe`, de la biblioteca estándar, dice de qué tipo es un valor:
 
@@ -26,6 +26,23 @@ escribir TipoDe(3.5), TipoDe("3.5"), TipoDe(VERDAD)
 ```salida
 numero cadena logico
 ```
+
+## Pasar de uno a otro
+
+Un valor no cambia de tipo por sí solo. `+` con un texto une los dos; para calcular con él, antes se convierte:
+
+```clrs
+incluir "clrs.lib.std"
+
+escribir "12" + 1
+escribir ANumero("12") + 1
+```
+```salida
+121
+13
+```
+
+Al revés está `ACadena`. Las demás conversiones están en el grupo [Tipos](/documentacion/std/tipos/) de la documentación.
 
 ## Las letras de una cadena
 
@@ -40,3 +57,11 @@ escribir palabra[0], palabra[4]
 ```salida
 á l
 ```
+
+Dentro de una cadena, `\n` salta de línea y `\"` escribe unas comillas.
+
+## Lo que sorprende
+
+- **Los decimales no siempre son exactos.** `0.1 + 0.2` da `0.30000000000000004`, como en casi todos los lenguajes: el equipo los guarda en binario. Para compararlos, mira si la diferencia es muy pequeña.
+- **Los enteros sí lo son,** hasta unos nueve mil billones.
+- **`NULO` no es cero ni un texto vacío.** Es lo que hay donde no hay nada.

@@ -23,19 +23,46 @@ escribir Promedio(7, 10)
 - **Una llamada da un argumento por parámetro.** Si falta o sobra alguno, es un error.
 - **`retornar` termina la función** en ese momento.
 
-## Una función como dato
+## Una respuesta en cuanto se sabe
 
-Su nombre, sin paréntesis, es un valor. Así otra función puede usarla:
+Una función puede tener varios `retornar`. Ésta deja de buscar al encontrar el primer divisor:
 
 ```clrs
-Cuadrado(n)
-    retornar n ^ 2
+EsPrimo(n)
+    si n < 2
+        retornar FALSO
 
-Aplicar(f, valor)
-    retornar f(valor)
+    divisor = 2
+    mientras divisor * divisor <= n
+        si n % divisor == 0
+            retornar FALSO
+        divisor = divisor + 1
 
-escribir Aplicar(Cuadrado, 6)
+    retornar VERDAD
+
+escribir EsPrimo(7), EsPrimo(12)
 ```
 ```salida
-36
+VERDAD FALSO
 ```
+
+## Una usa a otra
+
+El resultado de una llamada sirve como argumento de otra:
+
+```clrs
+Mayor(a, b)
+    si a > b
+        retornar a
+    retornar b
+
+MayorDeTres(a, b, c)
+    retornar Mayor(Mayor(a, b), c)
+
+escribir MayorDeTres(4, 9, 6)
+```
+```salida
+9
+```
+
+**Cuándo escribir una:** si repites las mismas líneas, si un trozo se entiende mejor con un nombre o si quieres [probarlo](/aprendizaje/explorador-de-pruebas/) por separado.

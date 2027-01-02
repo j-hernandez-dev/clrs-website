@@ -1,5 +1,5 @@
 ---
-title: Analizador de complejidad algorítmica
+title: Análisis de complejidad algorítmica
 description: "Calcula cómo crece el trabajo de cada función cuando crecen los datos, en el mejor y en el peor caso."
 ---
 
@@ -11,6 +11,38 @@ Calcula cómo crece el trabajo de cada función cuando crecen los datos, en el m
 <Figure name="growth" />
 
 Con pocos datos todas se parecen. Con muchos, una función de Θ(n²) tarda muchísimo más que una de Θ(n log n).
+
+| Orden | Pasos con 1000 datos | Por ejemplo |
+| --- | ---: | --- |
+| Θ(1), constante | 1 | Leer una posición de un arreglo |
+| Θ(log n), logarítmica | 10 | La búsqueda binaria |
+| Θ(n), lineal | 1000 | Sumar un arreglo |
+| Θ(n log n) | 10 000 | El ordenamiento por mezcla |
+| Θ(n²), cuadrática | 1 000 000 | El ordenamiento por inserción, en el peor caso |
+
+Los pasos son aproximados: lo que importa es cómo crecen.
+
+## El mejor y el peor caso
+
+Una misma función puede tardar más o menos según los datos:
+
+```clrs
+incluir "clrs.lib.std"
+
+Buscar(A, x)
+    para i = 0 hasta Longitud(A) - 1
+        si A[i] == x
+            retornar i
+    retornar NULO
+
+escribir Buscar([7, 3, 9], 7)
+```
+```salida
+0
+```
+
+- **El mejor caso es Θ(1):** lo que buscas está el primero.
+- **El peor es Θ(n):** está el último, o no está, y hay que mirarlos todos.
 
 ## El informe
 

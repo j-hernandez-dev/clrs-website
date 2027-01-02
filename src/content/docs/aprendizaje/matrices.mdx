@@ -22,3 +22,40 @@ para f = 0 hasta 1
 ```
 
 <Figure name="matrix" />
+
+## Recorrerla entera
+
+Hacen falta dos ciclos: el de fuera pasa por las filas y el de dentro, por las columnas.
+
+```clrs
+incluir "clrs.lib.std"
+
+tabla = [[1, 2, 3], [4, 5, 6]]
+suma = 0
+
+para f = 0 hasta Longitud(tabla) - 1
+    para c = 0 hasta Longitud(tabla[f]) - 1
+        suma = suma + tabla[f][c]
+
+escribir suma
+```
+```salida
+21
+```
+
+`Longitud(tabla)` es cuántas filas hay, y `Longitud(tabla[f])`, cuántas columnas tiene esa fila. Las filas pueden medir distinto.
+
+## Crear una de un tamaño
+
+`Rellenar` da a cada fila su propia copia, así que cambiar una no cambia las demás:
+
+```clrs
+incluir "clrs.lib.std"
+
+tablero = Rellenar([], Rellenar([], 0, 3), 2)
+tablero[0][1] = 5
+escribir tablero
+```
+```salida
+[[0, 5, 0], [0, 0, 0]]
+```

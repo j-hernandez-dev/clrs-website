@@ -26,6 +26,33 @@ escribir notas[0], Longitud(notas)
 
 Se crea con `[]` o con sus valores, y crece al añadirle elementos.
 
+## Más allá del final
+
+Leer donde no hay nada da `NULO`. Escribir ahí alarga el arreglo, y los huecos quedan en `NULO`:
+
+```clrs
+letras = ["a", "b"]
+escribir letras[5]
+
+letras[3] = "d"
+escribir letras
+```
+```salida
+NULO
+["a", "b", NULO, "d"]
+```
+
+Una posición negativa o con decimales no existe: usarla es un error.
+
+## Lo que más se hace
+
+| Para | Función |
+| --- | --- |
+| Añadir al final | [`Agregar`](/documentacion/std/agregar/) |
+| Poner o quitar en una posición | [`Insertar`](/documentacion/std/insertar/) y [`Eliminar`](/documentacion/std/eliminar/) |
+| Saber si tiene un valor, y dónde | [`Contiene`](/documentacion/std/contiene/) e [`IndiceDe`](/documentacion/std/indice-de/) |
+| Crear uno de un tamaño, lleno de ceros | [`Rellenar`](/documentacion/std/rellenar/) |
+
 ## Se comparten
 
 Asignar un arreglo a otra variable no lo copia: las dos miran el mismo.
@@ -45,3 +72,5 @@ escribir a, c
 ```
 
 <Figure name="shared" />
+
+Lo mismo ocurre al [pasarlo a un procedimiento](/aprendizaje/procedimientos/#cambiar-un-arreglo).

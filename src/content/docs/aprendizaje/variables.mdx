@@ -24,7 +24,33 @@ ninguno
 
 No se declara su tipo, y puede cambiar. Lo que no se puede es leer una variable que todavía no tiene valor: el editor lo marca antes de ejecutar.
 
-## Dónde vale
+## Intercambiar dos valores
+
+A la derecha de `=` se calcula primero, y el resultado sustituye a lo que había. Por eso, para cambiar dos valores de sitio hace falta una tercera variable:
+
+```clrs
+a = 3
+b = 8
+
+temporal = a
+a = b
+b = temporal
+
+escribir a, b
+```
+```salida
+8 3
+```
+
+Sin `temporal`, el 3 se perdería al hacer `a = b`.
+
+## Elegir un nombre
+
+- **Que diga qué guarda:** `total` se entiende mejor que `t`.
+- **Sin acentos ni `ñ`:** `anio`, `numero`.
+- **Las letras del libro también valen.** `A`, `n` o `i` ayudan a seguir el algoritmo con él delante.
+
+## Su ámbito
 
 Una variable creada dentro de un bloque sólo existe ahí. Si la necesitas después, créala antes:
 
@@ -39,3 +65,5 @@ escribir mensaje
 ```salida
 Sí
 ```
+
+Qué pasa con las de una función está en [Ámbito de variables](/aprendizaje/alcance/).

@@ -444,8 +444,8 @@ botón del menú. El menú tiene los apartados y, debajo, el panel de aquél en 
 - **Va de menos a más.** Empezar, datos, estructuras de control, subprogramas, arreglos, bibliotecas y archivos, estructuras y memoria. Las bibliotecas van
   antes que las estructuras porque éstas necesitan una.
 - **Después, lo que se usa con el lenguaje:** los comandos de CLRS SDK, uno por página y con su utilidad, y las herramientas de CLRS Kit Español, cada una con su
-  nombre: Diagrama de flujo, Especificador de requisitos, Explorador de pruebas, Depurador y Analizador de complejidad algorítmica. Inicio las presenta en el
-  mismo orden.
+  nombre: Diagrama de flujo, Especificación de requisitos, Exploración de pruebas, Depuración algorítmica y Análisis de complejidad algorítmica. Inicio las
+  presenta en el mismo orden.
 - **Una lección explica una cosa** en una pantalla o dos: qué es, un ejemplo que se ejecuta y lo que sorprende. Los detalles de una función están en el
   catálogo.
 - **No repite el catálogo ni la teoría del libro.** Lleva a ellos.

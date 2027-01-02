@@ -38,6 +38,22 @@ clrs hola.clrs
 </TabItem>
 </Tabs>
 
+## Una línea detrás de otra
+
+Las instrucciones se ejecutan de arriba abajo, una cada vez. Por eso la misma variable puede dar dos resultados distintos:
+
+```clrs
+precio = 120
+escribir "Antes:", precio
+
+precio = precio - 30
+escribir "Ahora:", precio
+```
+```salida
+Antes: 120
+Ahora: 90
+```
+
 ## Con una función principal
 
 Los programas más largos suelen empezar en `Principal`. CLRS la llama sola:
@@ -53,4 +69,27 @@ Principal()
 ```salida
 Hola, Ana
 Hola, Luis
+```
+
+`Principal` no lleva parámetros, y se ejecuta en el lugar del archivo donde está. Lo habitual es ponerla al final.
+
+## Si algo está mal escrito
+
+CLRS no ejecuta nada y dice qué falta y dónde. Aquí, la comilla que cierra el texto:
+
+```sesion
+$ clrs hola.clrs
+
+● CLRS Runtime
+────────────────────────────────────────────
+▶ hola.clrs
+
+✕ Error léxico
+
+  Falta cerrar la cadena con comillas dobles en la misma
+  línea.
+  Línea 1, columna 10
+
+────────────────────────────────────────────
+✕ Estado: No ejecutado
 ```

@@ -26,6 +26,37 @@ mientras n > 0
 
 </Beside>
 
+La condición se mira antes de cada vuelta. Si no se cumple la primera vez, el bloque no se ejecuta nunca.
+
+## Un algoritmo del libro
+
+El de Euclides encuentra el máximo común divisor de dos números. Nadie sabe de antemano cuántas vueltas dará:
+
+```clrs
+a = 48
+b = 36
+
+mientras b != 0
+    resto = a % b
+    a = b
+    b = resto
+
+escribir a
+```
+```salida
+12
+```
+
+| Vuelta | `resto` | `a` | `b` |
+| --- | --- | --- | --- |
+| Al empezar | | 48 | 36 |
+| 1 | 12 | 36 | 12 |
+| 2 | 0 | 12 | 0 |
+
+## Terminar antes
+
+No hay una instrucción para salir a la mitad. Lo que termina el ciclo va en su condición, unido con `y`. Dentro de una función, `retornar` también lo termina.
+
 :::caution[Un ciclo que no termina]
 Algo de dentro tiene que acercar la condición a su final. Si no, el programa sigue para siempre. Se detiene con `Ctrl` + `C` o, en Visual Studio Code, con **Ejecutar → Detener ejecución de código**.
 :::

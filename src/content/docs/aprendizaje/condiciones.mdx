@@ -56,3 +56,27 @@ Abierto
 ```
 
 Un intervalo se escribe con dos comparaciones unidas por `y`. `9 <= hora < 18` no es válido.
+
+## Una dentro de otra
+
+Un `si` puede llevar otro dentro. La sangría dice a cuál pertenece cada `sino`:
+
+```clrs
+edad = 20
+boleto = FALSO
+
+si edad >= 18
+    si boleto
+        escribir "Puedes pasar"
+    sino
+        escribir "Te falta el boleto"
+sino
+    escribir "Sólo para mayores"
+```
+```salida
+Te falta el boleto
+```
+
+## Qué cuenta como falso
+
+Una condición no tiene que ser una comparación. `FALSO`, `0`, `""` y `NULO` no la cumplen; todo lo demás, sí. También un arreglo vacío: para saber si lo está, mira su longitud.

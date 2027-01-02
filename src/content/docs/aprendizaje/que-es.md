@@ -30,6 +30,17 @@ escribir Mayor([3, 8, 2, 9, 5])
 | **Bloques** | Los forma la sangría, sin llaves ni palabras de cierre |
 | **Ejecución** | Se compila a un código intermedio, que ejecuta su propia máquina virtual |
 
+## Para qué sirve
+
+- **Estudiar algoritmos.** Escribes el del libro casi igual, lo ejecutas y ves qué hace en cada paso.
+- **Hacer programas.** Leen datos, guardan archivos y, si quieres, tienen [ventanas](/documentacion/gui/).
+- **Comprobar lo que escribes,** con [pruebas](/aprendizaje/explorador-de-pruebas/) y con el [costo](/aprendizaje/complejidad/) de cada función.
+- **Entregarlo.** Un programa se convierte en un [ejecutable](/aprendizaje/exportar/), que funciona en un equipo sin CLRS.
+
+## Su nombre
+
+CLRS son las iniciales de Cormen, Leiserson, Rivest y Stein, los autores del libro. El lenguaje se inspira en su pseudocódigo, pero no es un producto suyo ni de su editorial.
+
 :::note[Para quién es]
 Estas lecciones van en orden y no hace falta saber programar. Si ya conoces otro lenguaje, empieza por [cómo se escribe](/aprendizaje/forma/).
 :::

@@ -24,6 +24,48 @@ escribir suma
 
 <Figure name="loop" />
 
+## Quedarse con una posición
+
+A veces importa dónde está el valor, y no sólo cuál es. Éste guarda la posición del mayor:
+
+```clrs
+incluir "clrs.lib.std"
+
+alturas = [150, 172, 168]
+mayor = 0
+
+para i = 1 hasta Longitud(alturas) - 1
+    si alturas[i] > alturas[mayor]
+        mayor = i
+
+escribir mayor, alturas[mayor]
+```
+```salida
+1 172
+```
+
+## Buscar y parar
+
+Es la búsqueda lineal: mira uno a uno y termina en cuanto lo encuentra.
+
+```clrs
+incluir "clrs.lib.std"
+
+Buscar(A, x)
+    para i = 0 hasta Longitud(A) - 1
+        si A[i] == x
+            retornar i
+    retornar NULO
+
+escribir Buscar([7, 3, 9], 9), Buscar([7, 3, 9], 5)
+```
+```salida
+2 NULO
+```
+
+- **Hasta la longitud menos uno.** Si llegas a `Longitud(A)`, lees una posición de más, que vale `NULO`.
+- **De atrás hacia delante,** con `bajahasta 0`. Es lo seguro si quitas elementos por el camino: los que faltan por mirar no cambian de sitio.
+
 :::tip[Ya está hecho]
 La biblioteca estándar ordena, busca, filtra y transforma arreglos. Mira el grupo [Arreglos](/documentacion/std/arreglos/) de la documentación.
 :::

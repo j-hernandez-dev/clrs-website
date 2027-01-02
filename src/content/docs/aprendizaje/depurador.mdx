@@ -1,5 +1,5 @@
 ---
-title: Depurador
+title: Depuración algorítmica
 description: "Detiene el programa en la línea que elijas y enseña cuánto vale cada variable en ese momento."
 ---
 
@@ -17,4 +17,26 @@ Detiene el programa en la línea que elijas y enseña cuánto vale cada variable
 
 </Steps>
 
-Un punto puede llevar una condición, como `i == 3`. Así sólo se detiene en la vuelta que te interesa.
+## Cómo se avanza
+
+Los botones salen arriba al empezar. Cada uno tiene su tecla:
+
+| Para | Tecla |
+| --- | --- |
+| Seguir hasta el próximo punto | `F5` |
+| Pasar a la línea siguiente | `F10` |
+| Entrar en la función a la que se llama | `F11` |
+| Terminar la función y volver a quien la llamó | `Mayús` + `F11` |
+| Terminar | `Mayús` + `F5` |
+
+## Dónde mirar
+
+- **Variables:** lo que vale cada una. Un arreglo se abre para ver sus posiciones.
+- **Inspección:** lo que quieras seguir, como `A[j]` o `j + 1`.
+- **Pila de llamadas:** qué función está en marcha y quién la llamó. En una [recursiva](/aprendizaje/recursion/) se ve una línea por llamada.
+
+## Detenerse sólo cuando importa
+
+Un punto puede llevar una condición, como `i == 3`. Así sólo se detiene en la vuelta que te interesa. Se pone con el botón derecho sobre él, en **Editar punto de interrupción**.
+
+**Para encontrar un fallo:** pon el punto donde todo va bien todavía, avanza y compara cada valor con el que esperabas. La primera diferencia dice qué línea hay que mirar.

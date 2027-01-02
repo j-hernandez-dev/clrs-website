@@ -1,0 +1,120 @@
+---
+title: Función de orden superior
+description: "Una función de orden superior recibe otra función como argumento, o la devuelve."
+---
+
+import Figure from "../../../components/Figure.astro";
+
+Una función de orden superior recibe otra función como argumento, o la devuelve.
+
+```clrs
+Cuadrado(n)
+    retornar n ^ 2
+
+Doble(n)
+    retornar n * 2
+
+Aplicar(f, valor)
+    retornar f(valor)
+
+escribir Aplicar(Cuadrado, 6)
+escribir Aplicar(Doble, 6)
+```
+```salida
+36
+12
+```
+
+<Figure name="higherOrder" />
+
+El nombre de una función, sin paréntesis, es un valor como los demás. `Aplicar` no sabe qué hace `f`: sólo la llama. El cálculo lo elige quien la usa.
+
+:::caution[Con paréntesis o sin ellos]
+`Aplicar(Cuadrado, 6)` pasa la función. `Aplicar(Cuadrado(6), 6)` la llama antes y pasa su resultado, un 36, que no se puede llamar. El error lo dice.
+:::
+
+## Escribir una
+
+`Contar` recorre un arreglo y pregunta por cada elemento. El recorrido se escribe una vez y vale para cualquier condición:
+
+```clrs
+incluir "clrs.lib.std"
+
+Contar(A, cumple)
+    total = 0
+    para i = 0 hasta Longitud(A) - 1
+        si cumple(A[i])
+            total = total + 1
+    retornar total
+
+EsPar(n)
+    retornar n % 2 == 0
+
+EsNegativo(n)
+    retornar n < 0
+
+datos = [4, -1, 7, 8]
+escribir Contar(datos, EsPar), Contar(datos, EsNegativo)
+```
+```salida
+2 1
+```
+
+La función que se pasa tiene que recibir los argumentos que le van a dar. Aquí, uno.
+
+## Las que ya están hechas
+
+La biblioteca estándar tiene las más comunes:
+
+| Función | Qué hace con la que recibe |
+| --- | --- |
+| [`Mapear`](/documentacion/std/mapear/) | La aplica a cada elemento y reúne los resultados |
+| [`Filtrar`](/documentacion/std/filtrar/) | Se queda con los elementos que la cumplen |
+| [`Reducir`](/documentacion/std/reducir/) | Junta todos los elementos en un solo valor |
+| [`Alguno`](/documentacion/std/alguno/) y [`Todos`](/documentacion/std/todos/) | Dicen si la cumple alguno, o todos |
+
+```clrs
+incluir "clrs.lib.std"
+
+Triple(n)
+    retornar n * 3
+
+EsPar(n)
+    retornar n % 2 == 0
+
+Sumar(a, b)
+    retornar a + b
+
+datos = [1, 2, 3, 4]
+escribir Mapear(datos, Triple)
+escribir Filtrar(datos, EsPar)
+escribir Reducir(datos, Sumar, 0)
+```
+```salida
+[3, 6, 9, 12]
+[2, 4]
+10
+```
+
+## Devolver una función
+
+Una función declarada dentro de otra usa también sus variables, y las conserva después:
+
+```clrs
+CrearMultiplicador(factor)
+    Multiplicar(n)
+        retornar n * factor
+
+    retornar Multiplicar
+
+triple = CrearMultiplicador(3)
+escribir triple(10)
+```
+```salida
+30
+```
+
+## Dónde las encontrarás
+
+- **Al comprobar errores:** [`Intentar`](/aprendizaje/errores/) recibe la función que puede fallar.
+- **En un programa con ventanas:** `Conectar("aceptar", "clic", Saludar)` dice qué función responde a un botón.

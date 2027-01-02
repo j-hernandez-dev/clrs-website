@@ -1,5 +1,5 @@
 ---
-title: Especificador de requisitos
+title: Especificación de requisitos
 description: "Reúne lo que tu programa debe cumplir y lo enlaza con el código que lo hace. Se escribe en los comentarios."
 ---
 
@@ -30,3 +30,27 @@ En **Herramientas**, arriba a la derecha, elige **Especificar requisitos** y ver
 - **`#implementa`** dice qué función cumple un requisito, y **`#verifica`**, qué prueba lo comprueba.
 - **Ir** te lleva a la línea donde está escrito.
 - **Se exporta** a PDF y a Markdown.
+
+## Las etiquetas
+
+Todas empiezan con `#`. Las tres primeras son obligatorias:
+
+| Etiqueta | Qué dice |
+| --- | --- |
+| `#id` | Su identificador: `RF-001` si dice qué hace el programa, `RNF-001` si dice cómo debe ser |
+| `#requisito` | Su nombre, en pocas palabras |
+| `#descripcion` | Qué se debe cumplir |
+| `#titulo` | Empieza una tabla. Debajo, con más sangría, van sus filas |
+| `#prioridad`, `#estado`, `#responsable`… | Filas que ya tienen nombre |
+| `#criterio` | Un criterio de aceptación. Se numeran solos |
+| `#extra Nombre:valor` | Una fila tuya |
+
+El editor las sugiere al escribir `#`, con su explicación.
+
+## De un archivo a un proyecto
+
+Sin nada más, el documento reúne los requisitos del programa y de los archivos que incluye. Con `#proyecto Nombre` en un comentario, reúne los de toda la carpeta.
+
+## Encontrar lo que falta
+
+En **Filtros**, **Sin implementar** deja los requisitos que ninguna función cumple todavía, y **Sin verificar**, los que no comprueba ninguna prueba.

@@ -7,7 +7,7 @@ import Figure from "../../../components/Figure.astro";
 
 Un programa puede repartirse en varios archivos. `incluir` recibe entonces una ruta, que parte de la carpeta donde está quien la escribe:
 
-```clrs
+```clrs title="programa.clrs"
 incluir "./orden.clrs"
 
 Principal()
@@ -19,3 +19,32 @@ Principal()
 - **La ruta empieza con `./` o `../`** y termina en `.clrs`.
 - **Cada archivo se ejecuta una vez,** antes que el que lo incluye.
 - **Las inclusiones van al principio,** antes de cualquier otra instrucción.
+
+El otro archivo sólo tiene la función. Así sirve para éste y para cualquier programa que la necesite:
+
+```clrs title="orden.clrs"
+incluir "clrs.lib.std"
+
+OrdenarPorInsercion(A)
+    para i = 1 hasta Longitud(A) - 1
+        clave = A[i]
+        j = i - 1
+
+        mientras j >= 0 y A[j] > clave
+            A[j + 1] = A[j]
+            j = j - 1
+
+        A[j + 1] = clave
+
+    retornar A
+```
+
+## Qué ve cada uno
+
+- **`programa.clrs` ve** las funciones y las variables de `orden.clrs`, y también lo que éste incluye: aquí, la biblioteca estándar.
+- **`orden.clrs` no ve** nada de `programa.clrs`.
+- **Dos archivos no se pueden incluir el uno al otro.** El error enseña el recorrido que cierra el círculo.
+
+## Cuándo dividir
+
+Cuando una parte sirve en otro programa, o cuando quieres [probarla](/aprendizaje/explorador-de-pruebas/) por separado. Un programa de una página se lee mejor entero.

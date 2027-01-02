@@ -24,4 +24,13 @@ Doble  (1 parámetro)
     1  retornar       r1
 ```
 
+## Cómo se lee
+
+- **Cada función tiene su parte.** `<programa>` es lo que está fuera de todas.
+- **Una línea es una instrucción:** su número, lo que hace y con qué.
+- **`r0`, `r1`… son registros,** los sitios donde la máquina guarda los valores mientras trabaja. El primero que aparece es el que recibe el resultado: `multiplicar r1, r0, 2` guarda en `r1` lo que hay en `r0` por dos.
+- **A la derecha** está la línea de tu programa de la que sale.
+
+Aquí, el programa guarda un 21 en `r1`, llama a `Doble`, que deja su resultado en `r0`, y lo escribe.
+
 **Para qué sirve:** entender qué hace un ordenador con tu código. No lo necesitas para programar. Cómo se lee está en [El bytecode](/documentacion/bytecode/).

@@ -40,4 +40,45 @@ $ clrs total.clrs
 ✕ Estado: No ejecutado
 ```
 
-`Ctrl` + `C` detiene un programa que no termina.
+Otros dependen de los datos, y aparecen al llegar a esa línea. Lo que se escribió antes se queda:
+
+```sesion
+$ clrs notas.clrs
+
+● CLRS Runtime
+────────────────────────────────────────────
+▶ notas.clrs
+
+Empieza
+✕ Error de ejecución
+
+  «datos» vale NULO y no tiene posiciones. Crea antes el
+  arreglo con «datos = []».
+  Línea 2, columna 5
+
+────────────────────────────────────────────
+✕ Estado: Error
+```
+
+## Si pide datos
+
+Con `leer`, el programa espera. Escribe el dato detrás de `>` y pulsa `Entrar`:
+
+```sesion
+$ clrs saludo.clrs
+
+● CLRS Runtime
+────────────────────────────────────────────
+▶ saludo.clrs
+
+¿Cómo te llamas?
+> Ana
+Hola, Ana
+
+────────────────────────────────────────────
+✓ Estado: Correcto
+```
+
+## Detenerlo
+
+`Ctrl` + `C` detiene un programa que no termina. En Visual Studio Code también está **Ejecutar → Detener ejecución de código**.

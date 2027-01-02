@@ -23,7 +23,7 @@ const LESSONS = [
     { label: "Empezar", icon: "flag", pages: ["que-es", "primer-programa", "forma"] },
     { label: "Datos", icon: "values", pages: ["variables", "tipos", "operaciones", "entrada-salida"] },
     { label: "Estructuras de control", icon: "branch", pages: ["condiciones", "mientras", "para"] },
-    { label: "Subprogramas", icon: "function", pages: ["funciones", "procedimientos", "alcance", "recursion"] },
+    { label: "Subprogramas", icon: "function", pages: ["funciones", "procedimientos", "alcance", "recursion", "orden-superior"] },
     { label: "Arreglos", icon: "array", pages: ["arreglos", "recorrer", "matrices"] },
     { label: "Bibliotecas y archivos", icon: "books", pages: ["bibliotecas", "archivos", "errores"] },
     { label: "Estructuras y memoria", icon: "records", pages: ["estructuras", "metodos", "memoria"] },

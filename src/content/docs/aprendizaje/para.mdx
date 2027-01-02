@@ -46,3 +46,31 @@ para i = 0 hasta 10 paso 5
 | `hasta` | *to* | Hacia arriba |
 | `bajahasta` | *downto* | Hacia abajo |
 | `paso` | *by* | De cuánto en cuánto. Siempre es mayor que cero |
+
+## Uno dentro de otro
+
+El de dentro da todas sus vueltas por cada una del de fuera. Aquí, 2 × 3 = 6:
+
+```clrs
+para i = 1 hasta 2
+    para j = 1 hasta 3
+        escribir i, "x", j, "=", i * j
+```
+```salida
+1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+```
+
+## `para` o `mientras`
+
+| Si | Usa |
+| --- | --- |
+| Sabes cuántas vueltas hacen falta, como al recorrer un arreglo | `para` |
+| Depende de algo que cambia dentro | `mientras` |
+
+- **La variable es del ciclo:** `i` no existe después de él.
+- **Puede no dar ninguna vuelta.** `para i = 5 hasta 1` no hace nada, porque ya empieza pasado el límite.

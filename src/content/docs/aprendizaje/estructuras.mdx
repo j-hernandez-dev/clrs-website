@@ -28,3 +28,43 @@ escribir p.x, p.y
 - **Se declara** con su nombre y, debajo, un campo por línea: `nombre: Tipo`. Aquí el tipo sí se escribe.
 - **Se crea** reservando sitio para ella. `ReservarConPropiedad` la libera sola cuando deja de usarse.
 - **Se usa** campo a campo, con un punto.
+
+## Los tipos de un campo
+
+| Tipo | Guarda |
+| --- | --- |
+| `Entero8`, `Entero16` y `Entero32` | Enteros. El número dice cuántos bits ocupa |
+| `Natural8`, `Natural16` y `Natural32` | Enteros desde cero |
+| `Real32` y `Real64` | Números con decimales |
+| `Logico` | `VERDAD` o `FALSO` |
+| `Caracter` | Una letra o un símbolo |
+| `Puntero` | Dónde está otra estructura, o `NULO` |
+
+Un valor que no cabe es un error, y no se recorta: en un `Entero8` van los enteros de -128 a 127.
+
+## Una dentro de otra
+
+Un campo también puede ser otra estructura. Se llega a sus datos con otro punto:
+
+```clrs
+incluir "clrs.lib.mem"
+
+Fecha
+    dia: Entero8
+    mes: Entero8
+
+Persona
+    edad: Entero32
+    nacimiento: Fecha
+
+p = ReservarConPropiedad(Persona)
+p.edad = 20
+p.nacimiento.dia = 5
+p.nacimiento.mes = 12
+escribir p.edad, p.nacimiento.dia, p.nacimiento.mes
+```
+```salida
+20 5 12
+```
+
+Las listas y los árboles del libro se hacen con un campo `Puntero`, que lleva al siguiente. Hay un ejemplo en [Gestión de la memoria](/aprendizaje/memoria/#una-lista-enlazada).

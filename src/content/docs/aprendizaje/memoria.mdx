@@ -28,4 +28,66 @@ Liberar(datos)
 
 <Figure name="memory" />
 
-Si usas un bloque ya liberado o te olvidas de liberar uno, CLRS dice cuál y en qué línea se reservó.
+`Reservar(Entero32, 3)` pide sitio para tres enteros y da un **puntero**: el lugar donde empiezan.
+
+## Si te equivocas
+
+Usar un bloque que ya se liberó detiene el programa, y el error cuenta su historia:
+
+```sesion
+✕ Error de ejecución
+
+  «datos» apunta a un bloque que se liberó en la línea 4. Se
+  había reservado en la línea 3.
+  Línea 5, columna 1
+```
+
+Si olvidas liberar uno, el programa termina bien y te avisa:
+
+```sesion
+⚠ Quedó memoria sin liberar: 1 bloque, 12 bytes.
+  Línea 3: 1 bloque, 12 bytes
+  «Liberar» libera un bloque cuando ya no se necesita.
+```
+
+## Una lista enlazada
+
+Cada nodo guarda un dato y el lugar del siguiente. El último lleva a `NULO`:
+
+```clrs
+incluir "clrs.lib.mem"
+
+Nodo
+    clave: Entero32
+    siguiente: Puntero
+
+segundo = Reservar(Nodo)
+segundo.clave = 8
+segundo.siguiente = NULO
+
+primero = Reservar(Nodo)
+primero.clave = 3
+primero.siguiente = segundo
+
+actual = primero
+mientras actual != NULO
+    escribir actual.clave
+    actual = actual.siguiente
+
+Liberar(segundo)
+Liberar(primero)
+```
+```salida
+3
+8
+```
+
+## Un solo dueño
+
+Con propiedad, cada bloque tiene un dueño, y `b = a` es un error: hay que decir qué se quiere.
+
+| Función | Qué pasa con el bloque |
+| --- | --- |
+| [`Transferir(a)`](/documentacion/mem/transferir/) | Cambia de dueño. `a` ya no lo usa |
+| [`Prestar(a)`](/documentacion/mem/prestar/) | Otro lo lee un rato. `a` sigue siendo el dueño |
+| [`Clonar(a)`](/documentacion/mem/clonar/) | Se crea otro igual, con su propio dueño |

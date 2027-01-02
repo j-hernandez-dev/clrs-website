@@ -24,6 +24,35 @@ Fin
 - **Un nombre** lleva letras, números y `_`, y no empieza con un número. No admite acentos ni `ñ`.
 - **Las mayúsculas cuentan:** `total` y `Total` son dos nombres.
 
+## Una instrucción por línea
+
+Una instrucción termina con su línea. Sólo puede seguir en la siguiente si está dentro de `()` o `[]`:
+
+```clrs
+dias = [
+    "lunes", "martes",
+    "miércoles"
+]
+
+escribir dias
+```
+```salida
+["lunes", "martes", "miércoles"]
+```
+
+## Del libro a CLRS
+
+| En el libro | En CLRS |
+| --- | --- |
+| `for i = 1 to n` | `para i = 1 hasta n` |
+| `while` | `mientras` |
+| `if`, `elseif` y `else` | `si`, `sino si` y `sino` |
+| `return x` | `retornar x` |
+| `NIL`, `TRUE` y `FALSE` | `NULO`, `VERDAD` y `FALSO` |
+| La longitud de `A` | `Longitud(A)`, de la biblioteca estándar |
+
+**Las posiciones empiezan en cero.** En el libro, casi siempre en uno. Al pasar un algoritmo, revisa dónde empieza y dónde termina cada ciclo.
+
 :::caution[Palabras reservadas]
 No sirven como nombre: `si`, `sino`, `mientras`, `para`, `hasta`, `bajahasta`, `paso`, `retornar`, `leer`, `escribir`, `incluir`, `y`, `o`, `no`, `VERDAD`, `FALSO` y `NULO`.
 :::
