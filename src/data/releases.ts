@@ -10,10 +10,9 @@ export const EXTENSION_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-kit
 export const ISSUES = `${SDK_REPOSITORY}/issues`;
 
 const EXTENSION = "j-hernandez-dev.clrs-kit-esp";
-const describeExtension = ({ version, size, sum }: Package & { version: string }) => {
+const describeExtension = ({ version, size, sum, isInMarketplace }: Package & { version: string; isInMarketplace: boolean }) => {
     const name = `clrs-kit-esp-${version}.vsix`;
-    // El Marketplace no admite una beta: se instala desde su archivo.
-    const isInMarketplace = !version.includes("-");
+    // Mientras el Marketplace no tenga esa versión, se instala desde su archivo.
     const link = isInMarketplace ? `https://marketplace.visualstudio.com/items?itemName=${EXTENSION}` : `${EXTENSION_REPOSITORY}/releases/download/v${version}/${name}`;
 
     return { version, size, sum, name, link, isInMarketplace, id: EXTENSION };

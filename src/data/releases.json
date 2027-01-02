@@ -1,14 +1,15 @@
 {
   "sdk": {
-    "version": "4.0.0-beta.1",
+    "version": "4.0.0",
     "date": "2 de enero de 2027",
     "isSigned": false,
-    "windows": { "size": "8.5 MB", "sum": "2a553085445d552bbb880817692c24a0049b029dbcd41d75696e85a4d73e9c2c" },
-    "linux": { "size": "20.3 MB", "sum": "d6285206cd7f7a5c4cdca22a97ae03d2bc9addb77e74ec046643325703a6ad11" }
+    "windows": { "size": "8.5 MB", "sum": "f2d1dd58426c735306e00cfabba3f25ff7ae5a1b75ed84bef1244aabe9f37ef0" },
+    "linux": { "size": "20.3 MB", "sum": "3245f5d70d1e9da171fa3c8a65de6cdceebb9cbba5971019f1c85c0e1edbabd0" }
   },
   "extension": {
-    "version": "4.0.0-beta.1",
+    "version": "4.0.0",
     "size": "2.3 MB",
-    "sum": "e871ee2abda13d5eb6325e1ce3749a3eb4d8ee263e61e3a084070ced392e8b14"
+    "sum": "5c11d84e6e099e87b1ee1dfa49dccf6458e2e11222c79571e02190cbeec4531b",
+    "isInMarketplace": true
   }
 }

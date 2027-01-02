@@ -120,21 +120,21 @@ La versión del SDK está en [`src/data/releases.json`](../src/data/releases.jso
 ```json
 {
   "sdk": {
-    "version": "4.0.0-beta.1",
+    "version": "4.0.0",
     "date": "2 de enero de 2027",
     "isSigned": false,
     "windows": { "size": "8.5 MB", "sum": "…" },
     "linux": { "size": "20.3 MB", "sum": "…" }
   },
-  "extension": { "version": "4.0.0-beta.1", "size": "2.3 MB", "sum": "…" }
+  "extension": { "version": "4.0.0", "size": "2.3 MB", "sum": "…", "isInMarketplace": true }
 }
 ```
 
 - **Con `null` en la fecha, la página dice que todavía no está publicada** y no enlaza ningún archivo.
 - **Al [publicar una versión](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/development/releases.md#publicar-una-versión)** se pone su
   fecha y, en `windows` y en `linux`, el tamaño y la suma de cada paquete: `{ "size": "8 MB", "sum": "…" }`.
-- **La extensión**, si es una beta, se descarga de su publicación en GitHub, porque el Marketplace no las admite. Una versión sin guion, como la 4.0.0, lleva
-  sola al Marketplace.
+- **La extensión** se instala desde el Marketplace si `isInMarketplace` es `true`. Mientras esa versión no esté allí va en `false`, y la página enlaza el
+  archivo de su publicación en GitHub.
 - **Cuando el instalador lleve firma digital**, `isSigned` pasa a `true`. Cambian el primer paso para instalar y la página de la firma de código.
 - **Para probar cómo queda**, pon unos datos cualesquiera, construye el sitio y quítalos.
 - **El sistema** se elige en la banda, con dos botones de opción. Lo que es de uno solo lleva `data-for="windows"` o `data-for="linux"`, y el CSS esconde lo del

@@ -197,7 +197,7 @@ const SECTIONS = [
                         ? (
                             <>
                                 <p class="go"><a href={extension.link}>{extension.isInMarketplace ? "Instalar CLRS Kit Español" : `Descargar CLRS Kit Español (${extension.size})`} <Icon name="right-arrow" size="1.125rem" /></a></p>
-                                {!extension.isInMarketplace && <p class="small">Es una beta: se instala desde este archivo, y no desde el Marketplace.</p>}
+                                {!extension.isInMarketplace && <p class="small">Se instala desde este archivo: esta versión todavía no está en el Marketplace.</p>}
                             </>
                         )
                         : <p class="small">La versión que usa el SDK, la 4.0, saldrá después que él.</p>}
