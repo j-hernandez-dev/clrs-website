@@ -13,7 +13,8 @@ ProbarConRepetidos()
     AfirmarIgual([1, 3, 3], OrdenarPorInsercion([3, 1, 3]))
 ```
 
-Guárdala en un archivo que termine en `.prueba.clrs` y aparecerá en la vista **Pruebas** de Visual Studio Code:
+Para empezar, elige **Crear → Crear prueba**, arriba a la derecha: crea el archivo de pruebas de tu programa y abre el explorador. También puedes escribirlo tú, con un nombre que
+termine en `.prueba.clrs`. Aparece en la vista **Pruebas** de Visual Studio Code, que se abre con **Herramientas → Probar algoritmo**:
 
 ![El explorador de pruebas con tres casos correctos](../../../assets/screenshots/tests.png)
 

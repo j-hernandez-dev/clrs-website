@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 /** A los repositorios se enlaza sólo por su portada: sus archivos pueden cambiar de sitio. */
 const OUTSIDE = [
-    /^https:\/\/github\.com\/j-hernandez-dev\/clrs-(?:sdk|kit-esp)$/u, /^https:\/\/github\.com\/j-hernandez-dev\/clrs-sdk\/releases\/download\/v[\w.-]+\/[\w.-]+$/u,
+    /^https:\/\/github\.com\/j-hernandez-dev\/clrs-(?:sdk|kit-esp)$/u, /^https:\/\/github\.com\/j-hernandez-dev\/clrs-(?:sdk|kit-esp)\/releases\/download\/v[\w.-]+\/[\w.-]+$/u,
     /^https:\/\/marketplace\.visualstudio\.com\/items\?itemName=j-hernandez-dev\.clrs-kit-esp$/u, /^https:\/\/code\.visualstudio\.com\/$/u,
     // Los de las páginas de información: quién responde del proyecto, dónde se avisa de un problema y la privacidad de otros servicios.
     /^https:\/\/github\.com\/j-hernandez-dev(?:\/clrs-sdk\/issues)?$/u, /^https:\/\/signpath\.(?:io|org)\/$/u,

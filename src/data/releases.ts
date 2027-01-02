@@ -8,8 +8,19 @@ interface Release { version: string; date: string | null; isSigned: boolean; win
 export const SDK_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-sdk";
 export const EXTENSION_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-kit-esp";
 export const ISSUES = `${SDK_REPOSITORY}/issues`;
-export const EXTENSION = "j-hernandez-dev.clrs-kit-esp";
-export const MARKETPLACE = `https://marketplace.visualstudio.com/items?itemName=${EXTENSION}`;
+
+const EXTENSION = "j-hernandez-dev.clrs-kit-esp";
+const describeExtension = ({ version, size, sum }: Package & { version: string }) => {
+    const name = `clrs-kit-esp-${version}.vsix`;
+    // El Marketplace no admite una beta: se instala desde su archivo.
+    const isInMarketplace = !version.includes("-");
+    const link = isInMarketplace ? `https://marketplace.visualstudio.com/items?itemName=${EXTENSION}` : `${EXTENSION_REPOSITORY}/releases/download/v${version}/${name}`;
+
+    return { version, size, sum, name, link, isInMarketplace, id: EXTENSION };
+};
+
+/** La versión de CLRS Kit que usa ese SDK. */
+export const extension = describeExtension(releases.extension);
 
 const { version, date, isSigned, windows, linux }: Release = releases.sdk;
 

@@ -16,6 +16,8 @@ Se ejecuta igual que el original, y reúne en un solo archivo los que incluye:
 clrs programa.clrsb
 ```
 
+En Visual Studio Code está en **Generar**, arriba a la derecha: **Generar archivo compilado**.
+
 **Para qué sirve:** pasar un programa a alguien que sí tiene CLRS, sin darle el código. Ocupa mucho menos que un ejecutable.
 
 :::caution[Guarda el original]

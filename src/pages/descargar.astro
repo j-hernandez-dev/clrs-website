@@ -8,7 +8,7 @@ import editor from "../assets/marks/visual-studio-code.svg";
 import CardLink from "../components/CardLink.astro";
 import Motion from "../components/Motion.astro";
 import TopicIcon from "../components/TopicIcon.astro";
-import { EXTENSION, EXTENSION_REPOSITORY, MARKETPLACE, sdk, SDK_REPOSITORY } from "../data/releases";
+import { extension, EXTENSION_REPOSITORY, sdk, SDK_REPOSITORY } from "../data/releases";
 
 const PROGRAM = `incluir "clrs.lib.std"
 
@@ -27,16 +27,18 @@ Principal()
 
 const { windows, linux, version, isPublished, isSigned } = sdk;
 
+/** Cómo se instala la extensión con esa orden de descarga. */
+const addExtension = (curl: string) => extension.isInMarketplace ? `code --install-extension ${extension.id}` : `${curl} -LO ${extension.link}\ncode --install-extension ${extension.name}`;
 /** Lo que cambia de un sistema a otro. Se elige una vez, arriba, y vale para toda la página. */
 const SYSTEMS = [
     {
         id: "windows", name: "Windows", needs: "10 u 11, 64 bits", file: windows,
-        terminal: `curl.exe -LO ${windows.link}\n.\\${windows.name} --silencioso\ncode --install-extension ${EXTENSION}`,
+        terminal: `curl.exe -LO ${windows.link}\n.\\${windows.name} --silencioso\n${addExtension("curl.exe")}`,
         check: `Get-FileHash ${windows.name}`
     },
     {
         id: "linux", name: "Linux", needs: "64 bits (x86-64)", file: linux,
-        terminal: `curl -LO ${linux.link}\ntar xf ${linux.name}\nsh ${linux.folder}/instalar.sh\ncode --install-extension ${EXTENSION}`,
+        terminal: `curl -LO ${linux.link}\ntar xf ${linux.name}\nsh ${linux.folder}/instalar.sh\n${addExtension("curl")}`,
         check: `sha256sum ${linux.name}`
     }
 ];
@@ -151,14 +153,16 @@ const SECTIONS = [
                     <TopicIcon name="extension" />
                     <div>
                         <h3>Añade la extensión</h3>
-                        <p>En Visual Studio Code, abre <strong>Extensiones</strong>, busca <strong>CLRS Kit</strong> e instálala.</p>
+                        {extension.isInMarketplace
+                            ? <p>En Visual Studio Code, abre <strong>Extensiones</strong>, busca <strong>CLRS Kit</strong> e instálala.</p>
+                            : <p>Descarga <a href={extension.link}>CLRS Kit</a>. En Visual Studio Code, abre <strong>Extensiones</strong> y, en su menú <strong>⋯</strong>, elige <strong>Instalar desde VSIX…</strong></p>}
                     </div>
                 </li>
                 <li data-reveal style="--step: 3">
                     <TopicIcon name="play" />
                     <div>
                         <h3>Crea tu primer programa</h3>
-                        <p>Abre la paleta de comandos y ejecuta <strong>Crear programa CLRS</strong>.</p>
+                        <p>Abre la paleta de comandos y ejecuta <strong>CLRS: Crear programa</strong>.</p>
                     </div>
                 </li>
             </ol>
@@ -190,7 +194,12 @@ const SECTIONS = [
                     <h3>CLRS Kit, la extensión</h3>
                     <p>Añade los diagramas de flujo, el analizador de complejidad, el depurador, las pruebas y los requisitos, junto a tu código.</p>
                     {isPublished
-                        ? <p class="go"><a href={MARKETPLACE}>Instalar CLRS Kit <Icon name="right-arrow" size="1.125rem" /></a></p>
+                        ? (
+                            <>
+                                <p class="go"><a href={extension.link}>{extension.isInMarketplace ? "Instalar CLRS Kit" : `Descargar CLRS Kit (${extension.size})`} <Icon name="right-arrow" size="1.125rem" /></a></p>
+                                {!extension.isInMarketplace && <p class="small">Es una beta: se instala desde este archivo, y no desde el Marketplace.</p>}
+                            </>
+                        )
                         : <p class="small">La versión que usa el SDK, la 4.0, saldrá después que él.</p>}
                 </article>
             </div>
@@ -213,6 +222,7 @@ const SECTIONS = [
                             : <p class="small">La suma estará aquí cuando se publique la primera versión.</p>}
                     </div>
                 ))}
+                {isPublished && !extension.isInMarketplace && <p class="small">La de <code>{extension.name}</code> es <code>{extension.sum}</code>.</p>}
             </div>
             <div class="panel" id="desinstalar" data-reveal style="--step: 1">
                 <div class="name"><TopicIcon name="rejected" /><h2>Desinstalar</h2></div>
@@ -524,7 +534,6 @@ const SECTIONS = [
     }
 
     .go {
-        margin-top: auto;
         font-weight: 600;
     }
 

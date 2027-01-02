@@ -1,9 +1,14 @@
 {
   "sdk": {
     "version": "4.0.0-beta.1",
-    "date": null,
+    "date": "2 de enero de 2027",
     "isSigned": false,
-    "windows": null,
-    "linux": null
+    "windows": { "size": "8.5 MB", "sum": "2a553085445d552bbb880817692c24a0049b029dbcd41d75696e85a4d73e9c2c" },
+    "linux": { "size": "20.3 MB", "sum": "d6285206cd7f7a5c4cdca22a97ae03d2bc9addb77e74ec046643325703a6ad11" }
+  },
+  "extension": {
+    "version": "4.0.0-beta.1",
+    "size": "2.3 MB",
+    "sum": "e871ee2abda13d5eb6325e1ce3749a3eb4d8ee263e61e3a084070ced392e8b14"
   }
 }
