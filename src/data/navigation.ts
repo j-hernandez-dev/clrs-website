@@ -35,7 +35,9 @@ const LESSONS = [
 const ARCHITECTURE = [
     { label: "General", icon: "layers", pages: ["proyecto", "camino"] },
     { label: "CLRS SDK", icon: "package", pages: ["sdk", "compilador", "bytecode", "maquina", "ventanas", "editores"] },
-    { label: "CLRS Kit Español", icon: "extension", pages: ["kit", "kit-sdk", "kit-diagramas", "kit-complejidad"] }
+    { label: "CLRS Kit Español", icon: "extension", pages: ["kit", "kit-sdk", "kit-diagramas", "kit-complejidad"] },
+    // Una página por versión, con la más reciente primero.
+    { label: "Novedades", icon: "sparkles", pages: ["novedades-sdk-4-0-0"] }
 ];
 
 const link = (label: string, href: string, attrs: SidebarLink["attrs"] = {}): SidebarLink => ({ type: "link", label, href, isCurrent: false, badge: undefined, attrs });

@@ -141,6 +141,14 @@ La versión del SDK está en [`src/data/releases.json`](../src/data/releases.jso
   otro, así que funciona también sin JavaScript.
 - **Los nombres de los archivos y sus direcciones** los forma [`releases.ts`](../src/data/releases.ts) con la versión.
 
+### Las novedades
+
+Cada versión del SDK necesita las suyas:
+
+1. Una página en `src/content/docs/documentacion/`, como `novedades-sdk-4-0-0.md`, con todos los cambios de su historial. Se añade la primera del grupo **Novedades**, en
+   [`navigation.ts`](../src/data/navigation.ts).
+2. El resumen que enseña Descargar, en [`news.ts`](../src/data/news.ts). Si su versión no es la de `releases.json`, el sitio no se construye y lo dice.
+
 ## Los colores
 
 - [`theme.css`](../src/styles/theme.css) pone [los nuestros](design-system.md#3-sistema-de-colores) sobre los de Starlight, en claro y en oscuro.

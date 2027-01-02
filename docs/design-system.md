@@ -306,7 +306,7 @@ También los pasos para instalar.
 
 | Tono | Claro: icono y fondo | Oscuro: icono y fondo | Temas |
 | --- | --- | --- | --- |
-| **Azul** | `#1F5FD6`, `#EAF2FF` | `#8AB8FF`, `#1C2550` | Empezar, Subprogramas, Estructuras y memoria, General, `clrs.lib.std`, `clrs.lib.mem` y 8 grupos |
+| **Azul** | `#1F5FD6`, `#EAF2FF` | `#8AB8FF`, `#1C2550` | Empezar, Subprogramas, Estructuras y memoria, General, Novedades, `clrs.lib.std`, `clrs.lib.mem` y 8 grupos |
 | **Cian** | `#0B7399`, `#E0F4FD` | `#5CC8FB`, `#0F2F45` | Datos, Arreglos, Comandos de CLRS SDK, CLRS SDK, `clrs.lib.gui` y 8 grupos |
 | **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit Español, CLRS Kit Español, `clrs.lib.tst` y 8 grupos |
 
@@ -377,7 +377,7 @@ Ocupa todo el ancho con el degradado, igual en los dos temas. Lo que lleva encim
 
 A la derecha, un programa corto y lo que escribe. En un móvil va debajo.
 
-Después de la banda van los enlaces a las partes de la página: los cuatro pasos para instalar; el editor y la extensión, cada uno con su logo; comprobar la
+Después de la banda van los enlaces a las partes de la página: las novedades; los cuatro pasos para instalar; el editor y la extensión, cada uno con su logo; comprobar la
 descarga y desinstalar, uno junto al otro; y GitHub, con su marca, la licencia y los repositorios.
 
 Si todavía no hay nada que descargar, en lugar del botón va una nota que lo dice. Nunca un botón apagado.
@@ -421,7 +421,7 @@ Si todavía no hay nada que descargar, en lugar del botón va una nota que lo di
 | Dirección | Apartado |
 | --- | --- |
 | `/` | **Inicio.** La animación, qué es CLRS, qué son el SDK y la extensión, por qué elegirlo, las herramientas y por dónde empezar |
-| `/descargar/` | **Descargar.** La banda, los cuatro pasos, el editor y la extensión, cómo se comprueba, cómo se quita, GitHub y la licencia. Todo, para el sistema elegido |
+| `/descargar/` | **Descargar.** La banda, las novedades de la versión, los cuatro pasos, el editor y la extensión, cómo se comprueba, cómo se quita, GitHub y la licencia. Todo, para el sistema elegido |
 | `/aprendizaje/` | **Aprendizaje.** El lenguaje en lecciones cortas, los comandos del SDK y las herramientas de CLRS Kit Español |
 | `/documentacion/` | **Documentación.** Cómo funciona por dentro y [el catálogo de las bibliotecas](#10-el-catálogo-de-las-bibliotecas) |
 
@@ -455,8 +455,12 @@ El panel izquierdo tiene dos partes:
 
 | Parte | Qué tiene |
 | --- | --- |
-| **Cómo funciona** | El proyecto, el SDK y la extensión por dentro: qué piezas hay y qué hace cada una |
+| **Cómo funciona** | El proyecto, el SDK y la extensión por dentro: qué piezas hay y qué hace cada una. Al final, las **Novedades** |
 | **Bibliotecas** | Un filtro, la lista con todas las funciones y las cuatro bibliotecas, plegadas: biblioteca, grupo y función |
+
+**Las novedades** tienen una página por versión, que se titula como ella, «CLRS SDK 4.0.0», con la más reciente primero. Cuenta todos los cambios del historial, en
+español y agrupados por lo que cambia, y lleva a la página de cada función. Descargar resume los de la última: una frase y de tres a cinco puntos, con un enlace
+**Más información**.
 
 ### El pie
 

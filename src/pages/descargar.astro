@@ -8,6 +8,8 @@ import editor from "../assets/marks/visual-studio-code.svg";
 import CardLink from "../components/CardLink.astro";
 import Motion from "../components/Motion.astro";
 import TopicIcon from "../components/TopicIcon.astro";
+import { inline } from "../data/inline";
+import { news } from "../data/news";
 import { extension, EXTENSION_REPOSITORY, sdk, SDK_REPOSITORY } from "../data/releases";
 
 const PROGRAM = `incluir "clrs.lib.std"
@@ -43,7 +45,7 @@ const SYSTEMS = [
     }
 ];
 const SECTIONS = [
-    { id: "instalar", label: "Instalar" }, { id: "extension", label: "El editor y la extensión" }, { id: "comprobar", label: "Comprobar la descarga" },
+    { id: "novedades", label: "Novedades" }, { id: "instalar", label: "Instalar" }, { id: "extension", label: "El editor y la extensión" }, { id: "comprobar", label: "Comprobar la descarga" },
     { id: "desinstalar", label: "Desinstalar" }, { id: "github", label: "GitHub y licencia" }
 ];
 ---
@@ -111,6 +113,19 @@ const SECTIONS = [
     <nav class="local" aria-label="En esta página">
         <div class="wrap">{SECTIONS.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}</div>
     </nav>
+
+    <section class="section" id="novedades">
+        <div class="wrap split news">
+            <div class="stack" data-reveal>
+                <h2>Novedades de CLRS SDK {news.version}</h2>
+                <p class="lead">{news.summary}</p>
+                <p class="go"><a href={news.href} aria-label={`Más información sobre las novedades de CLRS SDK ${news.version}`}>Más información <Icon name="right-arrow" size="1.125rem" /></a></p>
+            </div>
+            <ul data-reveal style="--step: 1">
+                {news.points.map(([title, text]) => <li><Icon name="approve-check" size="1.25rem" /><p><strong>{title}.</strong> <Fragment set:html={inline(text)} /></p></li>)}
+            </ul>
+        </div>
+    </section>
 
     <section class="section" id="instalar">
         <div class="wrap">
@@ -454,6 +469,37 @@ const SECTIONS = [
     .heading .lead {
         margin-inline: auto;
         margin-bottom: 0;
+    }
+
+    .news {
+        align-items: start;
+    }
+
+    .news .lead {
+        margin: 0;
+    }
+
+    .news ul {
+        display: grid;
+        gap: 0.875rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .news li {
+        display: flex;
+        gap: 0.75rem;
+        margin: 0;
+    }
+
+    .news li > :global(svg) {
+        flex-shrink: 0;
+        margin-top: 0.25rem;
+        color: var(--sl-color-text-accent);
+    }
+
+    .news strong {
+        color: var(--sl-color-white);
     }
 
     .steps {
