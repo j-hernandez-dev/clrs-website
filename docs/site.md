@@ -13,10 +13,13 @@ Cómo está hecho. Cómo tiene que verse y organizarse lo dice el [sistema de id
 | «Cómo funciona» | `src/content/docs/documentacion/*.md` |
 | Una biblioteca | `src/pages/documentacion/[library]/index.astro` |
 | Un grupo, una función o un componente | `src/pages/documentacion/[library]/[entry].astro` |
+| `/privacidad/` y `/firma-de-codigo/` | `src/pages/privacidad.astro` y `firma-de-codigo.astro`, con [`Policy.astro`](../src/components/Policy.astro) |
 | La de una dirección que no existe | `src/pages/404.astro` |
 
-Inicio, Descargar y la de error ocupan todo el ancho: usan la plantilla `splash` de Starlight y escriben su propio título. `isWide`, en
+Inicio, Descargar, las de información y la de error ocupan todo el ancho: usan la plantilla `splash` de Starlight y escriben su propio título. `isWide`, en
 [`isWide.ts`](../src/components/isWide.ts), las distingue de las demás, que tienen el panel a un lado.
+
+Si la dirección de una página publicada cambia, la antigua se añade a `redirects`, en [`astro.config.mjs`](../astro.config.mjs), para que lleve a la nueva.
 
 El texto está en el sitio. No se enlaza a los documentos de los repositorios, para que ningún enlace se rompa si cambian.
 
@@ -103,7 +106,7 @@ Estos sustituyen a los de Starlight que se llaman igual:
 | `PageFrame` | El menú del móvil está en todas las páginas |
 | `Sidebar` | El panel de cada apartado, con el filtro de funciones. Sus ramas las dibuja `SidebarTree` |
 | `PageTitle` | El camino hasta la página y de qué clase es |
-| `Footer` | El pie de las páginas de todo el ancho |
+| `Footer` | El pie: entero en las páginas de todo el ancho, y con las dos páginas de información en las demás |
 | `ContentPanel`, `MarkdownContent` | En las de todo el ancho, no ponen márgenes |
 
 [`routeData.ts`](../src/routeData.ts) da a cada página el panel de su apartado, su camino y las páginas anterior y siguiente.
@@ -119,6 +122,7 @@ La versión del SDK está en [`src/data/releases.json`](../src/data/releases.jso
   "sdk": {
     "version": "4.0.0-beta.1",
     "date": null,
+    "isSigned": false,
     "windows": null,
     "linux": null
   }
@@ -128,6 +132,10 @@ La versión del SDK está en [`src/data/releases.json`](../src/data/releases.jso
 - **Sin fecha, la página dice que todavía no está publicada** y no enlaza ningún archivo.
 - **Al [publicar una versión](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/development/releases.md#publicar-una-versión)** se pone su
   fecha y, en `windows` y en `linux`, el tamaño y la suma de cada paquete: `{ "size": "8 MB", "sum": "…" }`.
+- **Cuando el instalador lleve firma digital**, `isSigned` pasa a `true`. Cambian el primer paso para instalar y la página de la firma de código.
+- **Para probar cómo queda**, pon unos datos cualesquiera, construye el sitio y quítalos.
+- **El sistema** se elige en la banda, con dos botones de opción. Lo que es de uno solo lleva `data-for="windows"` o `data-for="linux"`, y el CSS esconde lo del
+  otro, así que funciona también sin JavaScript.
 - **Los nombres de los archivos y sus direcciones** los forma [`releases.ts`](../src/data/releases.ts) con la versión.
 
 ## Los colores
@@ -173,6 +181,27 @@ EXTENSION=../clrs-kit-esp node scripts/draw-windows.mjs <ruta del navegador>
 Lo que enseñan y sus colores están en [`window-examples.mjs`](../scripts/window-examples.mjs). Las enseña [`AppWindow.astro`](../src/components/AppWindow.astro), y en un
 móvil sin su panel izquierdo.
 
+## Inicio
+
+- **La animación** está en [`CodeToDiagram.astro`](../src/components/CodeToDiagram.astro), con el programa, las figuras y las flechas ya en su sitio. La mueve
+  [`codeToDiagram.ts`](../src/scripts/codeToDiagram.ts) a partir de un reloj: la función `draw` deja la escena como tiene que estar en cada instante, y por eso se puede
+  pausar. Si cambias el programa, cambia también las figuras, las flechas y `trace`, que calcula el recorrido.
+- **Las ilustraciones** son los SVG de [`src/figures/scenes/`](../src/figures/scenes/), y las enseña [`Scene.astro`](../src/components/Scene.astro), que tiene sus
+  clases. `draw` marca un trazo que se dibuja, y lleva `pathLength="1"`; `pop`, una pieza que sale entera, y `--at`, el segundo en el que empieza.
+- **Lo que aparece al bajar** lleva `data-reveal`, en una página que empieza con [`Motion`](../src/components/Motion.astro). `--step` es su turno entre los que entran
+  a la vez.
+
+Cómo tienen que ser lo dice el [estándar](design-system.md#la-animación-de-inicio).
+
+## Las páginas de información
+
+El aviso de privacidad y la firma de código **dicen cosas que tienen que ser ciertas**. Hay que revisarlas, y cambiar su fecha, si:
+
+- El sitio guarda algo más en el navegador, o usa algo de fuera.
+- El servidor empieza a guardar un registro de visitas, o se ponen en marcha las estadísticas.
+- CLRS SDK o CLRS Kit se conectan a la red.
+- Cambia quién revisa o aprueba las versiones, o cómo se crean.
+
 ## Las capturas
 
-Las de `src/assets/screenshots` son de la extensión: si cambia lo que enseñan, hay que repetirlas. Están también en la portada de su repositorio. Astro las reduce al construir el sitio, así que se guardan a tamaño completo.
+Las de `src/assets/screenshots`, el depurador y las pruebas, son de la extensión: si cambia lo que enseñan, hay que repetirlas. Están también en la portada de su repositorio. Astro las reduce al construir el sitio, así que se guardan a tamaño completo.

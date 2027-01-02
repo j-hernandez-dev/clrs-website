@@ -1,0 +1,74 @@
+---
+import Policy from "../components/Policy.astro";
+import { ISSUES, sdk, SDK_REPOSITORY } from "../data/releases";
+
+const AUTHOR = "https://github.com/j-hernandez-dev";
+---
+
+<Policy
+    title="Firma de código" alias="Code signing policy" updated="1 de enero de 2027"
+    intro="Una firma digital demuestra de quién es un programa y que nadie lo ha cambiado. Éstas son las reglas con las que se crean, se revisan y se firman los de CLRS SDK."
+>
+    <h2>Cómo está hoy</h2>
+    {sdk.isSigned ? (
+        <p lang="en">
+            Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.
+        </p>
+    ) : (
+        <>
+            <p>
+                <strong>Los programas de CLRS SDK todavía no llevan firma digital.</strong> Por eso Windows puede avisar al abrir el instalador. Mientras tanto,
+                la <a href="/descargar/#comprobar">suma SHA-256</a> sirve para saber que tu archivo es el que se publicó.
+            </p>
+            <p>
+                Más adelante pediremos la firma que <a href="https://signpath.org/">SignPath Foundation</a> da gratis a proyectos de código abierto. Cuando la
+                tengan, esta página lo dirá.
+            </p>
+        </>
+    )}
+
+    <h2>Qué se firma</h2>
+    <ul>
+        <li><strong>Sólo lo nuestro:</strong> el instalador para Windows y los programas que lleva dentro, hechos con el código de <a href={SDK_REPOSITORY}>clrs-sdk</a>.</li>
+        <li><strong>No lo que crean otras personas.</strong> Los ejecutables que haces con <code>clrs exportar</code> son tuyos y salen sin firma.</li>
+    </ul>
+
+    <h2>Cómo se crea cada versión</h2>
+    <ul>
+        <li>La crea GitHub a partir del código público, con un proceso que también está en el repositorio. Ninguna sale de un equipo particular.</li>
+        <li>Antes de publicarse, se instala, se prueba y se desinstala en Windows y en Linux.</li>
+        <li>Una persona revisa cada versión y la aprueba a mano.</li>
+    </ul>
+
+    <h2>Quién responde de ello</h2>
+    <div class="data">
+        <table>
+            <thead><tr><th scope="col">Papel</th><th scope="col">Qué hace</th><th scope="col">Quién</th></tr></thead>
+            <tbody>
+                <tr><td>Autores y revisores <span lang="en">(Committers and reviewers)</span></td><td>Escriben el código y revisan lo que proponen otras personas</td><td><a href={AUTHOR}>j-hernandez-dev</a></td></tr>
+                <tr><td>Quien aprueba <span lang="en">(Approvers)</span></td><td>Decide si una versión se firma y se publica</td><td><a href={AUTHOR}>j-hernandez-dev</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Privacidad</h2>
+    <p>
+        Estos programas no transmiten información a otros equipos conectados a la red, salvo que lo pida expresamente quien los usa o los instala. Está explicado en el{" "}
+        <a href="/privacidad/">aviso de privacidad</a>.
+    </p>
+    <p lang="en">
+        This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+    </p>
+
+    <h2>Lo que cambia en tu equipo</h2>
+    <p>
+        El instalador enseña lo que va a hacer antes de hacerlo: dónde se copia y que añade <code>clrs</code> a tu <code>PATH</code>, que se puede desmarcar. Se quita
+        desde las aplicaciones instaladas, y todo queda como estaba. Están los pasos en <a href="/descargar/#desinstalar">desinstalar</a>.
+    </p>
+
+    <h2>Si ves algo raro</h2>
+    <p>
+        Si un archivo dice ser de CLRS y no coincide con su suma, o hace algo que esta página no cuenta, no lo abras y{" "}
+        <a href={ISSUES}>avísanos en GitHub</a>.
+    </p>
+</Policy>

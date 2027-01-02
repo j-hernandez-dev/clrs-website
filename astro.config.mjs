@@ -11,6 +11,8 @@ const component = name => `./src/components/${name}.astro`;
 
 export default defineConfig({
     site: "https://clrs-lang.org",
+    // Una dirección publicada que cambia lleva a la nueva.
+    redirects: { "/aprendizaje/panel-de-pruebas/": "/aprendizaje/explorador-de-pruebas/" },
     // Se sirven desde el propio sitio. El navegador baja cada alfabeto sólo si la página lo usa: la Θ es del griego, y → o ≤, de «extra».
     fonts: [
         {

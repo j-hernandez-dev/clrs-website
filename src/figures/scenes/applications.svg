@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+    <g class="pop" style="--at: 0"><path class="paper ink" d="M34 92H94L118 116V214A8 8 0 0 1 110 222H34A8 8 0 0 1 26 214V100A8 8 0 0 1 34 92Z"/><path class="ink" d="M94 92V116H118"/></g>
+    <g class="pop" style="--at: 0.2"><rect class="fill violet" x="40" y="132" width="34" height="6" rx="3"/></g>
+    <g class="pop" style="--at: 0.27"><rect class="soft" x="40" y="147" width="60" height="6" rx="3"/></g>
+    <g class="pop" style="--at: 0.34"><rect class="fill blue" x="40" y="162" width="46" height="6" rx="3"/></g>
+    <g class="pop" style="--at: 0.41"><rect class="soft" x="40" y="177" width="54" height="6" rx="3"/></g>
+    <g class="pop" style="--at: 0.48"><rect class="fill violet" x="40" y="192" width="40" height="6" rx="3"/></g>
+    <g class="pop" style="--at: 0.3"><text class="t2 mono" x="72" y="244" font-size="12" text-anchor="middle">notas.clrs</text></g>
+    <path class="blue line draw" d="M128 158H166" pathLength="1" style="--at: 0.6"/>
+    <path class="blue line draw" d="M159 151l7 7-7 7" pathLength="1" style="--at: 0.85"/>
+    <g class="pop" style="--at: 0.9"><rect class="paper ink" x="182" y="40" width="274" height="236" rx="12"/><path class="ink" d="M182 72H456"/><text class="t strong" x="198" y="61" font-size="13">Mis notas</text><path class="ink2 line" d="M418 52l9 9M427 52l-9 9M396 57H405"/></g>
+    <g class="pop" style="--at: 1.15"><rect class="field" x="198" y="86" width="168" height="28" rx="6"/><text class="t" x="208" y="105" font-size="12">Repasar los montículos</text></g>
+    <g class="pop" style="--at: 1.25"><rect class="solid" x="374" y="86" width="66" height="28" rx="6"/><text class="whitetext strong" x="407" y="105" font-size="12" text-anchor="middle">Añadir</text></g>
+    <g class="pop" style="--at: 1.35"><rect class="tile green" x="198" y="128" width="18" height="18" rx="5"/><text class="t" x="226" y="141.5" font-size="12.5">Ordenar por inserción</text><path class="green line" d="M203 137.5l2.8 2.8 5.2-5.6"/></g>
+    <g class="pop" style="--at: 1.47"><rect class="tile green" x="198" y="160" width="18" height="18" rx="5"/><text class="t" x="226" y="173.5" font-size="12.5">Búsqueda binaria</text><path class="green line" d="M203 169.5l2.8 2.8 5.2-5.6"/></g>
+    <g class="pop" style="--at: 1.59"><rect class="field" x="198" y="192" width="18" height="18" rx="5"/><text class="t" x="226" y="205.5" font-size="12.5">Tablas de dispersión</text></g>
+    <g class="pop" style="--at: 1.75"><rect class="field0" x="198" y="236" width="242" height="8" rx="4"/><rect class="solid" x="198" y="236" width="160" height="8" rx="4"/><text class="t2" x="198" y="262" font-size="12">2 de 3</text></g>
+    <g class="pop" style="--at: 2"><rect class="tile blue" x="214" y="290" width="210" height="30" rx="15"/><text class="t strong" x="319" y="310" font-size="12.5" text-anchor="middle">notas.exe · sin instalar nada</text></g>
+</svg>

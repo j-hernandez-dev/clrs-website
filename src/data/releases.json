@@ -2,6 +2,7 @@
   "sdk": {
     "version": "4.0.0-beta.1",
     "date": null,
+    "isSigned": false,
     "windows": null,
     "linux": null
   }

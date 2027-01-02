@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150">
+    <g class="pop" style="--at: 0"><rect class="paper ink" x="20" y="14" width="176" height="122" rx="8"/><rect class="tile violet" x="32" y="26" width="56" height="20" rx="5"/><text class="t mono strong" x="60" y="40" font-size="11" text-anchor="middle">RF-001</text><text class="t strong" x="98" y="40" font-size="12.5">Ordenar</text></g>
+    <g class="pop" style="--at: 0.25"><text class="t2" x="32" y="70" font-size="11.5">Prioridad</text><text class="t strong" x="184" y="70" font-size="11.5" text-anchor="end">Alta</text><path class="ink" d="M32 77H184"/></g>
+    <g class="pop" style="--at: 0.39"><text class="t2" x="32" y="93" font-size="11.5">Versión</text><text class="t strong" x="184" y="93" font-size="11.5" text-anchor="end">1.0</text><path class="ink" d="M32 100H184"/></g>
+    <g class="pop" style="--at: 0.53"><text class="t2" x="32" y="116" font-size="11.5">Estado</text><text class="greentext strong" x="184" y="116" font-size="11.5" text-anchor="end">Aprobada</text></g>
+    <path class="blue line draw" d="M196 52H218" pathLength="1" style="--at: 0.7"/>
+    <path class="green line draw" d="M196 98H218" pathLength="1" style="--at: 0.85"/>
+    <g class="pop" style="--at: 0.9"><rect class="tile blue" x="218" y="36" width="68" height="32" rx="6"/><text class="t" x="252" y="56" font-size="12" text-anchor="middle">Código</text></g>
+    <g class="pop" style="--at: 1.05"><rect class="tile green" x="218" y="82" width="68" height="32" rx="6"/><text class="t" x="252" y="102" font-size="12" text-anchor="middle">Prueba</text></g>
+</svg>

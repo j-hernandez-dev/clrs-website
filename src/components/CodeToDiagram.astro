@@ -1,0 +1,424 @@
+---
+// La animación de Inicio: un programa que se escribe, pasa línea a línea a su diagrama de flujo y se ejecuta en él.
+// Las figuras, sus colores y sus textos son los de CLRS Kit. Sin JavaScript, o si el sistema pide menos movimiento, se ve el final.
+
+type Token = [kind: "" | "word" | "number", text: string];
+
+const CODE: { indent: number; node: string; tokens: Token[] }[] = [
+    { indent: 0, node: "set", tokens: [["", "A = ["], ["number", "3"], ["", ", "], ["number", "8"], ["", ", "], ["number", "2"], ["", ", "], ["number", "9"], ["", ", "], ["number", "5"], ["", "]"]] },
+    { indent: 0, node: "first", tokens: [["", "mayor = A["], ["number", "0"], ["", "]"]] },
+    { indent: 0, node: "loop", tokens: [["word", "para"], ["", " i = "], ["number", "1"], ["word", " hasta"], ["number", " 4"]] },
+    { indent: 1, node: "test", tokens: [["word", "si"], ["", " A[i] > mayor"]] },
+    { indent: 2, node: "take", tokens: [["", "mayor = A[i]"]] },
+    { indent: 0, node: "write", tokens: [["word", "escribir"], ["", " mayor"]] }
+];
+
+/** Las figuras del diagrama: su forma, el centro y lo que miden. */
+const NODES = [
+    { id: "start", shape: "pill", kind: "end", x: 165, y: 24, width: 112, height: 32, text: "Inicio" },
+    { id: "set", shape: "box", kind: "process", x: 165, y: 82, width: 186, height: 34, text: "A = [3, 8, 2, 9, 5]" },
+    { id: "first", shape: "box", kind: "process", x: 165, y: 140, width: 140, height: 34, text: "mayor = A[0]" },
+    { id: "loop", shape: "hexagon", kind: "choice", x: 165, y: 208, width: 176, height: 38, text: "Para i = 1 hasta 4" },
+    { id: "test", shape: "diamond", kind: "choice", x: 165, y: 300, width: 190, height: 88, text: "A[i] > mayor" },
+    { id: "take", shape: "box", kind: "process", x: 343, y: 300, width: 110, height: 34, text: "mayor = A[i]" },
+    { id: "write", shape: "slanted", kind: "write", x: 165, y: 430, width: 150, height: 34, text: "Salida mayor" },
+    { id: "end", shape: "pill", kind: "end", x: 165, y: 488, width: 112, height: 32, text: "Fin" }
+];
+
+/** Las flechas: por dónde van, y dónde y hacia dónde termina cada una. */
+const EDGES = [
+    { id: "start-set", path: "M165 40V63", tip: [165, 64, 90] },
+    { id: "set-first", path: "M165 99V121", tip: [165, 122, 90] },
+    { id: "first-loop", path: "M165 157V187", tip: [165, 188, 90] },
+    { id: "loop-test", path: "M165 227V254", tip: [165, 255, 90] },
+    { id: "test-take", path: "M260 300H286", tip: [287, 300, 0] },
+    { id: "take-loop", path: "M343 283V222Q343 208 329 208H255", tip: [254, 208, 180] },
+    { id: "test-loop", path: "M165 344V354Q165 368 179 368H396Q410 368 410 354V222Q410 208 396 208H255", tip: [254, 208, 180] },
+    { id: "loop-write", path: "M77 208H42Q28 208 28 222V378Q28 392 42 392H151Q165 392 165 404V411", tip: [165, 412, 90] },
+    { id: "write-end", path: "M165 447V470", tip: [165, 471, 90] }
+];
+
+const VALUES = [3, 8, 2, 9, 5];
+
+const outline = ({ shape, width, height }: typeof NODES[number]) => {
+    const w = width / 2, h = height / 2;
+
+    switch (shape) {
+        case "hexagon": return `${-w},0 ${10 - w},${-h} ${w - 10},${-h} ${w},0 ${w - 10},${h} ${10 - w},${h}`;
+        case "diamond": return `${-w},0 0,${-h} ${w},0 0,${h}`;
+        default: return `${16 - w},${-h} ${w},${-h} ${w - 16},${h} ${-w},${h}`;
+    }
+};
+---
+
+<div class="stage" data-code-to-diagram data-pagefind-ignore>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="frame">
+        <div class="bar">
+            <span>mayor.clrs</span>
+            <button type="button" hidden><span class="pause"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" /></svg>Pausar</span><span class="play"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z" /></svg>Reproducir</span></button>
+        </div>
+        <div
+            class="body" role="img"
+            aria-label="Un programa que busca el mayor de cinco números se convierte, línea a línea, en su diagrama de flujo. Después se ejecuta, y el recorrido pasa por cada figura hasta escribir 9."
+        >
+            <div class="code" aria-hidden="true">
+                {CODE.map(({ indent, node, tokens }) => (
+                    <div class="line" data-node={node} style={`--indent: ${indent}`}><span class="text">{tokens.map(([kind, text]) => <span class={kind || undefined}>{text}</span>)}</span></div>
+                ))}
+            </div>
+            <div class="diagram" aria-hidden="true">
+                <svg viewBox="0 0 420 512" width="420" height="512">
+                    {EDGES.map(({ id, path, tip: [x, y, turn] }) => (
+                        <g class="edge" data-edge={id}><path class="way" d={path} pathLength="1" /><path class="tip" d="M0 0-9-4.5Q-7-0-9 4.5Z" transform={`translate(${x} ${y}) rotate(${turn})`} /></g>
+                    ))}
+                    <g class="answer" data-edge="test-take"><text x="271" y="291">Sí</text></g>
+                    <g class="answer" data-edge="test-loop"><text x="181" y="360">No</text></g>
+                    {NODES.map(node => (
+                        <g transform={`translate(${node.x} ${node.y})`}>
+                            <g class={`node ${node.kind}`} data-node={node.id} data-box={[node.x, node.y, node.width, node.height].join(" ")}>
+                                {node.shape === "pill" || node.shape === "box"
+                                    ? <rect x={-node.width / 2} y={-node.height / 2} width={node.width} height={node.height} rx={node.shape === "pill" ? node.height / 2 : 4} />
+                                    : <polygon points={outline(node)} />}
+                                <text y="4.5">{node.text}</text>
+                            </g>
+                        </g>
+                    ))}
+                    <circle class="runner" r="6" cx="0" cy="0" />
+                </svg>
+            </div>
+            <div class="state" aria-hidden="true">
+                <div class="array">{VALUES.map((value, index) => <div class:list={["cell", { best: value === 9 }]}><span>{value}</span><small>{index}</small></div>)}</div>
+                <dl>
+                    <div><dt>i</dt><dd data-value="i">4</dd></div>
+                    <div><dt>mayor</dt><dd data-value="mayor">9</dd></div>
+                    <div class="output"><dt>Escribe</dt><dd data-value="output">9</dd></div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { play } from "../scripts/codeToDiagram";
+
+    document.querySelectorAll<HTMLElement>("[data-code-to-diagram]").forEach(play);
+</script>
+
+<style>
+    .stage {
+        position: relative;
+        isolation: isolate;
+        text-align: start;
+    }
+
+    .glow {
+        position: absolute;
+        inset: 8% 4% -4%;
+        z-index: -1;
+        border-radius: 50%;
+        background: var(--clrs-gradient);
+        opacity: 0.45;
+        filter: blur(64px);
+    }
+
+    /* Es oscura en los dos temas, como el código. */
+    .frame {
+        overflow: hidden;
+        border: 1px solid #2a3050;
+        border-radius: 1rem;
+        background:
+            radial-gradient(36rem 26rem at 78% 30%, rgb(122 53 232 / 20%), transparent 70%),
+            radial-gradient(34rem 26rem at 12% 90%, rgb(22 114 194 / 20%), transparent 70%),
+            #0d1020;
+        color: #e6e9f5;
+        font-family: var(--__sl-font-mono);
+        font-variant-ligatures: none;
+    }
+
+    .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 2.75rem;
+        padding-inline: 1.25rem 0.5rem;
+        border-bottom: 1px solid #2a3050;
+        color: #a7aecb;
+        font-size: var(--sl-text-xs);
+    }
+
+    button {
+        padding: 0.375rem 0.75rem;
+        border: 0;
+        border-radius: 0.375rem;
+        background: none;
+        color: #a7aecb;
+        font-family: var(--__sl-font);
+        font-size: var(--sl-text-xs);
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1c2550;
+        color: #ffffff;
+    }
+
+    button:focus-visible {
+        outline-color: #8ab8ff;
+        outline-offset: -2px;
+    }
+
+    button span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    button svg {
+        fill: currentColor;
+    }
+
+    button[data-state="playing"] .play,
+    button[data-state="paused"] .pause {
+        display: none;
+    }
+
+    .body {
+        position: relative;
+        display: grid;
+        grid-template: "code diagram" 1fr "state diagram" auto / 1fr 1fr;
+        gap: 1.5rem 2rem;
+        padding: 2rem;
+    }
+
+    .code {
+        grid-area: code;
+        align-self: center;
+        font-size: clamp(0.9375rem, 1.5vw, 1.1875rem);
+        line-height: 2.2;
+        white-space: pre;
+    }
+
+    .line {
+        padding-inline: calc(var(--indent) * 4ch + 0.75rem) 0.75rem;
+        border-inline-start: 3px solid transparent;
+        border-radius: 0.25rem;
+    }
+
+    .line.active {
+        border-color: #8ab8ff;
+        background: #1c2550;
+    }
+
+    .text {
+        display: inline-block;
+    }
+
+    .word {
+        color: #c4a1ff;
+    }
+
+    .number {
+        color: #f5b97a;
+    }
+
+    .diagram {
+        grid-area: diagram;
+        display: grid;
+        place-items: center;
+    }
+
+    .diagram svg {
+        width: 100%;
+        max-width: 28rem;
+        height: auto;
+        overflow: visible;
+    }
+
+    .way {
+        fill: none;
+        stroke: #7f88ad;
+        stroke-width: 1.75;
+        stroke-dasharray: 1;
+    }
+
+    .tip {
+        fill: #7f88ad;
+    }
+
+    text {
+        fill: #e6e9f5;
+        font-size: 13px;
+        text-anchor: middle;
+    }
+
+    .answer text {
+        fill: #a7aecb;
+        font-size: 12px;
+    }
+
+    .node {
+        stroke-width: 1.75;
+    }
+
+    .node text {
+        stroke: none;
+    }
+
+    .end {
+        fill: #2f55e4;
+        stroke: #8ab8ff;
+    }
+
+    .process {
+        fill: #1a2040;
+        stroke: #4f86f7;
+    }
+
+    .choice {
+        fill: #241c4a;
+        stroke: #c4a1ff;
+    }
+
+    .write {
+        fill: #10291d;
+        stroke: #7fd6a4;
+    }
+
+    .node > :is(rect, polygon) {
+        transition: filter 0.25s, stroke-width 0.25s;
+    }
+
+    .node.active > :is(rect, polygon) {
+        stroke-width: 3;
+        filter: drop-shadow(0 0 9px currentColor);
+    }
+
+    .end, .process { color: #5b8dff; }
+    .choice { color: #a877ff; }
+    .write { color: #4fc98a; }
+
+    .runner {
+        fill: #ffffff;
+        filter: drop-shadow(0 0 6px #8ab8ff) drop-shadow(0 0 12px #8ab8ff);
+        opacity: 0;
+    }
+
+    .state {
+        grid-area: state;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 1rem 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #2a3050;
+    }
+
+    .array {
+        display: flex;
+        gap: 0.375rem;
+    }
+
+    .cell {
+        display: grid;
+        gap: 0.25rem;
+        text-align: center;
+    }
+
+    .cell span {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1.5px solid #2a3050;
+        border-radius: 0.375rem;
+        background: #161a2e;
+        font-size: var(--sl-text-base);
+        transition: border-color 0.2s, background 0.2s, translate 0.25s;
+    }
+
+    .cell small {
+        color: #a7aecb;
+        font-size: var(--sl-text-2xs);
+    }
+
+    .cell.current span {
+        border-color: #c4a1ff;
+        translate: 0 -0.25rem;
+    }
+
+    .cell.best span {
+        border-color: #7fd6a4;
+        background: #10291d;
+    }
+
+    dl {
+        display: flex;
+        gap: 1.5rem;
+        margin: 0;
+    }
+
+    dt {
+        color: #a7aecb;
+        font-size: var(--sl-text-xs);
+    }
+
+    dd {
+        min-width: 2ch;
+        min-height: 2rem;
+        margin: 0;
+        font-size: var(--sl-text-xl);
+        line-height: 2rem;
+    }
+
+    .output dd {
+        color: #7fd6a4;
+    }
+
+    .body > :global(.chip) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: grid;
+        place-items: center;
+        border: 1.5px solid #8ab8ff;
+        border-radius: 0.375rem;
+        background: #1c2550;
+        box-shadow: 0 0 24px rgb(91 141 255 / 55%);
+        white-space: pre;
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+    }
+
+    /* Hasta que empieza, nada a medias. */
+    :global(.motion) .stage:not([data-ready]) :is(.code, .diagram, .state) {
+        opacity: 0;
+    }
+
+    /* En un móvil, el código y el diagrama ocupan el mismo sitio: uno se convierte en el otro. */
+    @media (max-width: 50rem) {
+        .body {
+            grid-template: "code" auto "diagram" auto "state" auto / minmax(0, 1fr);
+            padding: 1.25rem 1rem;
+        }
+
+        [data-ready] .code,
+        [data-ready] .diagram {
+            grid-area: 1 / 1;
+        }
+
+        [data-ready] .body {
+            grid-template: "both" auto "state" auto / minmax(0, 1fr);
+        }
+
+        [data-ready] .state {
+            grid-area: 2 / 1;
+        }
+
+        .state {
+            gap: 1rem 1.5rem;
+            padding-top: 1.25rem;
+        }
+    }
+</style>

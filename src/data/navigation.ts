@@ -28,7 +28,7 @@ const LESSONS = [
     { label: "Bibliotecas y archivos", icon: "books", pages: ["bibliotecas", "archivos", "errores"] },
     { label: "Estructuras y memoria", icon: "records", pages: ["estructuras", "metodos", "memoria"] },
     { label: "Comandos de CLRS SDK", icon: "terminal", pages: ["comando", "ejecutar", "probar", "exportar", "compilar", "ver-bytecode", "servidores"] },
-    { label: "Herramientas de CLRS Kit", icon: "toolbox", pages: ["diagrama-de-flujo", "requisitos", "panel-de-pruebas", "depurador", "complejidad"] }
+    { label: "Herramientas de CLRS Kit", icon: "toolbox", pages: ["diagrama-de-flujo", "requisitos", "explorador-de-pruebas", "depurador", "complejidad"] }
 ];
 
 /** Cómo está hecho CLRS. */

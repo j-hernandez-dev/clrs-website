@@ -137,7 +137,8 @@ Son los del logo. Sirven para la marca, y no para escribir ni para pintar contro
 | Tinta | `#0B1033` | 18.5 |
 
 **El degradado** (`--clrs-gradient`) va de `#1672C2` a `#2F55E4` y a `#7A35E8`, en diagonal. Es algo más oscuro que el del logo para que el texto
-blanco se lea en todos sus puntos. Lo llevan el botón principal, uno por pantalla, y [la banda de descarga](#la-banda-de-descarga).
+blanco se lea en todos sus puntos. Lo llevan el botón principal, uno por pantalla, [la banda de descarga](#la-banda-de-descarga) y las
+palabras que se destacan en dos títulos de Inicio. En el tema oscuro, éstas van en los tonos claros: `#5CC8FB`, `#8AB8FF` y `#C4A1FF`.
 
 ### Los papeles
 
@@ -161,8 +162,8 @@ En el código se usa siempre la variable, nunca el valor. Cada papel tiene su co
 Starlight llama `white` y `black` a los extremos de su escala, que se dan la vuelta con el tema: `--sl-color-white` es el color de los títulos
 también en claro.
 
-La parte de arriba de Inicio tiene un velo de `--clrs-active` que se apaga hacia abajo, y la de Descargar, el degradado. Son los únicos fondos que no
-son lisos.
+La parte de arriba de Inicio y el fondo de sus ilustraciones tienen un velo azul y violeta, con los fondos de los iconos de los temas. La de Descargar,
+el degradado. Son los únicos fondos que no son lisos.
 
 ### Los avisos
 
@@ -231,7 +232,7 @@ una inclinada a la fuerza.
 - **Un solo título de primer nivel por página**, y los demás en orden, sin saltarse ninguno.
 - **Las líneas no pasan de unos 75 caracteres:** 45 rem en la documentación y 44 en una entradilla.
 - **Los títulos grandes** van algo más juntos (−0.02 em) y repartidos por igual entre sus líneas (`text-wrap: balance`).
-- **A la izquierda.** Ni texto justificado ni párrafos centrados.
+- **A la izquierda.** Nada va justificado. Sólo se centran el título y la entradilla de Inicio y de las secciones que presentan tarjetas.
 - **Negrita** para lo que se busca con la vista; *cursiva* para el título de un libro. Ni subrayado que no sea un enlace, ni frases en mayúsculas.
 - **Con letra de código**, lo que se escribe tal cual: `Longitud(A)`, `clrs exportar`, `programa.clrs`.
 - **El código, sin ligaduras.** `>=` se ve como los dos signos que hay que escribir, y no como uno solo.
@@ -264,13 +265,14 @@ una inclinada a la fuerza.
 | 10 px | Avisos, tarjetas, bloques de código y capturas pequeñas |
 | 14 px | Paneles, tablas y capturas grandes |
 
-- **Líneas, no sombras.** Una caja se distingue por un borde de 1 px. Sólo tiene sombra lo que flota sobre la página: un menú abierto o el buscador.
+- **Líneas, no sombras.** Una caja se distingue por un borde de 1 px. Sólo tiene sombra lo que flota sobre la página: un menú abierto, el buscador, el programa
+  de la banda de descarga y la animación de Inicio, que tiene un halo con el degradado.
 - **Cuándo cambia la página:** a 45 rem, las tablas del catálogo pasan a ser fichas; a 50 aparecen los apartados en la cabecera y el panel izquierdo, y a 72, el
   índice de la página. Entre medias, las columnas se reparten solas según lo que quepa.
 
 ## 6. Iconos de la interfaz
 
-Hay dos juegos, y cada uno tiene su sitio.
+Hay dos juegos, y cada uno tiene su sitio. Aparte están [las marcas de otros](#las-marcas-de-otros).
 
 ### Los de los controles
 
@@ -292,7 +294,8 @@ Hay dos juegos, y cada uno tiene su sitio.
 
 ### Los de los temas
 
-Representan un grupo de Aprendizaje, una parte de Documentación, una biblioteca o uno de sus grupos, en las tarjetas que llevan a ellos.
+Representan un grupo de Aprendizaje, una parte de Documentación, una biblioteca, uno de sus grupos o una herramienta, en las tarjetas que llevan a ellos.
+También los pasos para instalar.
 
 - **Están en un banco**, [`src/icons/`](../src/icons/): un SVG por icono, que se llama en inglés por lo que dibuja. Nunca se dibujan dentro de una página.
 - **Un mismo trazo:** cuadrícula de 24 × 24, líneas de 1.5 px con los extremos redondos y sin relleno, salvo algún punto. Sin color en el archivo:
@@ -307,6 +310,20 @@ Representan un grupo de Aprendizaje, una parte de Documentación, una biblioteca
 | **Cian** | `#0B7399`, `#E0F4FD` | `#5CC8FB`, `#0F2F45` | Datos, Arreglos, Comandos de CLRS SDK, CLRS SDK, `clrs.lib.gui` y 8 grupos |
 | **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit, CLRS Kit, `clrs.lib.tst` y 8 grupos |
 
+Los que no están en la tabla, como los de las herramientas y los de los pasos, siguen la misma regla: dos seguidos no repiten tono.
+
+### Las marcas de otros
+
+| Marca | Dónde | De dónde sale |
+| --- | --- | --- |
+| **Visual Studio Code** | En Descargar, para llevar a su página | [`src/assets/marks/`](../src/assets/marks/), el que trae el propio programa |
+| **GitHub** | En Descargar, sobre los enlaces a los repositorios | El de Starlight |
+
+- **No se tocan:** ni los colores de la de Visual Studio Code, ni la forma, ni un fondo detrás. Alrededor queda aire.
+- **Sólo para llevar a su sitio**, como piden [las normas de Visual Studio Code](https://code.visualstudio.com/brand). Nunca para presentar CLRS Kit, que
+  lleva nuestro logo.
+- **No forman un rótulo** con el nombre al lado: el título dice qué se recomienda.
+
 Los iconos de la extensión y los de los programas con ventanas son [otro](https://github.com/j-hernandez-dev/clrs-kit-esp/blob/main/docs/development/guide.md#añadir-o-usar-un-icono)
 y [otro](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/libraries/gui-appearance.md#6-iconos) banco: cada uno sigue el aspecto del sitio donde se ve.
 
@@ -317,7 +334,12 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 | Componente | Para qué | Cómo es |
 | --- | --- | --- |
 | **Cabecera** (`Header`) | Ir a cada apartado desde cualquier página | Logo de 40 px (32 en un móvil), «CLRS», los cuatro apartados, el buscador y el selector de tema. Se queda arriba al bajar |
-| **Pie** (`Footer`) | Lo que se busca al terminar | En las páginas anchas: una línea sobre la licencia y los enlaces a los apartados |
+| **Pie** (`Footer`) | Lo que se busca al terminar | [En la estructura](#el-pie) |
+| **Selector de sistema** | Elegir Windows o Linux en Descargar | Dos opciones en una caja, con la elegida en blanco. Hay uno, en la banda |
+| **Paso** (`.steps`) | Instalar, de un vistazo | Una tarjeta por paso, con su icono y su número grande en la esquina |
+| **Tarjeta de herramienta** (`.tool`) | Presentar una herramienta en Inicio | Icono, nombre, una frase y su ilustración. Toda ella se puede pulsar |
+| **Ilustración** (`Scene`) | Apoyar una idea | [En las figuras](#las-ilustraciones) |
+| **Animación de Inicio** (`CodeToDiagram`) | Enseñar qué hace CLRS | [En las figuras](#la-animación-de-inicio) |
 | **Botón principal** (`.button.main`) | La acción de la página | Degradado, texto blanco, 46 px de alto. Uno por pantalla |
 | **Botón** (`.button`) | Las demás acciones | Fondo de la página y borde de 1 px. Mide lo mismo |
 | **Enlace** | Ir a otro sitio | Azul y subrayado dentro de un texto. En un menú, sin subrayar |
@@ -333,7 +355,7 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 | **Código y diagrama** (`Beside`) | Un programa corto y su diagrama de flujo | Uno al lado del otro; en un móvil, uno debajo |
 | **Recorrido** (`Flow`) | Por dónde pasa algo | De tres a cinco cajas azules unidas por flechas |
 | **Pasos** (`Steps`) | Hacer algo en orden | Numerados. Cada uno, una sola acción |
-| **Pestañas** (`Tabs`) | Lo mismo para varios sistemas | Windows primero. Lo que se elige vale para todas las de la página |
+| **Pestañas** (`Tabs`) | Dos formas de hacer lo mismo, en una lección | Lo que se elige vale para todas las de la página |
 | **Tabla** | Comparar o consultar | Cabecera sobre superficie, líneas entre filas. En un móvil, cada fila es una ficha o la tabla se desplaza dentro de su caja |
 | **Insignia** (`Badge`) | El estado de una versión | Una palabra: «Estable», «Beta», «Recomendada» |
 | **Tarjeta con lista** (`TopicList`) | Llevar a las páginas de un grupo | El icono del tema, un título y sus enlaces, uno por línea |
@@ -348,14 +370,17 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 Ocupa todo el ancho con el degradado, igual en los dos temas. Lo que lleva encima es blanco, también el foco del teclado. A la izquierda, de arriba abajo:
 
 1. **Su nombre y qué es**, en dos o tres líneas.
-2. **Un botón por sistema**, con lo que ocupa. El del equipo de quien mira va primero y es el principal: blanco con el texto azul. El otro sólo tiene borde.
-3. **La versión y su fecha**, en pequeño, con el enlace para comprobar la descarga.
+2. **Tu sistema:** Windows o Linux. Sale elegido el del equipo de quien mira, o el que eligió la última vez. **Vale para toda la página**, que sólo enseña lo de
+   ese sistema. No se vuelve a preguntar más abajo.
+3. **Un solo botón**, el de ese sistema, con lo que ocupa: blanco con el texto azul.
+4. **La versión y su fecha**, en pequeño, con el enlace para comprobar la descarga.
 
 A la derecha, un programa corto y lo que escribe. En un móvil va debajo.
 
-Después de la banda van los enlaces a las partes de la página y, en su propia sección, la extensión: se instala en segundo lugar.
+Después de la banda van los enlaces a las partes de la página: los cuatro pasos para instalar; el editor y la extensión, cada uno con su logo; comprobar la
+descarga y desinstalar, uno junto al otro; y GitHub, con su marca, la licencia y los repositorios.
 
-Si todavía no hay nada que descargar, en lugar de los botones va una nota que lo dice. Nunca un botón apagado.
+Si todavía no hay nada que descargar, en lugar del botón va una nota que lo dice. Nunca un botón apagado.
 
 ## 8. Estados e interacciones
 
@@ -374,10 +399,13 @@ Si todavía no hay nada que descargar, en lugar de los botones va una nota que l
 
 ### El movimiento
 
-- **Señalar cambia al instante.** Sólo se anima lo que se abre o se cierra, en 200 ms.
+- **Señalar cambia al instante.** Lo que se abre o se cierra se anima en 200 ms.
 - **Bajar a una sección** es suave.
-- Si el sistema pide **menos movimiento**, no hay ninguno.
-- **Nada se mueve solo:** ni carruseles, ni fondos animados, ni contadores.
+- **En Inicio y en Descargar, el contenido aparece al llegar a él** (`Motion`): sube 28 px mientras se aclara, en 0.8 segundos y una sola vez. Lo que entra a la
+  vez lo hace por turnos, separados 90 ms. Las ilustraciones se dibujan en ese momento: los trazos se recorren y las piezas salen una a una.
+- **Sólo una cosa se mueve sin parar:** [la animación de Inicio](#la-animación-de-inicio). Tiene un botón para pausarla y se detiene al salir de la pantalla.
+- **En la documentación no se mueve nada.** Ni ahí ni en ningún sitio hay carruseles, fondos animados ni contadores.
+- Si el sistema pide **menos movimiento**, o no hay JavaScript, no hay ninguno y todo está a la vista desde el principio.
 
 ### Las reglas
 
@@ -392,13 +420,14 @@ Si todavía no hay nada que descargar, en lugar de los botones va una nota que l
 
 | Dirección | Apartado |
 | --- | --- |
-| `/` | **Inicio.** Qué es CLRS, qué son el SDK y la extensión, y por qué elegirlo |
-| `/descargar/` | **Descargar.** La banda con los dos botones, la extensión y el editor que recomendamos, cómo se instala, también desde la terminal, cómo se quita, GitHub y la licencia |
+| `/` | **Inicio.** La animación, qué es CLRS, qué son el SDK y la extensión, por qué elegirlo, las herramientas y por dónde empezar |
+| `/descargar/` | **Descargar.** La banda, los cuatro pasos, el editor y la extensión, cómo se comprueba, cómo se quita, GitHub y la licencia. Todo, para el sistema elegido |
 | `/aprendizaje/` | **Aprendizaje.** El lenguaje en lecciones cortas, los comandos del SDK y las herramientas de CLRS Kit |
 | `/documentacion/` | **Documentación.** Cómo funciona por dentro y [el catálogo de las bibliotecas](#10-el-catálogo-de-las-bibliotecas) |
 
 - **El sitio no depende de otros.** Lo que explica está escrito en él. No enlaza a los documentos de los repositorios, que pueden cambiar de sitio: sólo a
   la portada de `clrs-sdk` y a la de `clrs-kit-esp`, en Descargar.
+- **Las páginas de información**, `/privacidad/` y `/firma-de-codigo/`, no son apartados: se llega a ellas desde [el pie](#el-pie).
 - **Las direcciones** son palabras en español, en minúsculas, sin acentos y separadas por guiones. Una publicada no cambia; si tiene que cambiar, la
   antigua lleva a la nueva.
 - **No más de tres niveles:** apartado, tema y página.
@@ -414,7 +443,8 @@ botón del menú. El menú tiene los apartados y, debajo, el panel de aquél en 
 - **Va de menos a más.** Empezar, datos, estructuras de control, subprogramas, arreglos, bibliotecas y archivos, estructuras y memoria. Las bibliotecas van
   antes que las estructuras porque éstas necesitan una.
 - **Después, lo que se usa con el lenguaje:** los comandos de CLRS SDK, uno por página y con su utilidad, y las herramientas de CLRS Kit, cada una con su
-  nombre: Diagrama de flujo, Especificador de requisitos, Panel de pruebas, Depurador y Analizador de complejidad algorítmica.
+  nombre: Diagrama de flujo, Especificador de requisitos, Explorador de pruebas, Depurador y Analizador de complejidad algorítmica. Inicio las presenta en el
+  mismo orden.
 - **Una lección explica una cosa** en una pantalla o dos: qué es, un ejemplo que se ejecuta y lo que sorprende. Los detalles de una función están en el
   catálogo.
 - **No repite el catálogo ni la teoría del libro.** Lleva a ellos.
@@ -428,9 +458,23 @@ El panel izquierdo tiene dos partes:
 | **Cómo funciona** | El proyecto, el SDK y la extensión por dentro: qué piezas hay y qué hace cada una |
 | **Bibliotecas** | Un filtro, la lista con todas las funciones y las cuatro bibliotecas, plegadas: biblioteca, grupo y función |
 
+### El pie
+
+- **En las páginas anchas**, el logo y cuatro listas: el sitio, la instalación, el proyecto en GitHub y la información. No repite lo que ya dice la página.
+- **En la documentación**, sólo las dos páginas de información, después de la paginación.
+
+Las de información siempre están en él:
+
+| Página | Qué dice |
+| --- | --- |
+| **Aviso de privacidad** | Qué datos usan el sitio, el SDK y la extensión, para qué y dónde se quedan. Si algo cambia, se dice ahí antes de aplicarlo, con su fecha |
+| **Firma de código** | Qué programas se firman, cómo se crean y quién los aprueba. Lleva también el nombre *Code signing policy* y dos frases en inglés, que son [las que pide SignPath](https://signpath.org/terms) |
+
+Cada afirmación de estas páginas tiene que poder comprobarse en el código o en la configuración del servidor.
+
 ### Las páginas anchas
 
-Son las que convencen o resuelven algo de una vez: inicio, descarga y la de error.
+Son las que convencen o resuelven algo de una vez: inicio, descarga, las de información y la de error.
 
 1. **La cabecera de la página:** título, una presentación de dos o tres líneas y la acción. Cabe en la primera pantalla.
 2. **Secciones**, cada una con una sola idea: título, entradilla y su contenido. Las separa una línea.
@@ -567,8 +611,8 @@ depende de otro repositorio y, aun así, no se queda atrás.
 
 ## 11. Figuras, diagramas y capturas
 
-**Se dibuja todo lo que se pueda dibujar.** Una captura sólo va donde hay que ver una ventana de VS Code: el editor con su diagrama, las
-pruebas y el depurador.
+**Se dibuja todo lo que se pueda dibujar.** Una captura sólo va en la lección de una herramienta que es una ventana de VS Code: las pruebas y el depurador.
+En Inicio no hay ninguna.
 
 | Qué | Cómo |
 | --- | --- |
@@ -576,7 +620,28 @@ pruebas y el depurador.
 | **Figuras** (`Figure`) | SVG, para lo que cuesta explicar con palabras: un arreglo, una llamada, la memoria. Toman los colores del tema, y lo que se mira va en azul |
 | **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit, sin retocar el dibujo, en claro y en oscuro |
 | **Ventanas de CLRS Kit** (`AppWindow`) | SVG sacado de la ventana de verdad, en claro y en oscuro. Los requisitos y el informe de complejidad |
+| **Ilustraciones** (`Scene`) | SVG en [`src/figures/scenes/`](../src/figures/scenes/), para las ideas y las herramientas de Inicio |
+| **La animación de Inicio** (`CodeToDiagram`) | Un programa que se convierte en su diagrama y se ejecuta |
 | **Capturas** | De la versión que se describe |
+
+### La animación de Inicio
+
+Enseña en unos 20 segundos lo que hace CLRS: un programa se escribe, cada línea viaja hasta su figura del diagrama y el recorrido lo ejecuta, con lo que vale cada
+variable.
+
+- **Es verdad:** el programa da ese resultado, y las figuras, sus colores y sus textos son los de CLRS Kit.
+- **Es oscura en los dos temas**, como el código.
+- **En un móvil**, el código y el diagrama ocupan el mismo sitio, y uno se convierte en el otro.
+- **Tiene un texto alternativo** que cuenta lo que pasa. Quieta, enseña el final.
+
+### Las ilustraciones
+
+- **Representan, no retratan.** Simplifican una herramienta o una idea, y el texto de al lado lo explica. Por eso un lector de pantalla no las lee.
+- **Con los tres tonos** de los iconos, los de los avisos para lo que está bien o mal, y grises. Nunca con valores sueltos: con las clases de `Scene`, que cambian
+  con el tema.
+- **Miden** 480 × 340 las de las ideas y 300 × 150 las de las herramientas. Su texto se lee también en un móvil.
+
+### Las figuras y las capturas
 
 Para las figuras:
 
@@ -591,7 +656,8 @@ Para las capturas:
 - **Recortadas a lo que se explica.** Se guardan más grandes de lo que se ven, y Astro crea las demás.
 - **Con borde** de 1 px y sus esquinas. Sin sombras, sin marcos de portátil y sin inclinarlas.
 - **Con un texto alternativo** que diga lo que enseñan, no «captura de pantalla», y un pie si hace falta.
-- **Nada de fotos de archivo ni dibujos de relleno.** Lo que ilustra a CLRS es su código, sus figuras y sus herramientas.
+- **Nada de fotos de archivo ni dibujos de relleno.** Lo que ilustra a CLRS es su código, sus figuras y sus herramientas. Un dibujo que se puede quitar sin
+  que se entienda menos, sobra.
 - **La imagen para compartir** una página mide 1200 × 630: el nombre, el título y el fondo oscuro.
 
 ## 12. Accesibilidad
@@ -643,7 +709,7 @@ extensión y su referencia. De ellos se toma la organización, no el aspecto.
 | El ensamblado, la herencia y las sobrecargas | En CLRS no existen: una función tiene una sola forma |
 | Sus colores, sus letras y sus dibujos | Son su identidad. La nuestra sale del logo |
 
-Lo que es propio de CLRS: el hexágono, el azul con un solo degradado, el código siempre oscuro, las capturas de sus herramientas y una voz que explica
+Lo que es propio de CLRS: el hexágono, el azul con un solo degradado, el código siempre oscuro, el programa que se convierte en diagrama y una voz que explica
 en lugar de vender.
 
 ## 14. Cómo se aplica
@@ -656,7 +722,8 @@ en lugar de vender.
 | Los colores del código | [`src/syntax/CodeTheme.mjs`](../src/syntax/CodeTheme.mjs) |
 | La cabecera, el pie y las demás piezas propias | [`src/components/`](../src/components/) |
 | Los iconos de los temas | [`src/icons/`](../src/icons/), y sus tonos en [`TopicIcon.astro`](../src/components/TopicIcon.astro) |
-| Las figuras y los diagramas | [`src/figures/`](../src/figures/) |
+| Las figuras, los diagramas y las ilustraciones | [`src/figures/`](../src/figures/) |
+| Lo que aparece al bajar, y la animación de Inicio | [`Motion.astro`](../src/components/Motion.astro) y [`codeToDiagram.ts`](../src/scripts/codeToDiagram.ts) |
 | El orden de los paneles | [`src/data/navigation.ts`](../src/data/navigation.ts) |
 | Las lecciones y «Cómo funciona» | [`src/content/docs/`](../src/content/docs/) |
 | El catálogo | [`src/content/catalog/`](../src/content/catalog/) |

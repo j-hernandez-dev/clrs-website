@@ -1,0 +1,74 @@
+---
+import Policy from "../components/Policy.astro";
+import { ISSUES } from "../data/releases";
+---
+
+<Policy
+    title="Aviso de privacidad" updated="1 de enero de 2027"
+    intro="CLRS no recoge datos personales. Ni este sitio, ni CLRS SDK, ni la extensión CLRS Kit te piden una cuenta, te siguen o envían información sobre ti."
+>
+    <p>Aquí está, pieza por pieza, qué información se usa, para qué y dónde se queda.</p>
+
+    <h2>Este sitio</h2>
+    <ul>
+        <li><strong>No usa cookies</strong>, ni anuncios, ni programas que midan lo que haces.</li>
+        <li><strong>Todo sale de clrs-lang.org:</strong> las letras, las imágenes y el buscador. Lo que escribes en el buscador no sale de tu navegador.</li>
+        <li>
+            <strong>Tu dirección IP</strong> llega al servidor con cada página que pides, como en cualquier sitio, porque hace falta para contestarte. No
+            guardamos un registro de visitas. Si algo falla en el servidor, puede quedar anotado el fallo con la petición que lo causó, y sólo se usa para arreglarlo.
+        </li>
+    </ul>
+    <p>Para tu comodidad, tu navegador recuerda algunas cosas. No se envían a nadie, y se borran al borrar los datos del sitio:</p>
+    <div class="data">
+        <table>
+            <thead><tr><th scope="col">Qué se recuerda</th><th scope="col">Para qué</th><th scope="col">Hasta cuándo</th></tr></thead>
+            <tbody>
+                <tr><td>El tema, claro u oscuro</td><td>Enseñarte el sitio como lo elegiste</td><td>Hasta que lo borres</td></tr>
+                <tr><td>Windows o Linux, y las pestañas que eliges en las lecciones</td><td>Darte las instrucciones de tu sistema</td><td>Hasta que lo borres</td></tr>
+                <tr><td>Qué partes del panel izquierdo están abiertas</td><td>Dejarlo como estaba al cambiar de página</td><td>Hasta cerrar la pestaña</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>CLRS SDK</h2>
+    <p>
+        No transmite información a otros equipos. Tus programas, sus datos y sus resultados se quedan en el tuyo. No busca actualizaciones ni cuenta cuántas veces
+        se usa.
+    </p>
+    <p>
+        Para depurar en una terminal, sus procesos se hablan por la red interna de tu propio equipo. Esa conexión no sale de él.
+    </p>
+
+    <h2>CLRS Kit</h2>
+    <p>
+        La extensión tampoco envía nada: analiza tu código en tu equipo. Visual Studio Code, el programa en el que funciona, es de Microsoft y tiene su propia
+        configuración de telemetría y su <a href="https://privacy.microsoft.com/privacystatement">declaración de privacidad</a>.
+    </p>
+
+    <h2>Los servicios de otros</h2>
+    <p>Algunos enlaces llevan a sitios que tienen sus propias reglas:</p>
+    <ul>
+        <li>
+            <strong>GitHub</strong>, donde están el código y los archivos que se descargan:{" "}
+            <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>.
+        </li>
+        <li>
+            <strong>Visual Studio Marketplace</strong>, desde donde se instala la extensión, y la página de Visual Studio Code:{" "}
+            <a href="https://privacy.microsoft.com/privacystatement">declaración de privacidad de Microsoft</a>.
+        </li>
+    </ul>
+
+    <h2>Tus datos y tus derechos</h2>
+    <p>
+        Como no guardamos datos personales, no hay ninguno que podamos consultar, corregir, borrar o entregar a otros. El responsable del proyecto es{" "}
+        <a href="https://github.com/j-hernandez-dev">j-hernandez-dev</a>, su autor.
+    </p>
+    <p>
+        Si tienes una duda sobre este aviso, <a href={ISSUES}>escríbela en GitHub</a>. Lo que se publica ahí lo ve todo el mundo: no pongas datos personales.
+    </p>
+
+    <h2>Si esto cambia</h2>
+    <p>
+        Cualquier cambio se dirá en esta página, con su fecha, antes de que empiece a aplicarse. Como el código del sitio es público, también se puede comprobar.
+    </p>
+</Policy>

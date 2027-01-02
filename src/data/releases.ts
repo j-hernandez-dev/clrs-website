@@ -3,14 +3,15 @@ import releases from "./releases.json";
 /** Un paquete publicado: cuánto ocupa y su suma SHA-256. */
 interface Package { size: string; sum: string }
 
-interface Release { version: string; date: string | null; windows: Package | null; linux: Package | null }
+interface Release { version: string; date: string | null; isSigned: boolean; windows: Package | null; linux: Package | null }
 
 export const SDK_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-sdk";
 export const EXTENSION_REPOSITORY = "https://github.com/j-hernandez-dev/clrs-kit-esp";
+export const ISSUES = `${SDK_REPOSITORY}/issues`;
 export const EXTENSION = "j-hernandez-dev.clrs-kit-esp";
 export const MARKETPLACE = `https://marketplace.visualstudio.com/items?itemName=${EXTENSION}`;
 
-const { version, date, windows, linux }: Release = releases.sdk;
+const { version, date, isSigned, windows, linux }: Release = releases.sdk;
 
 const describe = (system: string, extension: string, found: Package | null) => {
     const folder = `clrs-sdk-${version}-${system}`;
@@ -22,6 +23,8 @@ const describe = (system: string, extension: string, found: Package | null) => {
 /** La versión del SDK que se descarga. Sin fecha, todavía no está publicada, y no se enlaza nada que no existe. */
 export const sdk = {
     version, date,
+    /** Si el instalador de Windows lleva firma digital. */
+    isSigned,
     isPublished: date !== null && windows !== null && linux !== null,
     windows: describe("windows-x64", "exe", windows),
     linux: describe("linux-x64", "tar.gz", linux)

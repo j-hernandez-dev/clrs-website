@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+    <g class="pop" style="--at: 0"><path class="paper ink" d="M240 74C196 48 124 44 44 54V250C124 240 196 244 240 270Z"/><path class="paper ink" d="M240 74C284 48 356 44 436 54V250C356 240 284 244 240 270Z"/><path class="ink" d="M240 74V270"/></g>
+    <g class="pop" style="--at: 0.25"><text class="t strong" x="68" y="90" font-size="14">Recorrer un arreglo</text></g>
+    <g class="pop" style="--at: 0.3"><rect class="soft" x="68" y="106" width="146" height="7" rx="3.5"/></g>
+    <g class="pop" style="--at: 0.37"><rect class="soft" x="68" y="122" width="132" height="7" rx="3.5"/></g>
+    <g class="pop" style="--at: 0.44"><rect class="soft" x="68" y="138" width="140" height="7" rx="3.5"/></g>
+    <g class="pop" style="--at: 0.5"><rect class="tile blue" x="68" y="162" width="27" height="27" rx="4"/><text class="t mono" x="81.5" y="180.09" font-size="12.96" text-anchor="middle">3</text></g>
+    <g class="pop" style="--at: 0.58"><rect class="tile blue" x="99" y="162" width="27" height="27" rx="4"/><text class="t mono" x="112.5" y="180.09" font-size="12.96" text-anchor="middle">8</text></g>
+    <g class="pop" style="--at: 0.66"><rect class="tile blue" x="130" y="162" width="27" height="27" rx="4"/><text class="t mono" x="143.5" y="180.09" font-size="12.96" text-anchor="middle">2</text></g>
+    <g class="pop" style="--at: 0.74"><rect class="tile green" x="161" y="162" width="27" height="27" rx="4"/><text class="t mono" x="174.5" y="180.09" font-size="12.96" text-anchor="middle">9</text></g>
+    <g class="pop" style="--at: 0.82"><rect class="tile blue" x="192" y="162" width="27" height="27" rx="4"/><text class="t mono" x="205.5" y="180.09" font-size="12.96" text-anchor="middle">5</text></g>
+    <g class="pop" style="--at: 0.8"><rect class="soft" x="68" y="206" width="120" height="7" rx="3.5"/></g>
+    <g class="pop" style="--at: 0.87"><rect class="soft" x="68" y="222" width="96" height="7" rx="3.5"/></g>
+    <g class="pop" style="--at: 0.45"><text class="mono" x="262" y="102" font-size="13" xml:space="preserve"><tspan class="word">para</tspan><tspan class="t"> i = </tspan><tspan class="number">1</tspan><tspan class="word"> hasta</tspan><tspan class="number"> 4</tspan></text></g>
+    <g class="pop" style="--at: 0.59"><text class="mono" x="262" y="130" font-size="13" xml:space="preserve"><tspan class="word">  si</tspan><tspan class="t"> A[i] &gt; mayor</tspan></text></g>
+    <g class="pop" style="--at: 0.73"><text class="mono" x="262" y="158" font-size="13" xml:space="preserve"><tspan class="t">    mayor = A[i]</tspan></text></g>
+    <g class="pop" style="--at: 0.87"><text class="mono" x="262" y="186" font-size="13" xml:space="preserve"><tspan class="word">escribir</tspan><tspan class="t"> mayor</tspan></text></g>
+    <path class="blue dash line" d="M352 232C352 284 340 300 306 306"/>
+    <g class="pop" style="--at: 1.1"><circle class="solid" cx="286" cy="308" r="22"/><path class="white" d="M279.4 298.1v19.8l17.16-9.9z"/></g>
+    <g class="pop" style="--at: 1.4"><rect class="tile green" x="168" y="290" width="84" height="36" rx="8"/><text class="t mono strong" x="210" y="313" font-size="16" text-anchor="middle">9</text></g>
+    <path class="blue line draw" d="M262 308H256" pathLength="1" style="--at: 1.3"/>
+    <g class="pop" style="--at: 0.9"><rect class="tile violet" x="330" y="14" width="112" height="30" rx="15"/><text class="t strong" x="386" y="34" font-size="13" text-anchor="middle">En español</text></g>
+</svg>

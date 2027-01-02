@@ -1,0 +1,71 @@
+---
+// Una ilustración de src/figures/scenes. Toma los colores del tema y, en una página con `Motion`, se dibuja al llegar a ella.
+const files = import.meta.glob<string>("../figures/scenes/*.svg", { query: "?raw", import: "default", eager: true });
+
+interface Props {
+    name: string;
+    /** Lo que enseña, si no lo dice ya el texto de al lado. */
+    label?: string;
+}
+
+const { name, label } = Astro.props;
+const drawing = files[`../figures/scenes/${name}.svg`];
+
+if (drawing === undefined) { throw new Error(`No hay una ilustración «${name}» en src/figures/scenes.`); }
+---
+
+<div class="scene" {...label === undefined ? { "aria-hidden": "true" } : { role: "img", "aria-label": label }} data-pagefind-ignore set:html={drawing} />
+
+<style is:global>
+    .scene svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        font-family: var(--__sl-font);
+    }
+
+    .scene {
+        .mono { font-family: var(--__sl-font-mono); font-variant-ligatures: none; }
+        .strong { font-weight: 600; }
+        text { fill: var(--sl-color-white); }
+        .t2 { fill: var(--sl-color-gray-3); }
+        .whitetext, .white { fill: #ffffff; }
+        .word { fill: var(--clrs-violet-icon); }
+        .number { fill: var(--clrs-cyan-icon); }
+        .greentext { fill: var(--sl-color-green-high); }
+
+        .paper { fill: var(--sl-color-bg); }
+        .ink { stroke: var(--sl-color-gray-5); stroke-width: 1.5; }
+        path.ink:not(.paper) { fill: none; }
+        .soft { fill: var(--sl-color-gray-5); }
+        .field { fill: var(--clrs-surface); stroke: var(--sl-color-gray-5); stroke-width: 1.25; }
+        .field0 { fill: var(--sl-color-gray-5); }
+        .solid { fill: #2f55e4; }
+        .brand { fill: #2f55e4; stroke: var(--clrs-blue-icon); stroke-width: 3; stroke-linejoin: round; }
+        .redfill { fill: var(--sl-color-red); }
+
+        .line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .thick { stroke-width: 3; }
+        .dash { stroke-dasharray: 4 6; }
+        .ink2 { stroke: var(--sl-color-gray-4); }
+        .blue { stroke: var(--clrs-blue-icon); }
+        .cyan { stroke: var(--clrs-cyan-icon); }
+        .violet { stroke: var(--clrs-violet-icon); }
+        .green { stroke: var(--sl-color-green); }
+        .red { stroke: var(--sl-color-red); }
+
+        .tile { stroke-width: 1.5; stroke-linejoin: round; }
+        .tile.blue { fill: var(--clrs-blue-tile); }
+        .tile.cyan { fill: var(--clrs-cyan-tile); }
+        .tile.violet { fill: var(--clrs-violet-tile); }
+        .tile.green { fill: var(--sl-color-green-low); }
+
+        .fill { stroke: none; }
+        .fill.blue { fill: var(--clrs-blue-icon); }
+        .fill.cyan { fill: var(--clrs-cyan-icon); }
+        .fill.violet { fill: var(--clrs-violet-icon); }
+
+        .node { fill: var(--sl-color-bg); stroke-width: 3; }
+    }
+</style>

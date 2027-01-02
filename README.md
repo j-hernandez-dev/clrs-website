@@ -36,11 +36,12 @@ Está hecho con [Astro](https://astro.build) y [Starlight](https://starlight.ast
 
 | Carpeta | Qué tiene |
 | --- | --- |
-| `src/pages` | Inicio, Descargar, las portadas y las páginas del catálogo |
+| `src/pages` | Inicio, Descargar, las portadas, las páginas del catálogo y las de información |
+| `src/scripts` | El movimiento de la animación de Inicio |
 | `src/content/docs` | Las lecciones y «Cómo funciona» |
 | `src/content/catalog` | Las funciones de las bibliotecas |
 | `src/components` | La cabecera, el panel, las piezas del texto y lo que cambia de Starlight |
-| `src/figures` | Las figuras, los diagramas y las ventanas de las lecciones |
+| `src/figures` | Las figuras, los diagramas y las ventanas de las lecciones, y las ilustraciones de Inicio |
 | `src/icons` | El banco de iconos de los temas |
 | `src/data` | El orden de las páginas, el catálogo y la versión del SDK que se descarga |
 | `src/styles`, `src/syntax` | Los colores del sitio y los del código CLRS |

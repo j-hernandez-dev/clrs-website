@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+    <path class="blue line draw" d="M166 78C196 78 186 170 206 170" pathLength="1" style="--at: 0.5"/>
+    <path class="violet line draw" d="M166 170C196 170 186 170 206 170" pathLength="1" style="--at: 0.62"/>
+    <path class="cyan line draw" d="M166 262C196 262 186 170 206 170" pathLength="1" style="--at: 0.74"/>
+    <path class="violet line draw" d="M314 78C284 78 294 170 274 170" pathLength="1" style="--at: 0.8"/>
+    <path class="cyan line draw" d="M314 170C284 170 294 170 274 170" pathLength="1" style="--at: 0.92"/>
+    <path class="blue line draw" d="M314 262C284 262 294 170 274 170" pathLength="1" style="--at: 1.04"/>
+    <g class="pop" style="--at: 0.1"><rect class="tile blue" x="10" y="54" width="156" height="50" rx="10"/><text class="t strong" x="88" y="75" font-size="13" text-anchor="middle">ISO 5807</text><text class="t2" x="88" y="92" font-size="12" text-anchor="middle">Diagramas de flujo</text></g>
+    <g class="pop" style="--at: 0.22"><rect class="tile violet" x="10" y="146" width="156" height="50" rx="10"/><text class="t strong" x="88" y="167" font-size="13" text-anchor="middle">ISO/IEC/IEEE 29148</text><text class="t2" x="88" y="184" font-size="12" text-anchor="middle">Requisitos</text></g>
+    <g class="pop" style="--at: 0.34"><rect class="tile cyan" x="10" y="238" width="156" height="50" rx="10"/><text class="t strong" x="88" y="259" font-size="13" text-anchor="middle">ISO 9241</text><text class="t2" x="88" y="276" font-size="12" text-anchor="middle">Interfaces gráficas</text></g>
+    <g class="pop" style="--at: 0.9"><rect class="tile violet" x="314" y="54" width="156" height="50" rx="10"/><text class="t strong" x="392" y="75" font-size="13" text-anchor="middle">C y Rust</text><text class="t2" x="392" y="92" font-size="12" text-anchor="middle">Memoria</text></g>
+    <g class="pop" style="--at: 1.02"><rect class="tile cyan" x="314" y="146" width="156" height="50" rx="10"/><text class="t strong" x="392" y="167" font-size="13" text-anchor="middle">Go</text><text class="t2" x="392" y="184" font-size="12" text-anchor="middle">Métodos</text></g>
+    <g class="pop" style="--at: 1.14"><rect class="tile blue" x="314" y="238" width="156" height="50" rx="10"/><text class="t strong" x="392" y="259" font-size="13" text-anchor="middle">JUnit, xUnit y pytest</text><text class="t2" x="392" y="276" font-size="12" text-anchor="middle">Pruebas</text></g>
+    <g class="pop" style="--at: 0.6"><path class="brand" d="M240.0 118.0L285.0 144.0L285.0 196.0L240.0 222.0L195.0 196.0L195.0 144.0Z"/><text class="whitetext strong" x="240" y="176" font-size="20" text-anchor="middle">CLRS</text></g>
+</svg>

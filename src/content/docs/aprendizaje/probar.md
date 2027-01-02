@@ -29,4 +29,4 @@ Cuando una falla, explica la diferencia:
     Línea 5, columna 5
 ```
 
-**Para qué sirve:** saber, después de cada cambio, que lo que funcionaba sigue funcionando. Cómo se escriben está en el [panel de pruebas](/aprendizaje/panel-de-pruebas/).
+**Para qué sirve:** saber, después de cada cambio, que lo que funcionaba sigue funcionando. Cómo se escriben está en el [explorador de pruebas](/aprendizaje/explorador-de-pruebas/).

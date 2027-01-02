@@ -1,13 +1,13 @@
 ---
-import { Code } from "@astrojs/starlight/components";
+import { Code, Icon } from "@astrojs/starlight/components";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { Image } from "astro:assets";
 
-import debuggerView from "../assets/screenshots/debugger.png";
-import diagram from "../assets/screenshots/diagram.png";
-import tests from "../assets/screenshots/tests.png";
-import AppWindow from "../components/AppWindow.astro";
 import CardLink from "../components/CardLink.astro";
+import CodeToDiagram from "../components/CodeToDiagram.astro";
+import Motion from "../components/Motion.astro";
+import Scene from "../components/Scene.astro";
+import TopicIcon from "../components/TopicIcon.astro";
+import { getLibraries } from "../data/catalog";
 
 const PROGRAM = `incluir "clrs.lib.std"
 
@@ -26,22 +26,54 @@ OrdenarPorInsercion(A)
 
 escribir OrdenarPorInsercion([5, 2, 9, 1, 6])`;
 
-const REASONS = [
-    { title: "Del libro al programa, sin traducir", text: "Los ciclos, las condiciones y las funciones se escriben como en el pseudocódigo." },
-    { title: "Se ve lo que pasa", text: "El diagrama y el depurador enseñan cada paso y cuánto vale cada variable." },
-    { title: "Se sabe cuánto cuesta", text: "El informe da el mejor y el peor caso de tu propia función, y explica por qué." },
-    { title: "Los errores enseñan", text: "Están en español y dicen qué pasó, dónde y cómo arreglarlo." }
-];
+const functions = (await getLibraries()).flatMap(({ groups }) => groups).reduce((count, group) => count + group.functions.length, 0);
 
-const VIEWS = [
+/** En qué se apoya CLRS. Cada uno, con su ilustración. */
+const REASONS = [
     {
-        name: "debugger", image: debuggerView, alt: "El depurador detenido en una línea del ciclo, con los valores del arreglo y de las variables",
-        title: "El programa, detenido donde quieras", text: "Con lo que vale cada variable en ese momento."
+        scene: "accessible", title: "Accesibilidad educativa", href: "/aprendizaje/forma/", link: "Cómo se escribe",
+        text: [
+            "Se escribe como el pseudocódigo de los libros, en español y con las palabras que se usan en clase: arreglo, subprograma, ciclo, recursión. No hace falta aprender antes otro idioma ni otra sintaxis.",
+            "Los errores también hablan claro: dicen qué pasó, dónde y cómo arreglarlo."
+        ]
     },
     {
-        name: "tests", image: tests, alt: "El panel de pruebas con tres casos correctos, junto al archivo donde están escritos",
-        title: "Las pruebas que lo comprueban", text: "Si una falla, dice qué esperaba y qué obtuvo."
+        scene: "environment", title: "Entorno de aprendizaje", href: "#herramientas", link: "Ver las herramientas",
+        text: [
+            "Un algoritmo no sólo da un resultado: se ve avanzar. Junto al código tienes su diagrama de flujo, un depurador que se detiene donde quieras, el costo de cada función, sus pruebas y sus requisitos.",
+            "Todo parte del mismo archivo. No hay que preparar nada más."
+        ]
+    },
+    {
+        scene: "academic", title: "Solidez académica", href: "/documentacion/proyecto/", link: "El proyecto por dentro",
+        text: [
+            "Cada cosa lleva su nombre formal, el que volverás a encontrar en otras asignaturas y en el trabajo. Los símbolos de los diagramas son los de la norma ISO 5807; los requisitos se apoyan en los términos de ISO/IEC/IEEE 29148, y las interfaces gráficas, en los de ISO 9241.",
+            "El lenguaje también aprende de los profesionales: la memoria, de C y de Rust; los métodos, de Go; las pruebas, de JUnit, xUnit.net y pytest. Lo que aprendes aquí te sirve allí."
+        ]
+    },
+    {
+        scene: "applications", title: "Aplicaciones reales", href: "/aprendizaje/exportar/", link: "Crear un ejecutable",
+        text: [
+            "Está hecho para aprender, pero lo que escribes son programas de verdad. Se compilan y se convierten en un ejecutable que funciona en un equipo sin CLRS instalado.",
+            `Cuatro bibliotecas y ${functions} funciones dan la base: archivos, textos, memoria y ventanas con 48 componentes. Y responde bien: en nuestras medidas, una ordenación rápida de 300,000 números tarda menos de medio segundo.`
+        ]
+    },
+    {
+        scene: "open-source", title: "Código abierto", href: "/descargar/#github", link: "GitHub y licencia",
+        text: [
+            "CLRS es un proyecto sin ánimo de lucro. Su objetivo es que cualquiera pueda estudiar algoritmos con buenas herramientas: sin pagar, sin abrir una cuenta y sin anuncios.",
+            "Su código es público, con licencia MIT. Puedes leerlo, usarlo en clase, cambiarlo y compartirlo."
+        ]
     }
+];
+
+/** Las herramientas de CLRS Kit, en el orden de sus lecciones. */
+const TOOLS = [
+    { scene: "diagram", icon: "flowchart", title: "Diagrama de flujo", href: "/aprendizaje/diagrama-de-flujo/", text: "Dibuja tu programa y lo recorre contigo, paso a paso, con lo que vale cada variable." },
+    { scene: "requirements", icon: "checklist", title: "Especificador de requisitos", href: "/aprendizaje/requisitos/", text: "Reúne lo que el programa tiene que cumplir, y lo enlaza con el código que lo hace y la prueba que lo comprueba." },
+    { scene: "tests", icon: "flask", title: "Explorador de pruebas", href: "/aprendizaje/explorador-de-pruebas/", text: "Ejecuta tus pruebas con un clic. Si una falla, dice qué esperaba y qué obtuvo." },
+    { scene: "debugger", icon: "bug", title: "Depurador", href: "/aprendizaje/depurador/", text: "Detiene el programa en la línea que elijas y enseña lo que hay en la memoria en ese momento." },
+    { scene: "complexity", icon: "chart", title: "Analizador de complejidad algorítmica", href: "/aprendizaje/complejidad/", text: "Da el mejor y el peor caso de cada función, con su gráfica y la explicación de cómo se llega a ellos." }
 ];
 ---
 
@@ -51,9 +83,10 @@ const VIEWS = [
         description: "CLRS tiene la forma del pseudocódigo de Introducción a los algoritmos, y se ejecuta: con diagramas de flujo, análisis de complejidad, depurador y pruebas."
     }}
 >
+    <Motion />
     <div class="hero">
         <div class="wrap">
-            <h1 id="_top">Escribe algoritmos como en el libro y míralos funcionar</h1>
+            <h1 id="_top">Escribe algoritmos como en el libro y <em>míralos funcionar</em></h1>
             <p class="intro">
                 CLRS es un lenguaje en español con la forma del pseudocódigo de <cite>Introducción a los algoritmos</cite>. Ejecutas tu programa, lo
                 ves avanzar paso a paso y sabes cuánto cuesta.
@@ -62,20 +95,13 @@ const VIEWS = [
                 <a class="button main" href="/descargar/">Descargar CLRS</a>
                 <a class="button" href="/aprendizaje/que-es/">Empezar a aprender</a>
             </div>
-            <p class="facts">Gratuito y de código abierto, para Windows y Linux.</p>
-            <figure>
-                <Image
-                    src={diagram} alt="Un ordenamiento por inserción en Visual Studio Code y, al lado, su diagrama de flujo con el recorrido marcado"
-                    widths={[640, 1100, 1738]} sizes="(max-width: 72rem) 100vw, 72rem" loading="eager" fetchpriority="high"
-                />
-                <figcaption>Un ordenamiento por inserción y su diagrama de flujo, en el paso 22 de 38.</figcaption>
-            </figure>
+            <CodeToDiagram />
         </div>
     </div>
 
     <section class="section" id="que-es">
         <div class="wrap split">
-            <div>
+            <div data-reveal>
                 <h2>¿Qué es CLRS?</h2>
                 <p class="lead">Un lenguaje de programación para estudiar algoritmos.</p>
                 <p>El pseudocódigo de los libros se lee bien, pero no se ejecuta. Para probarlo hay que pasarlo a otro lenguaje, con otras reglas y en otro idioma.</p>
@@ -84,7 +110,7 @@ const VIEWS = [
                     Rivest y Stein.
                 </p>
             </div>
-            <div>
+            <div data-reveal style="--step: 1">
                 <Code code={PROGRAM} lang="clrs" frame="none" />
                 <Code code="[1, 2, 5, 6, 9]" lang="salida" frame="none" />
             </div>
@@ -93,11 +119,13 @@ const VIEWS = [
 
     <section class="section" id="piezas">
         <div class="wrap">
-            <h2>Dos piezas que trabajan juntas</h2>
-            <p class="lead">Una ejecuta tus programas y la otra te los enseña por dentro.</p>
+            <div data-reveal>
+                <h2>Dos piezas que trabajan juntas</h2>
+                <p class="lead">Una ejecuta tus programas y la otra te los enseña por dentro.</p>
+            </div>
             <div class="columns">
-                <div class="panel">
-                    <h3>¿Qué es CLRS SDK?</h3>
+                <div class="panel" data-reveal>
+                    <h3><TopicIcon name="package" />¿Qué es CLRS SDK?</h3>
                     <p>El programa que entiende el lenguaje. Lee tu código, explica los errores y lo ejecuta.</p>
                     <ul>
                         <li>Trae cuatro bibliotecas: estándar, ventanas, pruebas y memoria.</li>
@@ -105,8 +133,8 @@ const VIEWS = [
                         <li>Funciona solo, desde la terminal.</li>
                     </ul>
                 </div>
-                <div class="panel">
-                    <h3>¿Qué es CLRS Kit?</h3>
+                <div class="panel" data-reveal style="--step: 1">
+                    <h3><TopicIcon name="extension" />¿Qué es CLRS Kit?</h3>
                     <p>La extensión para Visual Studio Code. Pone el lenguaje en el editor y añade herramientas para estudiarlo.</p>
                     <ul>
                         <li>Dibuja el diagrama de flujo y lo recorre contigo.</li>
@@ -120,64 +148,49 @@ const VIEWS = [
 
     <section class="section" id="por-que">
         <div class="wrap">
-            <h2>¿Por qué elegir CLRS?</h2>
-            <p class="lead">Porque está pensado para entender un algoritmo, además de ejecutarlo.</p>
+            <h2 class="big" data-reveal><em>¿Por qué elegir CLRS?</em></h2>
             <ul class="reasons">
-                {REASONS.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
-            </ul>
-            <div class="reasons scope">
-                <div>
-                    <h3>Es una buena elección para</h3>
-                    <ul>
-                        <li>Seguir un curso de algoritmos o de estructuras de datos.</li>
-                        <li>Aprender a programar en español.</li>
-                        <li>Dar clase y enseñar un algoritmo en marcha.</li>
-                        <li>Entender la memoria con errores que se explican.</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Conviene otro lenguaje para</h3>
-                    <ul>
-                        <li>Páginas web y aplicaciones para móviles.</li>
-                        <li>Programas que usan bibliotecas de otras personas.</li>
-                        <li>Sistemas grandes o trabajo en producción.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="editor">
-        <div class="wrap">
-            <h2>Lo que verás en el editor</h2>
-            <div class="views">
-                <article class="cost">
-                    <div>
-                        <h3>La complejidad de cada función</h3>
-                        <p>En el mejor y en el peor caso, con su gráfica y la explicación de cómo se llega a ella.</p>
-                    </div>
-                    <AppWindow name="complexity" />
-                </article>
-                {VIEWS.map(({ name, image, alt, title, text }) => (
-                    <article class={name}>
-                        <div>
+                {REASONS.map(({ scene, title, text, href, link }) => (
+                    <li>
+                        <div class="words" data-reveal>
                             <h3>{title}</h3>
-                            <p>{text}</p>
+                            {text.map(paragraph => <p>{paragraph}</p>)}
+                            <p class="go"><a href={href}>{link} <Icon name="right-arrow" size="1.125rem" /></a></p>
                         </div>
-                        <Image src={image} alt={alt} widths={[480, 868, image.width]} sizes="(max-width: 62rem) 100vw, 40rem" />
-                    </article>
+                        <div class="drawing" data-reveal><Scene name={scene} /></div>
+                    </li>
                 ))}
-            </div>
+            </ul>
         </div>
     </section>
 
-    <section class="section" id="seguir">
+    <section class="section tinted" id="herramientas">
         <div class="wrap">
-            <h2>Por dónde seguir</h2>
+            <div class="heading" data-reveal>
+                <h2>Las herramientas</h2>
+                <p class="lead">Cinco formas de mirar el mismo programa, sin salir de Visual Studio Code.</p>
+            </div>
+            <ul class="tools">
+                {TOOLS.map(({ scene, icon, title, text, href }) => (
+                    <li data-reveal>
+                        <a class="tool card-link" href={href}>
+                            <TopicIcon name={icon} />
+                            <span class="words"><strong>{title}</strong><span>{text}</span></span>
+                            <Scene name={scene} />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="empezar">
+        <div class="wrap">
+            <h2 class="center" data-reveal>¿Por dónde empezar?</h2>
             <div class="cards">
-                <CardLink title="Descargar" href="/descargar/">Instala el SDK y la extensión.</CardLink>
-                <CardLink title="Aprendizaje" href="/aprendizaje/">El lenguaje, desde la primera línea.</CardLink>
-                <CardLink title="Documentación" href="/documentacion/">Cómo funciona y todas las funciones.</CardLink>
+                <div data-reveal><CardLink title="Descargar" href="/descargar/" topic="download">Instala el SDK y la extensión.</CardLink></div>
+                <div data-reveal style="--step: 1"><CardLink title="Aprendizaje" href="/aprendizaje/" topic="lessons">El lenguaje, desde la primera línea.</CardLink></div>
+                <div data-reveal style="--step: 2"><CardLink title="Documentación" href="/documentacion/" topic="reference">Cómo funciona y todas las funciones.</CardLink></div>
             </div>
         </div>
     </section>
@@ -185,21 +198,37 @@ const VIEWS = [
 
 <style>
     .hero {
-        padding-block: clamp(2.5rem, 7vw, 5rem) 4rem;
-        background: linear-gradient(to bottom, var(--clrs-active), transparent 32rem);
+        overflow: hidden;
+        padding-block: clamp(3rem, 7vw, 5.5rem) 5rem;
+        background:
+            radial-gradient(48rem 30rem at 82% 0, color-mix(in srgb, var(--clrs-violet-tile) 80%, transparent), transparent 75%),
+            radial-gradient(56rem 34rem at 12% 0, var(--clrs-active), transparent 75%);
+        text-align: center;
     }
 
     h1 {
-        max-width: 46rem;
-        font-size: clamp(2.125rem, 5.2vw, 3.5rem);
-        letter-spacing: -0.02em;
-        line-height: 1.1;
+        max-width: 54rem;
+        margin-inline: auto;
+        font-size: clamp(2.25rem, 5.6vw, 4rem);
+        letter-spacing: -0.025em;
+        line-height: 1.08;
         text-wrap: balance;
     }
 
+    em {
+        background: linear-gradient(100deg, #1672c2, #2f55e4 50%, #7a35e8);
+        background-clip: text;
+        color: transparent;
+        font-style: normal;
+    }
+
+    :global([data-theme="dark"]) em {
+        background-image: linear-gradient(100deg, #5cc8fb, #8ab8ff 50%, #c4a1ff);
+    }
+
     .intro {
-        max-width: 42rem;
-        margin-block: 1.25rem 1.75rem;
+        max-width: 44rem;
+        margin: 1.5rem auto 2rem;
         font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
         line-height: 1.6;
         text-wrap: pretty;
@@ -208,68 +237,24 @@ const VIEWS = [
     .actions {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 0.75rem;
+        margin-bottom: clamp(2.5rem, 6vw, 4rem);
     }
 
-    .facts {
-        margin-top: 1rem;
-        color: var(--sl-color-gray-3);
-        font-size: var(--sl-text-sm);
+    /* Entra al abrir la página: primero el título y después lo demás. */
+    :global(.motion) .hero .wrap > * {
+        animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
 
-    figure {
-        margin-top: 3rem;
-    }
+    :global(.motion) .hero .wrap > :nth-child(2) { animation-delay: 0.1s; }
+    :global(.motion) .hero .wrap > :nth-child(3) { animation-delay: 0.2s; }
+    :global(.motion) .hero .wrap > :nth-child(4) { animation-delay: 0.3s; }
 
-    figure img,
-    article img {
-        width: 100%;
-        height: auto;
-        border: 1px solid var(--sl-color-gray-5);
-    }
-
-    figure img {
-        border-radius: 0.875rem;
-    }
-
-    figcaption {
-        margin-top: 0.75rem;
-        color: var(--sl-color-gray-3);
-        font-size: var(--sl-text-sm);
-    }
-
-    .views {
-        display: grid;
-        gap: 2.5rem;
-    }
-
-    article {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        min-width: 0;
-    }
-
-    article img {
-        border-radius: 0.625rem;
-    }
-
-    @media (min-width: 62rem) {
-        .views {
-            grid-template: "cost cost" auto "debugger tests" auto / 1fr 1fr;
-            gap: 2.5rem 3rem;
-        }
-
-        .cost {
-            grid-area: cost;
-        }
-
-        .debugger {
-            grid-area: debugger;
-        }
-
-        .tests {
-            grid-area: tests;
+    @keyframes rise {
+        from {
+            opacity: 0;
+            translate: 0 1.75rem;
         }
     }
 
@@ -281,33 +266,162 @@ const VIEWS = [
         margin-bottom: 1rem;
     }
 
+    .panel {
+        height: 100%;
+    }
+
+    .panel h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .section .big {
+        font-size: clamp(2.125rem, 5vw, 3.25rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-align: center;
+    }
+
     .reasons {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-        gap: 2rem 3rem;
+        gap: clamp(4rem, 9vw, 7rem);
+        margin-top: clamp(3rem, 7vw, 5rem);
         padding: 0;
         list-style: none;
     }
 
-    .reasons > li {
-        padding-top: 1rem;
-        border-top: 1px solid var(--sl-color-hairline-light);
+    .reasons li {
+        display: grid;
+        gap: 2rem clamp(2rem, 6vw, 5rem);
+        align-items: center;
     }
 
-    .scope {
-        margin-top: 3rem;
+    .reasons h3 {
+        margin-bottom: 1rem;
+        font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+        text-wrap: balance;
     }
 
-    .scope ul {
-        display: flex;
-        flex-direction: column;
+    .reasons p {
+        text-wrap: pretty;
+    }
+
+    .reasons p + p {
+        margin-top: 1rem;
+    }
+
+    .go {
+        font-weight: 600;
+    }
+
+    .go a {
+        display: inline-flex;
+        align-items: center;
         gap: 0.5rem;
-        margin-top: 0.625rem;
-        padding-inline-start: 1.375rem;
+        text-decoration: none;
     }
 
-    .views,
+    .go a:hover {
+        text-decoration: underline;
+    }
+
+    .drawing {
+        padding: clamp(1rem, 3vw, 2rem);
+        border-radius: 1.25rem;
+        background:
+            radial-gradient(70% 90% at 20% 0, var(--clrs-blue-tile), transparent),
+            radial-gradient(70% 90% at 100% 100%, var(--clrs-violet-tile), transparent),
+            var(--clrs-surface);
+    }
+
+    .tinted {
+        background: var(--clrs-surface);
+    }
+
+    .heading,
+    .center {
+        text-align: center;
+    }
+
+    .heading .lead {
+        margin-inline: auto;
+        margin-bottom: 2.5rem;
+    }
+
+    .tools {
+        display: grid;
+        gap: 1rem;
+        max-width: 60rem;
+        margin-inline: auto;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.25rem;
+        align-items: start;
+        padding: 1.5rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 1rem;
+        background: var(--sl-color-bg);
+        text-decoration: none;
+    }
+
+    .tool:hover {
+        border-color: var(--sl-color-text-accent);
+    }
+
+    .tool .words {
+        display: grid;
+        gap: 0.375rem;
+        color: var(--sl-color-gray-3);
+    }
+
+    .tool strong {
+        color: var(--sl-color-white);
+        font-size: var(--sl-text-xl);
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .tool > :global(.scene) {
+        grid-column: 1 / -1;
+        max-width: 24rem;
+        width: 100%;
+        margin-inline: auto;
+    }
+
     .cards {
         margin-top: 2rem;
+    }
+
+    .cards :global(a) {
+        height: 100%;
+    }
+
+    @media (min-width: 50rem) {
+        .reasons li {
+            grid-template-columns: 5fr 6fr;
+        }
+
+        .reasons li:nth-child(even) {
+            grid-template-columns: 6fr 5fr;
+        }
+
+        .reasons li:nth-child(even) .words {
+            order: 1;
+        }
+
+        .tool {
+            grid-template-columns: auto 1fr 17rem;
+            align-items: center;
+        }
+
+        .tool > :global(.scene) {
+            grid-column: auto;
+        }
     }
 </style>
