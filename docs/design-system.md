@@ -5,6 +5,7 @@ página nueva se hace con lo que hay aquí; si necesita algo que no está, prime
 
 Los valores están en el código, y son estos mismos: [`theme.css`](../src/styles/theme.css), [`site.css`](../src/styles/site.css) y
 [`CodeTheme.mjs`](../src/syntax/CodeTheme.mjs). Si el documento y el sitio no coinciden, uno de los dos tiene un error.
+Para verlos dibujados está la [plantilla de la interfaz](#anexo-la-plantilla-de-la-interfaz).
 
 | | Apartado |
 | ---: | --- |
@@ -22,6 +23,7 @@ Los valores están en el código, y son estos mismos: [`theme.css`](../src/style
 | 12 | [Accesibilidad](#12-accesibilidad) |
 | 13 | [Referencias](#13-referencias) |
 | 14 | [Cómo se aplica](#14-cómo-se-aplica) |
+| Anexo | [La plantilla de la interfaz](#anexo-la-plantilla-de-la-interfaz) |
 
 ## 1. Identidad de marca
 
@@ -225,7 +227,7 @@ una inclinada a la fuerza.
 | Menús, pies, tablas y notas al margen | 14 px | 400 o 500 | 1.75 |
 | Lo más pequeño | 13 px | 500 | 1.75 |
 | Código en un bloque | 14 px | 400 | 1.75 |
-| Código en una frase | 0.875 veces el de la frase | 400 | |
+| Código en una frase | 0.875 veces el de la frase, y nunca menos de 13 px | 400 | |
 
 ### Las reglas
 
@@ -751,3 +753,19 @@ La extensión y los programas con ventanas comparten el logo, pero no este aspec
 - [ ] Sus textos siguen [la voz](#la-voz), y lo que afirma es cierto hoy.
 - [ ] `npm run check` termina bien: sus ejemplos dan lo que dicen y sus enlaces llevan a algún sitio.
 - [ ] Sus imágenes tienen texto alternativo y ninguna enseña datos personales.
+
+## Anexo: la plantilla de la interfaz
+
+[`docs/maquetas/plantilla.html`](maquetas/plantilla.html) enseña este estándar ya dibujado. Es una referencia para quien diseña: no forma parte del
+sitio, ni se publica con él.
+
+| Parte | Qué enseña |
+| --- | --- |
+| **La base** | Los logotipos, los colores de los dos temas con su variable, la letra, el espacio, las esquinas y los iconos |
+| **Las piezas** | Botones, campos, paneles, tarjetas, avisos, código, tablas, recorridos, pestañas, figuras y estados |
+| **La estructura** | Cabecera, panel, migas, índice, paginación y pie, y los puntos de partida: portada, banda de descarga, sección, página con panel y página de información |
+
+- **Se abre con doble clic**, en cualquier navegador y sin conexión: las letras, los logotipos y los iconos van dentro del archivo.
+- **Cada pieza enseña su HTML**, con las mismas clases y variables que el sitio. El tema se elige arriba.
+- **Para hacer una maqueta nueva**, se copia el archivo y se quita lo que sobra. Lo que empieza por `sample` sólo sirve para enseñar las piezas.
+- **Si cambia un valor o una pieza** de este documento, cambia también en la plantilla. Si no coinciden, vale lo que dice el documento.
