@@ -76,6 +76,12 @@
     font-size: var(--sl-text-xs);
 }
 
+/* La barra para desplazar el código no lleva fondo: en un móvil es muy baja, y taparía el borde en las esquinas. */
+:root .expressive-code pre::-webkit-scrollbar,
+:root .expressive-code pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 /* De una conversación con la terminal no se copia todo. */
 .expressive-code:has([data-language="sesion"]) .copy,
 .expressive-code:has([data-language="salida"]) .copy,
