@@ -1,4 +1,4 @@
-// Dibuja en SVG las ventanas propias de CLRS Kit: los requisitos y el informe de complejidad. Abre la ventana de verdad en un
+// Dibuja en SVG las ventanas propias de CLRS Kit Español: los requisitos y el informe de complejidad. Abre la ventana de verdad en un
 // navegador sin pantalla, con un programa de ejemplo, y pasa a SVG cada caja, cada texto y cada trazo que se ve.
 //
 // Uso, con CLRS SDK instalado y el repositorio de la extensión preparado:
@@ -16,7 +16,7 @@ const [browser] = process.argv.slice(2);
 const extension = process.env.EXTENSION && path.resolve(process.env.EXTENSION);
 
 if (!browser || !extension) {
-    console.error("Falta la ruta del navegador, o EXTENSION con la carpeta de CLRS Kit.");
+    console.error("Falta la ruta del navegador, o EXTENSION con la carpeta de CLRS Kit Español.");
     process.exit(2);
 }
 
@@ -191,7 +191,7 @@ function write({ tag, attributes, content }) {
 const nothing = () => ({ dispose() {} });
 const schedule = callback => { const timer = setTimeout(callback, 0); return { dispose: () => clearTimeout(timer) }; };
 const accept = async () => true;
-const shared = { capabilities: trustedTestCapabilities, presenter: { present({ error }) { throw error; }, info() {} }, product: { name: "CLRS Kit", version: "4.0.0" } };
+const shared = { capabilities: trustedTestCapabilities, presenter: { present({ error }) { throw error; }, info() {} }, product: { name: "CLRS Kit Español", version: "4.0.0" } };
 
 /** Abre una ventana con su controlador de verdad y guarda sus dos temas. `bottom` dice hasta dónde se dibuja. */
 async function draw(name, mode, { ready, bottom, start }) {

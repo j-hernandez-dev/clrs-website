@@ -36,7 +36,7 @@ quien estudia escribe un algoritmo, lo ve avanzar paso a paso y sabe cuánto cue
 | --- | --- | --- |
 | **CLRS** | El lenguaje y la marca | Siempre en mayúsculas. Son las iniciales de Cormen, Leiserson, Rivest y Stein |
 | **CLRS SDK** | El programa que lee, ejecuta y depura | Nunca «SDK CLRS» ni sólo «SDK» la primera vez |
-| **CLRS Kit** | La extensión para Visual Studio Code | Nunca «Clrs kit» ni «la extensión CLRS» |
+| **CLRS Kit Español** | La extensión para Visual Studio Code | Siempre entero, también en un botón: en el Marketplace, «CLRS Kit» ya es otra. Nunca «la extensión CLRS» |
 | `clrs` | La orden de la terminal | En minúsculas y con letra de código |
 | `.clrs` | La extensión de los programas | Con el punto y con letra de código |
 
@@ -86,7 +86,7 @@ Los originales están en [`brand/`](brand/), en SVG. De ellos sale cualquier otr
 | Archivo | Qué es | Dónde va |
 | --- | --- | --- |
 | [`logo.svg`](brand/logo.svg) | **El logo.** El símbolo entero | La cabecera del sitio, la pestaña del navegador, la extensión y el instalador |
-| [`wordmark-light.svg`](brand/wordmark-light.svg) | **El nombre**, para fondos claros. El símbolo hace de C | Las portadas de los repositorios, presentaciones y documentos |
+| [`wordmark-light.svg`](brand/wordmark-light.svg) | **El nombre**, para fondos claros. El símbolo hace de C | Presentaciones y documentos. Las portadas de los repositorios empiezan por su título, sin imagen |
 | [`wordmark-dark.svg`](brand/wordmark-dark.svg) | El nombre, para fondos oscuros | Lo mismo |
 | [`hexagon.svg`](brand/hexagon.svg) | **El hexágono**, sin letra | Los programas que alguien hace con CLRS. Son suyos, y no se confunden con CLRS |
 | [`logo-line.svg`](brand/logo-line.svg) | **La línea**, de un solo color | Donde no caben los degradados: una tinta, un sello, una marca de agua o un icono junto a otros de línea |
@@ -308,7 +308,7 @@ También los pasos para instalar.
 | --- | --- | --- | --- |
 | **Azul** | `#1F5FD6`, `#EAF2FF` | `#8AB8FF`, `#1C2550` | Empezar, Subprogramas, Estructuras y memoria, General, `clrs.lib.std`, `clrs.lib.mem` y 8 grupos |
 | **Cian** | `#0B7399`, `#E0F4FD` | `#5CC8FB`, `#0F2F45` | Datos, Arreglos, Comandos de CLRS SDK, CLRS SDK, `clrs.lib.gui` y 8 grupos |
-| **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit, CLRS Kit, `clrs.lib.tst` y 8 grupos |
+| **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit Español, CLRS Kit Español, `clrs.lib.tst` y 8 grupos |
 
 Los que no están en la tabla, como los de las herramientas y los de los pasos, siguen la misma regla: dos seguidos no repiten tono.
 
@@ -320,7 +320,7 @@ Los que no están en la tabla, como los de las herramientas y los de los pasos, 
 | **GitHub** | En Descargar, sobre los enlaces a los repositorios | El de Starlight |
 
 - **No se tocan:** ni los colores de la de Visual Studio Code, ni la forma, ni un fondo detrás. Alrededor queda aire.
-- **Sólo para llevar a su sitio**, como piden [las normas de Visual Studio Code](https://code.visualstudio.com/brand). Nunca para presentar CLRS Kit, que
+- **Sólo para llevar a su sitio**, como piden [las normas de Visual Studio Code](https://code.visualstudio.com/brand). Nunca para presentar CLRS Kit Español, que
   lleva nuestro logo.
 - **No forman un rótulo** con el nombre al lado: el título dice qué se recomienda.
 
@@ -422,7 +422,7 @@ Si todavía no hay nada que descargar, en lugar del botón va una nota que lo di
 | --- | --- |
 | `/` | **Inicio.** La animación, qué es CLRS, qué son el SDK y la extensión, por qué elegirlo, las herramientas y por dónde empezar |
 | `/descargar/` | **Descargar.** La banda, los cuatro pasos, el editor y la extensión, cómo se comprueba, cómo se quita, GitHub y la licencia. Todo, para el sistema elegido |
-| `/aprendizaje/` | **Aprendizaje.** El lenguaje en lecciones cortas, los comandos del SDK y las herramientas de CLRS Kit |
+| `/aprendizaje/` | **Aprendizaje.** El lenguaje en lecciones cortas, los comandos del SDK y las herramientas de CLRS Kit Español |
 | `/documentacion/` | **Documentación.** Cómo funciona por dentro y [el catálogo de las bibliotecas](#10-el-catálogo-de-las-bibliotecas) |
 
 - **El sitio no depende de otros.** Lo que explica está escrito en él. No enlaza a los documentos de los repositorios, que pueden cambiar de sitio: sólo a
@@ -442,7 +442,7 @@ botón del menú. El menú tiene los apartados y, debajo, el panel de aquél en 
 
 - **Va de menos a más.** Empezar, datos, estructuras de control, subprogramas, arreglos, bibliotecas y archivos, estructuras y memoria. Las bibliotecas van
   antes que las estructuras porque éstas necesitan una.
-- **Después, lo que se usa con el lenguaje:** los comandos de CLRS SDK, uno por página y con su utilidad, y las herramientas de CLRS Kit, cada una con su
+- **Después, lo que se usa con el lenguaje:** los comandos de CLRS SDK, uno por página y con su utilidad, y las herramientas de CLRS Kit Español, cada una con su
   nombre: Diagrama de flujo, Especificador de requisitos, Explorador de pruebas, Depurador y Analizador de complejidad algorítmica. Inicio las presenta en el
   mismo orden.
 - **Una lección explica una cosa** en una pantalla o dos: qué es, un ejemplo que se ejecuta y lo que sorprende. Los detalles de una función están en el
@@ -618,8 +618,8 @@ En Inicio no hay ninguna.
 | --- | --- |
 | **Código y terminal** | Texto de la página. Se ve nítido, se puede copiar y lo lee un lector de pantalla |
 | **Figuras** (`Figure`) | SVG, para lo que cuesta explicar con palabras: un arreglo, una llamada, la memoria. Toman los colores del tema, y lo que se mira va en azul |
-| **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit, sin retocar el dibujo, en claro y en oscuro |
-| **Ventanas de CLRS Kit** (`AppWindow`) | SVG sacado de la ventana de verdad, en claro y en oscuro. Los requisitos y el informe de complejidad |
+| **Diagramas de flujo** (`Diagram`) | El SVG que exporta CLRS Kit Español, sin retocar el dibujo, en claro y en oscuro |
+| **Ventanas de CLRS Kit Español** (`AppWindow`) | SVG sacado de la ventana de verdad, en claro y en oscuro. Los requisitos y el informe de complejidad |
 | **Ilustraciones** (`Scene`) | SVG en [`src/figures/scenes/`](../src/figures/scenes/), para las ideas y las herramientas de Inicio |
 | **La animación de Inicio** (`CodeToDiagram`) | Un programa que se convierte en su diagrama y se ejecuta |
 | **Capturas** | De la versión que se describe |
@@ -629,7 +629,7 @@ En Inicio no hay ninguna.
 Enseña en unos 20 segundos lo que hace CLRS: un programa se escribe, cada línea viaja hasta su figura del diagrama y el recorrido lo ejecuta, con lo que vale cada
 variable.
 
-- **Es verdad:** el programa da ese resultado, y las figuras, sus colores y sus textos son los de CLRS Kit.
+- **Es verdad:** el programa da ese resultado, y las figuras, sus colores y sus textos son los de CLRS Kit Español.
 - **Es oscura en los dos temas**, como el código.
 - **En un móvil**, el código y el diagrama ocupan el mismo sitio, y uno se convierte en el otro.
 - **Tiene un texto alternativo** que cuenta lo que pasa. Quieta, enseña el final.

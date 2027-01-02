@@ -19,7 +19,7 @@ const describeExtension = ({ version, size, sum }: Package & { version: string }
     return { version, size, sum, name, link, isInMarketplace, id: EXTENSION };
 };
 
-/** La versión de CLRS Kit que usa ese SDK. */
+/** La versión de CLRS Kit Español que usa ese SDK. */
 export const extension = describeExtension(releases.extension);
 
 const { version, date, isSigned, windows, linux }: Release = releases.sdk;

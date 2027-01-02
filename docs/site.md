@@ -46,12 +46,12 @@ Las de «Cómo funciona» se hacen igual, en `src/content/docs/documentacion/`.
 | `<Steps>`, `<Tabs>` | Las de Starlight |
 | `<Figure name="array" />` | Una figura de [`figures.ts`](../src/figures/figures.ts) |
 | `<Diagram name="while" />` | Un diagrama de [`src/figures/diagrams`](../src/figures/diagrams/) |
-| `<AppWindow name="complexity" />` | Una [ventana de CLRS Kit](#las-ventanas-de-clrs-kit) |
+| `<AppWindow name="complexity" />` | Una [ventana de CLRS Kit Español](#las-ventanas-de-clrs-kit-español) |
 | `<Beside>` alrededor de un código y su diagrama | Uno al lado del otro |
 | `<Flow steps={[["Texto", "insercion.clrs"], …]} />` | Cajas unidas por flechas |
 
-Los diagramas los exporta CLRS Kit, en claro y en oscuro. Uno nuevo se añade a [`draw-diagrams.mjs`](../scripts/draw-diagrams.mjs), que se usa como
-[el de las ventanas](#las-ventanas-de-clrs-kit), y a los nombres que admite [`Diagram.astro`](../src/components/Diagram.astro).
+Los diagramas los exporta CLRS Kit Español, en claro y en oscuro. Uno nuevo se añade a [`draw-diagrams.mjs`](../scripts/draw-diagrams.mjs), que se usa como
+[el de las ventanas](#las-ventanas-de-clrs-kit-español), y a los nombres que admite [`Diagram.astro`](../src/components/Diagram.astro).
 
 ## El catálogo
 
@@ -172,7 +172,7 @@ Están en [`src/icons/`](../src/icons/), uno por archivo, y los enseña [`TopicI
 
 Cómo tienen que ser lo dice el [estándar](design-system.md#los-de-los-temas).
 
-## Las ventanas de CLRS Kit
+## Las ventanas de CLRS Kit Español
 
 La de los requisitos y el informe de complejidad son SVG, en claro y en oscuro. Salen de la ventana de verdad: [`draw-windows.mjs`](../scripts/draw-windows.mjs) la abre
 en un navegador sin pantalla y pasa a SVG todo lo que se ve. Si la ventana cambia, se repite con la carpeta de la extensión y la ruta de Edge o de Chromium:
@@ -202,7 +202,7 @@ El aviso de privacidad y la firma de código **dicen cosas que tienen que ser ci
 
 - El sitio guarda algo más en el navegador, o usa algo de fuera.
 - El servidor empieza a guardar un registro de visitas, o se ponen en marcha las estadísticas.
-- CLRS SDK o CLRS Kit se conectan a la red.
+- CLRS SDK o CLRS Kit Español se conectan a la red.
 - Cambia quién revisa o aprueba las versiones, o cómo se crean.
 
 ## Las capturas

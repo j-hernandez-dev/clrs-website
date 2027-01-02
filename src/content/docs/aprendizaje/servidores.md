@@ -10,4 +10,4 @@ description: "clrs lsp y clrs dap no se escriben a mano: los arranca un editor p
 | `clrs lsp` | Errores, sugerencias, explicaciones, cambio de nombres y formato |
 | `clrs dap` | Ejecutar y depurar paso a paso |
 
-**Para qué sirve:** usar CLRS en un editor que no sea Visual Studio Code. En VS Code ya lo hace CLRS Kit, sin configurar nada.
+**Para qué sirve:** usar CLRS en un editor que no sea Visual Studio Code. En VS Code ya lo hace CLRS Kit Español, sin configurar nada.

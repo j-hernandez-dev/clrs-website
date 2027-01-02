@@ -154,8 +154,8 @@ const SECTIONS = [
                     <div>
                         <h3>Añade la extensión</h3>
                         {extension.isInMarketplace
-                            ? <p>En Visual Studio Code, abre <strong>Extensiones</strong>, busca <strong>CLRS Kit</strong> e instálala.</p>
-                            : <p>Descarga <a href={extension.link}>CLRS Kit</a>. En Visual Studio Code, abre <strong>Extensiones</strong> y, en su menú <strong>⋯</strong>, elige <strong>Instalar desde VSIX…</strong></p>}
+                            ? <p>En Visual Studio Code, abre <strong>Extensiones</strong>, busca <strong>CLRS Kit Español</strong> e instálala.</p>
+                            : <p>Descarga <a href={extension.link}>CLRS Kit Español</a>. En Visual Studio Code, abre <strong>Extensiones</strong> y, en su menú <strong>⋯</strong>, elige <strong>Instalar desde VSIX…</strong></p>}
                     </div>
                 </li>
                 <li data-reveal style="--step: 3">
@@ -191,12 +191,12 @@ const SECTIONS = [
                 </article>
                 <article class="mark" data-reveal style="--step: 1">
                     <Image src={logo} width={88} height={88} alt="" />
-                    <h3>CLRS Kit, la extensión</h3>
+                    <h3>CLRS Kit Español, la extensión</h3>
                     <p>Añade los diagramas de flujo, el analizador de complejidad, el depurador, las pruebas y los requisitos, junto a tu código.</p>
                     {isPublished
                         ? (
                             <>
-                                <p class="go"><a href={extension.link}>{extension.isInMarketplace ? "Instalar CLRS Kit" : `Descargar CLRS Kit (${extension.size})`} <Icon name="right-arrow" size="1.125rem" /></a></p>
+                                <p class="go"><a href={extension.link}>{extension.isInMarketplace ? "Instalar CLRS Kit Español" : `Descargar CLRS Kit Español (${extension.size})`} <Icon name="right-arrow" size="1.125rem" /></a></p>
                                 {!extension.isInMarketplace && <p class="small">Es una beta: se instala desde este archivo, y no desde el Marketplace.</p>}
                             </>
                         )

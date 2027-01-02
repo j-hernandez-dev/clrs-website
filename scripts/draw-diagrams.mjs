@@ -1,4 +1,4 @@
-// Exporta los diagramas de flujo de las lecciones, en claro y en oscuro. Abre el panel de verdad de CLRS Kit en un navegador sin
+// Exporta los diagramas de flujo de las lecciones, en claro y en oscuro. Abre el panel de verdad de CLRS Kit Español en un navegador sin
 // pantalla, le da los colores del sitio y pulsa «Exportar diagrama de flujo».
 //
 // Uso, con CLRS SDK instalado y el repositorio de la extensión preparado:
@@ -13,7 +13,7 @@ const [browser] = process.argv.slice(2);
 const extension = process.env.EXTENSION && path.resolve(process.env.EXTENSION);
 
 if (!browser || !extension) {
-    console.error("Falta la ruta del navegador, o EXTENSION con la carpeta de CLRS Kit.");
+    console.error("Falta la ruta del navegador, o EXTENSION con la carpeta de CLRS Kit Español.");
     process.exit(2);
 }
 
