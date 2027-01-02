@@ -137,7 +137,7 @@ Son los del logo. Sirven para la marca, y no para escribir ni para pintar contro
 | Tinta | `#0B1033` | 18.5 |
 
 **El degradado** (`--clrs-gradient`) va de `#1672C2` a `#2F55E4` y a `#7A35E8`, en diagonal. Es algo más oscuro que el del logo para que el texto
-blanco se lea en todos sus puntos. Sólo lo lleva el botón principal: uno por pantalla.
+blanco se lea en todos sus puntos. Lo llevan el botón principal, uno por pantalla, y [la banda de descarga](#la-banda-de-descarga).
 
 ### Los papeles
 
@@ -161,7 +161,8 @@ En el código se usa siempre la variable, nunca el valor. Cada papel tiene su co
 Starlight llama `white` y `black` a los extremos de su escala, que se dan la vuelta con el tema: `--sl-color-white` es el color de los títulos
 también en claro.
 
-La parte de arriba de las páginas anchas tiene un velo de `--clrs-active` que se apaga hacia abajo. Es el único fondo que no es liso.
+La parte de arriba de Inicio tiene un velo de `--clrs-active` que se apaga hacia abajo, y la de Descargar, el degradado. Son los únicos fondos que no
+son lisos.
 
 ### Los avisos
 
@@ -291,7 +292,7 @@ Hay dos juegos, y cada uno tiene su sitio.
 
 ### Los de los temas
 
-Representan un grupo de Aprendizaje, una parte de Documentación o una biblioteca, en las tarjetas que llevan a ellos.
+Representan un grupo de Aprendizaje, una parte de Documentación, una biblioteca o uno de sus grupos, en las tarjetas que llevan a ellos.
 
 - **Están en un banco**, [`src/icons/`](../src/icons/): un SVG por icono, que se llama en inglés por lo que dibuja. Nunca se dibujan dentro de una página.
 - **Un mismo trazo:** cuadrícula de 24 × 24, líneas de 1.5 px con los extremos redondos y sin relleno, salvo algún punto. Sin color en el archivo:
@@ -302,9 +303,9 @@ Representan un grupo de Aprendizaje, una parte de Documentación o una bibliotec
 
 | Tono | Claro: icono y fondo | Oscuro: icono y fondo | Temas |
 | --- | --- | --- | --- |
-| **Azul** | `#1F5FD6`, `#EAF2FF` | `#8AB8FF`, `#1C2550` | Empezar, Subprogramas, Estructuras y memoria, General, `clrs.lib.std`, `clrs.lib.mem` |
-| **Cian** | `#0B7399`, `#E0F4FD` | `#5CC8FB`, `#0F2F45` | Datos, Arreglos, Comandos de CLRS SDK, CLRS SDK, `clrs.lib.gui` |
-| **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit, CLRS Kit, `clrs.lib.tst` |
+| **Azul** | `#1F5FD6`, `#EAF2FF` | `#8AB8FF`, `#1C2550` | Empezar, Subprogramas, Estructuras y memoria, General, `clrs.lib.std`, `clrs.lib.mem` y 8 grupos |
+| **Cian** | `#0B7399`, `#E0F4FD` | `#5CC8FB`, `#0F2F45` | Datos, Arreglos, Comandos de CLRS SDK, CLRS SDK, `clrs.lib.gui` y 8 grupos |
+| **Violeta** | `#6A2FD0`, `#F1EAFF` | `#C4A1FF`, `#2B1F55` | Estructuras de control, Bibliotecas y archivos, Herramientas de CLRS Kit, CLRS Kit, `clrs.lib.tst` y 8 grupos |
 
 Los iconos de la extensión y los de los programas con ventanas son [otro](https://github.com/j-hernandez-dev/clrs-kit-esp/blob/main/docs/development/guide.md#añadir-o-usar-un-icono)
 y [otro](https://github.com/j-hernandez-dev/clrs-sdk/blob/main/docs/libraries/gui-appearance.md#6-iconos) banco: cada uno sigue el aspecto del sitio donde se ve.
@@ -322,7 +323,7 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 | **Enlace** | Ir a otro sitio | Azul y subrayado dentro de un texto. En un menú, sin subrayar |
 | **Panel** (`.panel`) | Reunir lo que va junto, como los pasos para un sistema | Borde, 24 px por dentro. No se mete uno en otro |
 | **Tarjeta** (`CardLink`) | Elegir entre varios destinos | Título, una frase y, si lleva a algún sitio, una flecha. Toda ella se puede pulsar |
-| **Tarjeta de descarga** (`.pieces`) | Una pieza que se descarga | [Abajo](#la-tarjeta-de-descarga) |
+| **Banda de descarga** (`.band`) | Lo primero que se descarga, CLRS SDK | [Abajo](#la-banda-de-descarga) |
 | **Aviso** (`Aside`) | Sacar algo del texto | Cuatro clases, con [sus colores](#los-avisos). Como mucho, dos seguidos |
 | **Nota** (`.note`) | El estado de algo en una página ancha | Fondo y borde azules, sin icono |
 | **Código** (`clrs`) | Un programa o un fragmento | Oscuro, con un botón para copiar. Es texto de la página, y no una imagen |
@@ -342,17 +343,19 @@ Si Starlight ya tiene uno, se usa ése con nuestros colores. Uno propio se hace 
 | **Etiqueta** | De qué clase es una página o una función | Una palabra pequeña en texto suave, encima o a la derecha del título |
 | **Panel izquierdo**, **índice** y **paginación** | Moverse por la documentación | [En la estructura](#las-páginas-con-panel) |
 
-### La tarjeta de descarga
+### La banda de descarga
 
-Hay una por pieza, CLRS SDK y CLRS Kit, numeradas en el orden en que se instalan. De arriba abajo:
+Ocupa todo el ancho con el degradado, igual en los dos temas. Lo que lleva encima es blanco, también el foco del teclado. A la izquierda, de arriba abajo:
 
-1. **Su nombre** y, si hace falta, una insignia con su estado.
-2. **Qué es**, en una frase.
-3. **Un botón por sistema**, con lo que ocupa. El del equipo de quien mira va primero y es el principal.
-4. **La versión y su fecha**, en pequeño.
-5. **Enlaces:** comprobar la descarga, los cambios de la versión y las demás versiones.
+1. **Su nombre y qué es**, en dos o tres líneas.
+2. **Un botón por sistema**, con lo que ocupa. El del equipo de quien mira va primero y es el principal: blanco con el texto azul. El otro sólo tiene borde.
+3. **La versión y su fecha**, en pequeño, con el enlace para comprobar la descarga.
 
-Si todavía no hay nada que descargar, en lugar del botón va una nota que lo dice. Nunca un botón apagado.
+A la derecha, un programa corto y lo que escribe. En un móvil va debajo.
+
+Después de la banda van los enlaces a las partes de la página y, en su propia sección, la extensión: se instala en segundo lugar.
+
+Si todavía no hay nada que descargar, en lugar de los botones va una nota que lo dice. Nunca un botón apagado.
 
 ## 8. Estados e interacciones
 
@@ -390,7 +393,7 @@ Si todavía no hay nada que descargar, en lugar del botón va una nota que lo di
 | Dirección | Apartado |
 | --- | --- |
 | `/` | **Inicio.** Qué es CLRS, qué son el SDK y la extensión, y por qué elegirlo |
-| `/descargar/` | **Descargar.** Los dos botones, cómo se instala, también desde la terminal, cómo se quita, el editor que recomendamos, GitHub y la licencia |
+| `/descargar/` | **Descargar.** La banda con los dos botones, la extensión y el editor que recomendamos, cómo se instala, también desde la terminal, cómo se quita, GitHub y la licencia |
 | `/aprendizaje/` | **Aprendizaje.** El lenguaje en lecciones cortas, los comandos del SDK y las herramientas de CLRS Kit |
 | `/documentacion/` | **Documentación.** Cómo funciona por dentro y [el catálogo de las bibliotecas](#10-el-catálogo-de-las-bibliotecas) |
 
@@ -495,7 +498,7 @@ La dirección de una función no lleva su grupo: puede cambiar de grupo sin que 
 
 1. **Para qué sirve**, en una frase, y la línea que la incluye, para copiar: `incluir "clrs.lib.std"`.
 2. **Un ejemplo** completo y corto.
-3. **Sus grupos**, cada uno con lo que reúne y cuántas funciones tiene.
+3. **Sus grupos**, cada uno con su icono, lo que reúne y cuántas funciones tiene.
 4. **Las reglas** que valen para todas, como desde dónde se cuentan las posiciones.
 
 ### La página de un grupo

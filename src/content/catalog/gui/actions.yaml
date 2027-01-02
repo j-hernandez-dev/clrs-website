@@ -1,5 +1,6 @@
 order: 11
 name: Acciones
+icon: bolt
 text: Lo que se le pide a un componente concreto.
 functions:
   Cerrar:

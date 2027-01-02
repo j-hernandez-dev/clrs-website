@@ -1,5 +1,6 @@
 order: 2
 name: Matemáticas
+icon: maths
 text: Redondeos, raíces, logaritmos, trigonometría y números al azar.
 functions:
   Absoluto:

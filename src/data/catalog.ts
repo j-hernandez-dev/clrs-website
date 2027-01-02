@@ -14,7 +14,7 @@ export interface CatalogFunction extends Callable, Partial<Pick<Component, "prop
     signature: string;
 }
 
-export interface CatalogGroup { name: string; text: string; id: string; href: string; functions: CatalogFunction[] }
+export interface CatalogGroup { name: string; icon: string; text: string; id: string; href: string; functions: CatalogFunction[] }
 export interface CatalogLibrary extends Omit<CollectionEntry<"libraries">["data"], "order"> { id: string; href: string; groups: CatalogGroup[] }
 
 const toPath = (name: string) => name.normalize("NFD").replace(/\p{M}/gu, "")
@@ -32,8 +32,8 @@ async function load(): Promise<CatalogLibrary[]> {
     const groups = (await getCollection("groups")).sort((a, b) => a.data.order - b.data.order);
 
     return (await getCollection("libraries")).sort((a, b) => a.data.order - b.data.order).map(({ id: library, data }) => {
-        const own = groups.filter(({ id }) => id.startsWith(`${library}/`)).map(({ data: { name, text, functions, components } }): CatalogGroup => ({
-            name, text, id: toPath(name), href: `/documentacion/${library}/${toPath(name)}/`,
+        const own = groups.filter(({ id }) => id.startsWith(`${library}/`)).map(({ data: { name, icon, text, functions, components } }): CatalogGroup => ({
+            name, icon, text, id: toPath(name), href: `/documentacion/${library}/${toPath(name)}/`,
             functions: [
                 ...Object.entries(functions).map(([title, item]) => describe(title, item, library, false)),
                 ...Object.entries(components).map(([title, item]) => describe(title, item, library, true))

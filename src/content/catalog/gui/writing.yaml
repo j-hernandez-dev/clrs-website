@@ -1,5 +1,6 @@
 order: 5
 name: Escribir
+icon: text-field
 text: Campos para texto y números.
 components:
   CampoEntrada:

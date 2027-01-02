@@ -4,11 +4,9 @@ const ICONS = import.meta.glob<string>("../icons/*.svg", { query: "?raw", import
 /** La cuadrícula, el trazo y el color son los mismos en todos. */
 const ROOT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
 
-/** Su color. Los que no están aquí son azules. */
-const TONES: Record<string, "cyan" | "violet"> = {
-    array: "cyan", package: "cyan", terminal: "cyan", values: "cyan", window: "cyan",
-    books: "violet", branch: "violet", extension: "violet", flask: "violet", toolbox: "violet"
-};
+/** Los que no son azules. Dos tarjetas seguidas no llevan el mismo tono. */
+const CYAN = ["array", "bolt", "gauge", "input-output", "layout", "nested", "package", "shapes", "terminal", "text-field", "values", "window"];
+const VIOLET = ["books", "branch", "choice", "extension", "file", "flask", "key", "maths", "palette", "rejected", "table", "toolbox", "windows"];
 
 interface Props { name: string }
 
@@ -19,7 +17,7 @@ if (icon === undefined) { throw new Error(`No hay un icono «${name}» en src/ic
 if (!icon.startsWith(ROOT)) { throw new Error(`El icono «${name}» no empieza como los demás de src/icons.`); }
 ---
 
-<span class={TONES[name]} aria-hidden="true" set:html={icon} />
+<span class:list={{ cyan: CYAN.includes(name), violet: VIOLET.includes(name) }} aria-hidden="true" set:html={icon} />
 
 <style>
     span {

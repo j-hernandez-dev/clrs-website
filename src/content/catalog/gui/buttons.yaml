@@ -1,5 +1,6 @@
 order: 4
 name: Botones
+icon: button
 text: Lo que se pulsa.
 components:
   Boton:

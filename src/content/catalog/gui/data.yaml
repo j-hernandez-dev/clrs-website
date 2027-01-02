@@ -1,5 +1,6 @@
 order: 9
 name: Mostrar datos
+icon: table
 text: Tablas y listas con niveles.
 components:
   Tabla:

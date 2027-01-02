@@ -22,8 +22,8 @@ Astro.locals.heading = { kind: "Biblioteca", isName: true, crumbs: [{ label: "Do
     {library.output && <Code code={library.output} lang="salida" frame="none" />}
     <h2 id="grupos">Grupos</h2>
     <div class="cards">
-        {library.groups.map(({ name, text, href, functions }) => <CardLink title={name} href={href}>{text} {functions.length} {functions.length === 1 ? "función" : "funciones"}.</CardLink>)}
-        {library.id === "gui" && <CardLink title="Lo que tienen todos" href="/documentacion/gui/comunes/">Propiedades y eventos de los componentes que se ven.</CardLink>}
+        {library.groups.map(({ name, icon, text, href, functions }) => <CardLink title={name} href={href} topic={icon}>{`${text} ${functions.length} ${functions.length === 1 ? "función" : "funciones"}.`}</CardLink>)}
+        {library.id === "gui" && <CardLink title="Lo que tienen todos" href="/documentacion/gui/comunes/" topic="components">Propiedades y eventos de los componentes que se ven.</CardLink>}
     </div>
     <h2 id="reglas">Lo que vale para todas</h2>
     <ul>{library.rules.map(rule => <li set:html={inline(rule)} />)}</ul>

@@ -1,5 +1,6 @@
 order: 1
 name: Propiedades y eventos
+icon: sliders
 text: Cambiar un componente, consultarlo y atender lo que hace la persona.
 functions:
   Establecer:

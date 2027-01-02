@@ -6,6 +6,9 @@ import { defineCollection } from "astro:content";
 
 const CATALOG = "./src/content/catalog";
 
+/** El que representa un tema: uno de los de `src/icons`, sin extensión. */
+const icon = z.string();
+
 /** De qué tipo es algo, y qué es. */
 const described = z.tuple([z.string(), z.string()]);
 
@@ -40,15 +43,13 @@ export const collections = {
         loader: glob({ base: CATALOG, pattern: "*.yaml" }),
         schema: z.strictObject({
             order: z.number(), name: z.string(),
-            /** Uno de los de `src/icons`. */
-            icon: z.string(),
-            text: z.string(), example: z.string(), output: z.string().optional(), rules: z.array(z.string())
+            icon, text: z.string(), example: z.string(), output: z.string().optional(), rules: z.array(z.string())
         })
     }),
     groups: defineCollection({
         loader: glob({ base: CATALOG, pattern: "*/*.yaml" }),
         schema: z.strictObject({
-            order: z.number(), name: z.string(), text: z.string(),
+            order: z.number(), name: z.string(), icon, text: z.string(),
             functions: z.record(z.string(), callable).default({}), components: z.record(z.string(), component).default({})
         })
     })

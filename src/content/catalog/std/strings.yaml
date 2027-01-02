@@ -1,5 +1,6 @@
 order: 3
 name: Cadenas
+icon: text
 text: Cortar, unir, buscar y dar forma a un texto.
 functions:
   CaracterEn:

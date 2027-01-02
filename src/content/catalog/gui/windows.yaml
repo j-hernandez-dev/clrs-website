@@ -1,5 +1,6 @@
 order: 3
 name: Ventanas y diálogos
+icon: windows
 text: "Lo que se abre: ventanas, avisos y selectores de archivos."
 components:
   Ventana:

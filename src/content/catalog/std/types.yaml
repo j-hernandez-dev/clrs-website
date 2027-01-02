@@ -1,5 +1,6 @@
 order: 4
 name: Tipos
+icon: shapes
 text: Saber de qué tipo es un valor y convertirlo.
 functions:
   TipoDe:

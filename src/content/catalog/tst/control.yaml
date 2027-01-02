@@ -1,5 +1,6 @@
 order: 2
 name: Control
+icon: rejected
 text: Hacer que una prueba falle, o saltársela.
 functions:
   FallarPrueba:

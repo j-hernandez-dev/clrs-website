@@ -1,5 +1,6 @@
 order: 3
 name: Medición
+icon: gauge
 text: Cuánta memoria usa el programa.
 functions:
   MemoriaEnUso:

@@ -1,5 +1,6 @@
 order: 3
 name: Entrada y salida
+icon: input-output
 text: Probar programas que leen y escriben.
 functions:
   PrepararEntrada:

@@ -1,5 +1,6 @@
 order: 6
 name: Errores
+icon: alert
 text: Producir un error, atraparlo y terminar.
 functions:
   LanzarError:

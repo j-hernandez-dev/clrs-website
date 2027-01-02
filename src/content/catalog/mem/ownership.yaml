@@ -1,5 +1,6 @@
 order: 2
 name: Propiedad y préstamos
+icon: key
 text: Bloques que se liberan solos, y quién puede usarlos.
 functions:
   ReservarConPropiedad:

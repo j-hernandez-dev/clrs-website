@@ -1,5 +1,6 @@
 order: 10
 name: Informar
+icon: information
 text: Texto, imágenes y avance.
 components:
   Etiqueta:

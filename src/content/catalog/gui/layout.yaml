@@ -1,5 +1,6 @@
 order: 8
 name: Organizar
+icon: layout
 text: Dónde va cada componente.
 components:
   Caja:

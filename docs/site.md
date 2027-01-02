@@ -155,7 +155,7 @@ Inter y JetBrains Mono vienen de los paquetes [`@fontsource-variable/inter`](htt
 Están en [`src/icons/`](../src/icons/), uno por archivo, y los enseña [`TopicIcon.astro`](../src/components/TopicIcon.astro). Para añadir uno:
 
 1. Dibújalo en una cuadrícula de 24 × 24 y copia la etiqueta `<svg>` de otro: tienen que empezar todos igual, o el sitio no se construye.
-2. Pon su nombre, sin extensión, en `icon`: en [`navigation.ts`](../src/data/navigation.ts) para un grupo de páginas, o en el archivo de la biblioteca, en
+2. Pon su nombre, sin extensión, en `icon`: en [`navigation.ts`](../src/data/navigation.ts) para un grupo de páginas, o en el archivo de la biblioteca o del grupo, en
    [`src/content/catalog/`](../src/content/catalog/).
 3. Si no va en azul, añádelo a los tonos de `TopicIcon.astro`.
 

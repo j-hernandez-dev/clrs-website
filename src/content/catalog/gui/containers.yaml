@@ -1,5 +1,6 @@
 order: 2
 name: Contenedores
+icon: nested
 text: Meter un componente dentro de otro, y sacarlo.
 functions:
   Contener:

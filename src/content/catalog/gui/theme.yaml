@@ -1,5 +1,6 @@
 order: 12
 name: Tema y logo
+icon: palette
 text: El aspecto de todo el programa.
 functions:
   EstablecerTema:

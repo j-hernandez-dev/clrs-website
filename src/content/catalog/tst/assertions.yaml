@@ -1,5 +1,6 @@
 order: 1
 name: Afirmaciones
+icon: approved
 text: Lo que tiene que cumplirse para que la prueba pase.
 functions:
   AfirmarIgual:

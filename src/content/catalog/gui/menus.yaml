@@ -1,5 +1,6 @@
 order: 7
 name: Menús y navegación
+icon: menu
 text: Menús, pestañas y barras.
 components:
   BarraMenu:

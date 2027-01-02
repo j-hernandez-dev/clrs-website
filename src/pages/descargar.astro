@@ -5,13 +5,28 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import CardLink from "../components/CardLink.astro";
 import { EXTENSION, EXTENSION_REPOSITORY, MARKETPLACE, sdk, SDK_REPOSITORY } from "../data/releases";
 
+const PROGRAM = `incluir "clrs.lib.std"
+
+Burbuja(A)
+    para i = 0 hasta Longitud(A) - 2
+        para j = Longitud(A) - 1 bajahasta i + 1
+            si A[j] < A[j - 1]
+                menor = A[j]
+                A[j] = A[j - 1]
+                A[j - 1] = menor
+
+Principal()
+    datos = [5, 2, 9, 1, 6]
+    Burbuja(datos)
+    escribir datos`;
+
 const { windows, linux, version, isPublished } = sdk;
 const DOWNLOADS = [
     { system: "windows", label: "Para Windows", needs: "10 u 11, 64 bits", file: windows },
     { system: "linux", label: "Para Linux", needs: "64 bits (x86-64)", file: linux }
 ];
 const SECTIONS = [
-    { id: "instalar", label: "Instalar" }, { id: "terminal", label: "Desde la terminal" }, { id: "editor", label: "El editor" },
+    { id: "extension", label: "La extensión" }, { id: "instalar", label: "Instalar" }, { id: "terminal", label: "Desde la terminal" },
     { id: "comprobar", label: "Comprobar la descarga" }, { id: "desinstalar", label: "Desinstalar" }, { id: "github", label: "GitHub y licencia" }
 ];
 ---
@@ -22,41 +37,70 @@ const SECTIONS = [
         description: "CLRS SDK para Windows y Linux, y la extensión para Visual Studio Code: cómo se instalan, cómo se comprueban y cómo se quitan."
     }}
 >
-    <div class="hero">
-        <div class="wrap">
-            <h1 id="_top">Descargar CLRS</h1>
-            <p class="intro">Instala primero el SDK y después la extensión. Los dos son gratuitos.</p>
-            <ol class="pieces">
-                <li>
-                    <h2>CLRS SDK {version.includes("-") && <span class="badge">Beta</span>}</h2>
-                    <p>Lee y ejecuta tus programas, y trae las cuatro bibliotecas.</p>
-                    {isPublished ? (
+    <div class="band">
+        <div class="wrap split">
+            <div class="stack">
+                <h1 id="_top">Descarga CLRS SDK</h1>
+                <p class="intro">
+                    Es lo que lee y ejecuta tus programas, en Visual Studio Code y en la terminal. Lleva dentro todo lo que necesita: el compilador, la
+                    máquina virtual y sus cuatro bibliotecas.
+                </p>
+                {isPublished ? (
+                    <>
                         <div class="downloads">
                             {DOWNLOADS.map(({ system, label, needs, file }, index) => (
                                 <a class:list={["button", { main: index === 0 }]} data-system={system} href={file.link}>
+                                    <Icon name="download" size="1.25rem" />
                                     <span>{label}<small>{needs} · {file.size}</small></span>
                                 </a>
                             ))}
                         </div>
-                        <p class="small">Versión {version}, del {sdk.date}. <a href="#comprobar">Comprobar la descarga</a></p>
-                    ) : (
-                        <p class="note">La primera versión, {version}, todavía no está publicada. La descarga para Windows y Linux estará aquí.</p>
-                    )}
-                </li>
-                <li>
-                    <h2>CLRS Kit</h2>
-                    <p>La extensión para Visual Studio Code: diagramas, complejidad, depurador y pruebas.</p>
-                    {isPublished ? (
-                        <div class="downloads"><a class="button" href={MARKETPLACE}><span>Instalar en VS Code<small>Desde el Marketplace</small></span></a></div>
-                        <p class="small">También está en el propio editor: en Extensiones, busca «CLRS Kit».</p>
-                    ) : (
-                        <p class="note">La versión que usa el SDK, la 4.0, saldrá después que él.</p>
-                    )}
-                </li>
-            </ol>
-            <nav class="local" aria-label="En esta página">{SECTIONS.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}</nav>
+                        <p class="facts">Versión {version}, del {sdk.date}. Gratuito y de código abierto. <a href="#comprobar">Comprobar la descarga</a></p>
+                    </>
+                ) : (
+                    <>
+                        <p class="pending">La primera versión, {version}, todavía no está publicada. La descarga para Windows y Linux estará aquí.</p>
+                        <p class="facts">Gratuito y de código abierto.</p>
+                    </>
+                )}
+            </div>
+            <figure>
+                <figcaption>burbuja.clrs</figcaption>
+                <Code code={PROGRAM} lang="clrs" frame="none" />
+                <Code code="[1, 2, 5, 6, 9]" lang="salida" frame="none" />
+            </figure>
         </div>
     </div>
+    <nav class="local" aria-label="En esta página">
+        <div class="wrap">{SECTIONS.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}</div>
+    </nav>
+
+    <section class="section" id="extension">
+        <div class="wrap split">
+            <div>
+                <h2>Después, la extensión CLRS Kit</h2>
+                <p class="lead">Añade a Visual Studio Code los diagramas, el informe de complejidad, el depurador y las pruebas, junto al código.</p>
+            </div>
+            <div class="stack">
+                {isPublished ? (
+                    <>
+                        <p><a class="button" href={MARKETPLACE}>Instalar en VS Code <Icon name="external" size="1.25rem" /></a></p>
+                        <p class="small">También está en el propio editor: en Extensiones, busca «CLRS Kit».</p>
+                    </>
+                ) : (
+                    <p class="note">La versión que usa el SDK, la 4.0, saldrá después que él.</p>
+                )}
+                <p>
+                    Visual Studio Code es el editor que recomendamos, y es gratuito. Si no lo tienes, instálalo antes que la extensión, desde{" "}
+                    <a href="https://code.visualstudio.com/">su página</a>.
+                </p>
+                <p class="small">
+                    ¿Usas otro editor? El SDK funciona desde la terminal, y cualquiera que hable LSP y DAP{" "}
+                    <a href="/documentacion/editores/">se puede conectar</a>.
+                </p>
+            </div>
+        </div>
+    </section>
 
     <section class="section" id="instalar">
         <div class="wrap split">
@@ -113,26 +157,6 @@ const SECTIONS = [
                     </TabItem>
                 </Tabs>
             ) : <p class="note">Las órdenes estarán aquí cuando se publique la primera versión.</p>}
-        </div>
-    </section>
-
-    <section class="section" id="editor">
-        <div class="wrap split">
-            <div>
-                <h2>El editor que recomendamos</h2>
-                <p class="lead">Visual Studio Code es gratuito, y es donde funciona CLRS Kit.</p>
-            </div>
-            <div class="stack">
-                <p>
-                    Con él tienes los diagramas, el informe de complejidad, el depurador y las pruebas junto al código. Si no lo tienes, instálalo antes que
-                    la extensión.
-                </p>
-                <p><a class="button" href="https://code.visualstudio.com/">Ir a la página de VS Code <Icon name="external" size="1.25rem" /></a></p>
-                <p class="small">
-                    ¿Usas otro editor? El SDK funciona desde la terminal, y cualquiera que hable LSP y DAP{" "}
-                    <a href="/documentacion/editores/">se puede conectar</a>.
-                </p>
-            </div>
         </div>
     </section>
 
@@ -211,44 +235,41 @@ const SECTIONS = [
 </script>
 
 <style>
-    .hero {
-        padding-block: clamp(2.5rem, 6vw, 4rem) 4rem;
-        background: linear-gradient(to bottom, var(--clrs-active), transparent 28rem);
+    /* La banda es igual en los dos temas: todo lo que lleva encima es blanco. */
+    .band {
+        padding-block: clamp(2.5rem, 6vw, 4rem);
+        background: var(--clrs-gradient);
+        color: #ffffff;
     }
 
-    h1 {
+    .band .split {
+        align-items: center;
+    }
+
+    .band h1 {
+        color: inherit;
         font-size: clamp(2.125rem, 4.6vw, 3rem);
         letter-spacing: -0.02em;
         line-height: 1.1;
+        text-wrap: balance;
     }
 
     .intro {
-        max-width: 46rem;
-        margin-block: 1rem 2.25rem;
+        max-width: 36rem;
         font-size: var(--sl-text-lg);
         text-wrap: pretty;
     }
 
-    .pieces {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-        gap: 1.5rem;
-        padding: 0;
-        list-style: none;
+    .facts {
+        font-size: var(--sl-text-sm);
     }
 
-    .pieces li {
-        display: flex;
-        flex-direction: column;
-        gap: 0.875rem;
-        padding: 1.75rem;
-        border: 1px solid var(--sl-color-hairline-light);
-        border-radius: 0.875rem;
-        background: var(--sl-color-bg);
+    .band a:not(.button) {
+        color: inherit;
     }
 
-    .pieces h2 {
-        font-size: var(--sl-text-2xl);
+    .band :focus-visible {
+        outline-color: #ffffff;
     }
 
     .downloads {
@@ -257,10 +278,62 @@ const SECTIONS = [
         gap: 0.75rem;
     }
 
+    .downloads .button {
+        min-height: 3.25rem;
+        border-color: rgb(255 255 255 / 65%);
+        color: inherit;
+    }
+
+    .downloads .button:hover {
+        border-color: #ffffff;
+    }
+
+    .downloads .main {
+        border-color: #ffffff;
+        background: #ffffff;
+        color: #1b3f96;
+    }
+
+    .downloads .main:hover {
+        background: #eaf2ff;
+        filter: none;
+    }
+
     .downloads small {
         display: block;
         font-size: var(--sl-text-xs);
         font-weight: 500;
+    }
+
+    .pending {
+        max-width: 36rem;
+        padding: 0.875rem 1.125rem;
+        border: 1px solid rgb(255 255 255 / 45%);
+        border-radius: 0.625rem;
+        background: rgb(11 16 51 / 25%);
+    }
+
+    figure {
+        overflow: hidden;
+        margin: 0;
+        border-radius: 0.75rem;
+        background: #12162a;
+        box-shadow: 0 1.125rem 2.5rem rgb(8 12 40 / 32%);
+    }
+
+    figcaption {
+        padding: 0.5rem 1rem;
+        border: solid #2a3050;
+        border-width: 1px 1px 0;
+        border-radius: 0.75rem 0.75rem 0 0;
+        color: #a7aecb;
+        font-family: var(--__sl-font-mono);
+        font-size: var(--sl-text-xs);
+    }
+
+    figure :global(pre) {
+        border-start-start-radius: 0 !important;
+        border-start-end-radius: 0 !important;
     }
 
     .small {
@@ -268,39 +341,25 @@ const SECTIONS = [
         font-size: var(--sl-text-sm);
     }
 
-    .pieces h2 {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .badge {
-        padding: 0.125rem 0.625rem;
-        border-radius: 1rem;
-        background: var(--clrs-active);
-        color: var(--sl-color-accent-high);
-        font-size: var(--sl-text-xs);
-        font-weight: 500;
-        line-height: 1.5;
-    }
-
-    .downloads .button {
-        flex: 1 1 11rem;
-        justify-content: center;
-        min-height: 3.5rem;
-        text-align: center;
-    }
-
     .local {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem 1.25rem;
-        margin-top: 1.5rem;
+        background: var(--clrs-surface);
         font-size: var(--sl-text-sm);
     }
 
+    .local .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+        padding-block: 0.5rem;
+    }
+
     .local a {
-        padding-block: 0.25rem;
+        padding-block: 0.375rem;
+        text-decoration: none;
+    }
+
+    .local a:hover {
+        text-decoration: underline;
     }
 
     .split {

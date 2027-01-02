@@ -1,5 +1,6 @@
 order: 1
 name: Arreglos
+icon: array
 text: Crear, recorrer, buscar, ordenar y transformar.
 functions:
   Longitud:
