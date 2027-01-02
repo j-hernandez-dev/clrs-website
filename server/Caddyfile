@@ -27,6 +27,10 @@ clrs-lang.org {
 	@assets path /_astro/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 
+	# Los demás, no: antes de enseñar uno que guardó, el navegador pregunta si ha cambiado.
+	@pages not path /_astro/*
+	header @pages Cache-Control no-cache
+
 	file_server
 
 	handle_errors {

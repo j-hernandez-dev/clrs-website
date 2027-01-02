@@ -43,4 +43,4 @@ systemctl reload caddy
 ```
 
 `www.clrs-lang.org` lleva a la dirección sin `www`. Los archivos de `/_astro/` se guardan un año en el navegador, porque su nombre cambia con su
-contenido.
+contenido. Los demás también los guarda, pero antes de enseñarlos pregunta si han cambiado: así nadie ve una página antigua después de publicar.
